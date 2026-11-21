@@ -1,0 +1,282 @@
+
+# ==================================================
+# STOCKFLOW - GITIGNORE
+# Django + Django REST Framework + React + Vite
+# PostgreSQL + Redis + Celery
+# ==================================================
+
+
+# --------------------------------------------------
+# 1. PYTHON
+# --------------------------------------------------
+
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+*.so
+
+.Python
+build/
+dist/
+develop-eggs/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+MANIFEST
+
+
+# --------------------------------------------------
+# 2. VIRTUAL ENVIRONMENTS
+# --------------------------------------------------
+
+venv/
+env/
+ENV/
+.venv/
+flow/
+virtualenv/
+.python-version
+
+
+# --------------------------------------------------
+# 3. DJANGO
+# --------------------------------------------------
+
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Django migration files should generally be committed.
+# Do not ignore migrations.
+
+
+# --------------------------------------------------
+# 4. ENVIRONMENT VARIABLES & SECRETS
+# --------------------------------------------------
+
+.env
+.env.*
+!.env.example
+!.env.template
+
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets/
+credentials/
+
+
+# --------------------------------------------------
+# 5. DATABASE & BACKUPS
+# --------------------------------------------------
+
+*.sql
+*.dump
+*.backup
+*.bak
+*.sqlite3
+*.db
+
+# PostgreSQL backup directories
+backups/
+database_backups/
+
+
+# --------------------------------------------------
+# 6. LOGS
+# --------------------------------------------------
+
+logs/
+*.log
+log/
+
+
+# --------------------------------------------------
+# 7. MEDIA & USER UPLOADS
+# --------------------------------------------------
+
+media/
+uploads/
+user_uploads/
+
+
+# --------------------------------------------------
+# 8. STATIC FILES
+# --------------------------------------------------
+
+staticfiles/
+collected_static/
+
+# Keep source static files in static/.
+
+
+# --------------------------------------------------
+# 9. CELERY
+# --------------------------------------------------
+
+celerybeat-schedule
+celerybeat.pid
+celerybeat-schedule.db
+
+
+# --------------------------------------------------
+# 10. REDIS
+# --------------------------------------------------
+
+dump.rdb
+appendonly.aof
+
+
+# --------------------------------------------------
+# 11. NODE.JS / REACT / VITE
+# --------------------------------------------------
+
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+.npm/
+.pnpm-store/
+
+dist/
+build/
+
+# Vite
+.vite/
+*.local
+
+# Environment-specific frontend files
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+!frontend/.env.template
+
+
+# --------------------------------------------------
+# 12. TESTING & COVERAGE
+# --------------------------------------------------
+
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+test-results/
+.nox/
+.tox/
+
+
+# --------------------------------------------------
+# 13. TYPE CHECKING & LINTING
+# --------------------------------------------------
+
+.mypy_cache/
+.dmypy.json
+.pyre/
+.ruff_cache/
+.pytype/
+
+
+# --------------------------------------------------
+# 14. JUPYTER
+# --------------------------------------------------
+
+.ipynb_checkpoints/
+
+
+# --------------------------------------------------
+# 15. IDEs & EDITORS
+# --------------------------------------------------
+
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+
+
+# --------------------------------------------------
+# 16. OPERATING SYSTEM FILES
+# --------------------------------------------------
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Linux
+*~
+.nfs*
+
+
+# --------------------------------------------------
+# 17. DOCKER & TEMPORARY FILES
+# --------------------------------------------------
+
+*.pid
+*.seed
+*.tmp
+*.temp
+tmp/
+temp/
+
+
+# --------------------------------------------------
+# 18. DOCUMENTATION BUILD OUTPUT
+# --------------------------------------------------
+
+docs/_build/
+site/
+
+
+# --------------------------------------------------
+# 19. APPLICATION-SPECIFIC
+# --------------------------------------------------
+
+# Generated files
+*.generated.py
+*.min.js
+*.min.css
+
+# Local development configuration
+config/local.py
+
+
+# --------------------------------------------------
+# 20. INFRASTRUCTURE SECRETS
+# --------------------------------------------------
+
+terraform.tfstate
+terraform.tfstate.*
+*.tfvars
+!*.tfvars.example
+
+# Kubernetes secrets should not contain real credentials
+# Keep example manifests and templates in Git.

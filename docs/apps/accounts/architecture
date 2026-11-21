@@ -1,0 +1,103 @@
+apps/
+└── accounts/
+    │
+    ├── __init__.py
+    ├── apps.py
+    ├── admin.py
+    ├── signals.py
+    ├── tests/
+    │   ├── __init__.py
+    │   ├── test_models.py
+    │   ├── test_managers.py
+    │   ├── test_services.py
+    │   ├── test_signals.py
+    │   └── test_api/
+    │       ├── __init__.py
+    │       ├── test_serializers.py
+    │       ├── test_views.py
+    │       └── test_permissions.py
+    │
+    ├── constants.py
+    ├── validators.py
+    ├── utils.py
+    ├── exceptions.py
+    │
+    ├── managers/
+    │   ├── __init__.py
+    │   ├── base.py
+    │   ├── user.py
+    │   └── ...
+    │
+    ├── models/
+    │   ├── __init__.py
+    │   ├── base.py
+    │   ├── user.py
+    │   ├── profile.py
+    │   ├── role.py
+    │   ├── permission.py
+    │   ├── user_session.py
+    │   └── ...
+    │
+    ├── services/
+    │   ├── __init__.py
+    │   ├── authentication.py
+    │   ├── registration.py
+    │   ├── user.py
+    │   ├── password.py
+    │   ├── role.py
+    │   └── ...
+    │
+    ├── middlewares/
+    │   ├── __init__.py
+    │   ├── authentication.py
+    │   ├── account_status.py
+    │   └── ...
+    │
+    ├── tasks/
+    │   ├── __init__.py
+    │   ├── celery.py
+    │   ├── authentication.py
+    │   ├── user.py
+    │   └── ...
+    │
+    ├── consumers/
+    │   ├── __init__.py
+    │   ├── routing.py
+    │   ├── authentication.py
+    │   └── ...
+    │
+    └── api/
+        ├── __init__.py
+        ├── urls.py
+        │
+        ├── schema/
+        │   ├── __init__.py
+        │   └── ...
+        │
+        ├── pagination/
+        │   ├── __init__.py
+        │   └── ...
+        │
+        ├── filters/
+        │   ├── __init__.py
+        │   └── ...
+        │
+        ├── serializers/
+        │   ├── __init__.py
+        │   ├── authentication.py
+        │   ├── registration.py
+        │   ├── user.py
+        │   └── ...
+        │
+        ├── views/
+        │   ├── __init__.py
+        │   ├── authentication.py
+        │   ├── registration.py
+        │   ├── user.py
+        │   └── ...
+        │
+        └── permissions/
+            ├── __init__.py
+            ├── base.py
+            ├── user.py
+            └── ...
