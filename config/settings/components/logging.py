@@ -1,69 +1,33 @@
+import environ
 
-"""
-Application logging configuration.
-"""
-
-from ..base import BASE_DIR, env
-
-LOG_LEVEL = env("LOG_LEVEL", default="INFO")
+env = environ.Env()
 
 LOGGING = {
     "version": 1,
-
     "disable_existing_loggers": False,
-
     "formatters": {
         "verbose": {
-            "format": (
-                "{levelname} {asctime} {module} "
-                "{process:d} {thread:d} {message}"
-            ),
-            "style": "{",
-        },
-
-        "simple": {
             "format": "{levelname} {asctime} {name} {message}",
             "style": "{",
         },
+        "json": {
+            "()": "pythonjsonlogger.jsonlogger.JsonFormatter",
+            "format": "%(asctime)s %(levelname)s %(name)s %(message)s",
+        },
     },
-
     "handlers": {
         "console": {
             "class": "logging.StreamHandler",
-            "formatter": "simple",
-        },
-
-        "file": {
-            "class": "logging.handlers.RotatingFileHandler",
-            "filename": BASE_DIR / "logs" / "stockflow.log",
-            "maxBytes": 10 * 1024 * 1024,
-            "backupCount": 5,
-            "formatter": "verbose",
+            "formatter": "json" if not env.bool("DEBUG", False) else "verbose",
         },
     },
-
-    "root": {
-        "handlers": ["console", "file"],
-        "level": LOG_LEVEL,
-    },
-
+    "root": {"handlers": ["console"], "level": "INFO"},
     "loggers": {
-        "django": {
-            "handlers": ["console", "file"],
-            "level": LOG_LEVEL,
-            "propagate": False,
-        },
-
-        "celery": {
-            "handlers": ["console", "file"],
-            "level": LOG_LEVEL,
-            "propagate": False,
-        },
-
-        "apps": {
-            "handlers": ["console", "file"],
-            "level": LOG_LEVEL,
-            "propagate": False,
-        },
+        "django": {"handlers": ["console"], "level": "INFO", "propagate": False},
+        "django.db.backends": {"handlers": ["console"], "level": "WARNING", "propagate": False},
+        "apps.tenants": {"handlers": ["console"], "level": "INFO", "propagate": False},
+        "apps.accounts": {"handlers": ["console"], "level": "INFO", "propagate": False},
+        "apps.common": {"handlers": ["console"], "level": "INFO", "propagate": False},
+        "celery": {"handlers": ["console"], "level": "INFO", "propagate": False},
     },
 }

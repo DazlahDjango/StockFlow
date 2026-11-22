@@ -20,5 +20,10 @@ MIDDLEWARE = [
 
     "django.contrib.messages.middleware.MessageMiddleware",
 
+    # Custom middleware
+    "apps.tenants.middleware.TenantContextMiddleware",
+    "apps.tenants.middleware.TenantCleanupMiddleware",
+    "apps.common.middleware.RequestContextMiddleware",
+
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]

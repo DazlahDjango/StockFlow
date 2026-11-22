@@ -1,0 +1,55 @@
+apps/common/
+├── __init__.py
+├── apps.py
+├── admin.py
+├── constants.py
+├── validators.py
+├── exceptions.py
+├── utils.py
+├── signals.py
+├── models/
+│   ├── __init__.py
+│   ├── timestamped.py
+│   ├── soft_delete.py
+│   ├── tenant_scoped.py
+│   └── audit.py
+├── managers/
+│   ├── __init__.py
+│   ├── timestamped_manager.py
+│   ├── soft_delete_manager.py
+│   └── tenant_scoped_manager.py
+├── querysets/
+│   ├── __init__.py
+│   ├── soft_delete_queryset.py
+│   └── tenant_scoped_queryset.py
+├── services/
+│   ├── __init__.py
+│   └── audit.py
+├── middleware/
+│   ├── __init__.py
+│   └── request_context.py
+├── api/
+│   ├── __init__.py
+│   ├── exception_handler.py
+│   ├── pagination.py
+│   ├── permissions.py
+│   ├── serializers.py
+│   ├── renderers.py
+│   └── schema.py
+├── tasks/
+│   └── __init__.py
+├── consumers/
+│   └── __init__.py
+├── migrations/
+│   └── __init__.py
+└── tests/
+    ├── __init__.py
+    ├── factories.py
+    ├── test_models/
+    │   └── __init__.py
+    ├── test_managers/
+    │   └── __init__.py
+    ├── test_services/
+    │   └── __init__.py
+    └── test_api/
+        └── __init__.py

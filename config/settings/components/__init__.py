@@ -13,3 +13,4 @@ from .cache import *
 from .celery import *
 from .documentation import *
 from .logging import *
+from .drf import *

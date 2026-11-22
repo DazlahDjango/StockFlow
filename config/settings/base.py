@@ -77,6 +77,11 @@ USE_I18N = True
 
 USE_TZ = True
 
+DATA_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024  # 10MB
+FILE_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024
+
+APPEND_SLASH = True
+
 # --------------------------------------------------
 # EMAIL DEFAULTS
 # --------------------------------------------------

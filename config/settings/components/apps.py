@@ -20,6 +20,7 @@ THIRD_PARTY_APPS = [
     "corsheaders",
     "django_celery_results",
     "django_celery_beat",
+    'django_extensions',
 ]
 
 PROJECT_APPS = [
@@ -32,6 +33,7 @@ PROJECT_APPS = [
     "apps.sales",
     "apps.reporting",
     "apps.common",
+    "apps.tenants",
 ]
 
 INSTALLED_APPS = (
