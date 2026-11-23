@@ -1,178 +1,167 @@
-"""
-Custom validators for the accounts application.
-"""
-
 import re
+from urllib.parse import urlparse
 
-from django.conf import settings
 from django.core.exceptions import ValidationError
-from django.core.validators import (
-    EmailValidator,
-    MaxLengthValidator,
-    MinLengthValidator,
-    RegexValidator,
-)
-from django.contrib.auth.password_validation import validate_password
+from django.core.validators import EmailValidator as DjangoEmailValidator
+from django.utils.translation import gettext_lazy as _
 
-from .constants import (
-    EMAIL_MAX_LENGTH,
-    PASSWORD_MIN_LENGTH,
-    PHONE_NUMBER_MAX_LENGTH,
-    USERNAME_MAX_LENGTH,
-    USERNAME_MIN_LENGTH,
-)
+from apps.accounts.constants import AVATAR_ALLOWED_EXTENSIONS, AVATAR_ALLOWED_MIME_TYPES, AVATAR_MAX_SIZE_BYTES, PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH, USERNAME_MAX_LENGTH, USERNAME_MIN_LENGTH, USERNAME_PATTERN
 
-
-# ==================================================
-# REGULAR EXPRESSIONS
-# ==================================================
-
-USERNAME_REGEX = r"^[\w.@+-]+\Z"
-
-PHONE_NUMBER_REGEX = r"^\+[1-9]\d{1,14}$"
+USERNAME_REGEX = re.compile(USERNAME_PATTERN)
+PHONE_REGEX = re.compile(r"^\+?[1-9]\d{6,14}$")
+SLUG_REGEX = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+HEX_COLOR_REGEX = re.compile(r"^#(?:[0-9a-fA-F]{3}){1,2}$")
+API_KEY_REGEX = re.compile(r"^[A-Za-z0-9_\-]{16,128}$")
+TOTP_SECRET_REGEX = re.compile(r"^[A-Z2-7]+=*$")
+BACKUP_CODE_REGEX = re.compile(r"^[A-Z0-9]{4,16}$")
+TIMEZONE_REGEX = re.compile(r"^[A-Za-z_]+/[A-Za-z_]+$")
+LOCALE_REGEX = re.compile(r"^[a-z]{2}(?:-[A-Z]{2})?$")
+CURRENCY_REGEX = re.compile(r"^[A-Z]{3}$")
 
 
-# ==================================================
-# USERNAME VALIDATION
-# ==================================================
-
-def validate_username(value: str) -> None:
-    """
-    Validate a username.
-
-    Allowed characters:
-    - Letters
-    - Numbers
-    - Underscores
-    - Periods
-    - @ symbols
-    - Plus signs
-    - Hyphens
-    """
-
+def validate_username(value):
     if not isinstance(value, str):
-        raise ValidationError("Username must be a string.")
+        raise ValidationError(_("Username must be a string."), code="invalid_username")
+    if len(value) < USERNAME_MIN_LENGTH:
+        raise ValidationError(_("Username must be at least %(min)d characters.") % {"min": USERNAME_MIN_LENGTH}, code="username_too_short")
+    if len(value) > USERNAME_MAX_LENGTH:
+        raise ValidationError(_("Username must be at most %(max)d characters.") % {"max": USERNAME_MAX_LENGTH}, code="username_too_long")
+    if not USERNAME_REGEX.match(value):
+        raise ValidationError(_("Username may only contain letters, numbers and underscores."), code="username_invalid_chars")
+    if value[0].isdigit() or value[0] == "_":
+        raise ValidationError(_("Username must start with a letter."), code="username_invalid_start")
+    if "__" in value:
+        raise ValidationError(_("Username may not contain consecutive underscores."), code="username_consecutive_underscores")
+    reserved = {"admin", "root", "system", "support", "stockflow", "api", "null", "undefined", "anonymous"}
+    if value.lower() in reserved:
+        raise ValidationError(_("Username '%(value)s' is reserved.") % {"value": value}, code="username_reserved")
+    return value
 
-    value = value.strip()
 
+def validate_email(value):
+    DjangoEmailValidator()(value)
+    return value.lower().strip()
+
+
+def validate_phone_number(value):
     if not value:
-        raise ValidationError("Username cannot be empty.")
-
-    MinLengthValidator(USERNAME_MIN_LENGTH)(value)
-    MaxLengthValidator(USERNAME_MAX_LENGTH)(value)
-
-    RegexValidator(
-        regex=USERNAME_REGEX,
-        message=(
-            "Username contains invalid characters. "
-            "Use letters, numbers, underscores, periods, "
-            "@ symbols, plus signs or hyphens."
-        ),
-        code="invalid_username",
-    )(value)
+        return value
+    cleaned = value.replace(" ", "").replace("-", "").replace("(", "").replace(")", "")
+    if not PHONE_REGEX.match(cleaned):
+        raise ValidationError(_("Enter a valid phone number in E.164 format."), code="invalid_phone")
+    return cleaned
 
 
-# ==================================================
-# EMAIL VALIDATION
-# ==================================================
+def validate_slug(value):
+    if not isinstance(value, str) or not SLUG_REGEX.match(value):
+        raise ValidationError(_("Enter a valid slug (lowercase letters, numbers and hyphens)."), code="invalid_slug")
+    return value
 
-def validate_account_email(value: str) -> None:
-    """
-    Validate an account email address.
-    """
 
+def validate_password_strength(value):
     if not isinstance(value, str):
-        raise ValidationError("Email must be a string.")
-
-    value = value.strip()
-
-    if not value:
-        raise ValidationError("Email address cannot be empty.")
-
-    MaxLengthValidator(EMAIL_MAX_LENGTH)(value)
-    EmailValidator()(value)
-
-
-# ==================================================
-# PHONE NUMBER VALIDATION
-# ==================================================
-
-def validate_phone_number(value: str) -> None:
-    """
-    Validate an international phone number using E.164 format.
-
-    Examples:
-        +254712345678
-        +12025550123
-        +447911123456
-
-    The country code must be included.
-    """
-
-    if not isinstance(value, str):
-        raise ValidationError("Phone number must be a string.")
-
-    value = value.strip()
-
-    if not value:
-        raise ValidationError("Phone number cannot be empty.")
-
-    MaxLengthValidator(PHONE_NUMBER_MAX_LENGTH)(value)
-
-    RegexValidator(
-        regex=PHONE_NUMBER_REGEX,
-        message=(
-            "Enter a valid international phone number "
-            "in E.164 format, e.g. +254712345678."
-        ),
-        code="invalid_phone_number",
-    )(value)
-
-
-# ==================================================
-# PASSWORD VALIDATION
-# ==================================================
-
-def validate_account_password(
-    value: str,
-    user=None,
-) -> None:
-    """
-    Validate a password using Django's configured
-    password validation rules.
-
-    This allows the configured validators in settings
-    to remain the central password policy.
-    """
-
-    if not isinstance(value, str):
-        raise ValidationError("Password must be a string.")
-
+        raise ValidationError(_("Password must be a string."), code="invalid_password")
     if len(value) < PASSWORD_MIN_LENGTH:
-        raise ValidationError(
-            f"Password must contain at least "
-            f"{PASSWORD_MIN_LENGTH} characters.",
-            code="password_too_short",
-        )
+        raise ValidationError(_("Password must be at least %(min)d characters.") % {"min": PASSWORD_MIN_LENGTH}, code="password_too_short")
+    if len(value) > PASSWORD_MAX_LENGTH:
+        raise ValidationError(_("Password must be at most %(max)d characters.") % {"max": PASSWORD_MAX_LENGTH}, code="password_too_long")
+    if value.lower() == value:
+        raise ValidationError(_("Password must contain at least one uppercase letter."), code="password_no_uppercase")
+    if value.upper() == value:
+        raise ValidationError(_("Password must contain at least one lowercase letter."), code="password_no_lowercase")
+    if not any(char.isdigit() for char in value):
+        raise ValidationError(_("Password must contain at least one digit."), code="password_no_digit")
+    if not any(not char.isalnum() for char in value):
+        raise ValidationError(_("Password must contain at least one special character."), code="password_no_special")
+    if any(char.isspace() for char in value):
+        raise ValidationError(_("Password must not contain whitespace."), code="password_whitespace")
+    return value
 
-    validate_password(value, user=user)
+
+def validate_password_not_similar_to_user(value, user=None):
+    if user is None:
+        return value
+    identifiers = [getattr(user, "username", "") or "", getattr(user, "email", "") or "", getattr(user, "first_name", "") or "", getattr(user, "last_name", "") or ""]
+    lowered = value.lower()
+    for identifier in identifiers:
+        if identifier and len(identifier) >= 3 and identifier.lower() in lowered:
+            raise ValidationError(_("Password is too similar to your personal information."), code="password_too_similar")
+    return value
 
 
-# ==================================================
-# GENERIC REQUIRED STRING VALIDATION
-# ==================================================
+def validate_hex_color(value):
+    if not HEX_COLOR_REGEX.match(value):
+        raise ValidationError(_("Enter a valid hex color."), code="invalid_hex_color")
+    return value
 
-def validate_non_empty_string(value: str) -> None:
-    """
-    Ensure that a supplied string is not empty
-    or composed entirely of whitespace.
-    """
 
-    if not isinstance(value, str):
-        raise ValidationError("Value must be a string.")
+def validate_timezone(value):
+    if not TIMEZONE_REGEX.match(value):
+        raise ValidationError(_("Enter a valid IANA timezone."), code="invalid_timezone")
+    return value
 
-    if not value.strip():
-        raise ValidationError(
-            "This field cannot be empty.",
-            code="empty_value",
-        )
+
+def validate_locale(value):
+    if not LOCALE_REGEX.match(value):
+        raise ValidationError(_("Enter a valid locale (e.g. en, en-US)."), code="invalid_locale")
+    return value
+
+
+def validate_currency(value):
+    if not CURRENCY_REGEX.match(value):
+        raise ValidationError(_("Enter a valid ISO 4217 currency code."), code="invalid_currency")
+    return value
+
+
+def validate_api_key_format(value):
+    if not API_KEY_REGEX.match(value):
+        raise ValidationError(_("Enter a valid API key."), code="invalid_api_key")
+    return value
+
+
+def validate_totp_secret(value):
+    if not TOTP_SECRET_REGEX.match(value):
+        raise ValidationError(_("Enter a valid TOTP secret."), code="invalid_totp_secret")
+    return value
+
+
+def validate_backup_code(value):
+    if not BACKUP_CODE_REGEX.match(value):
+        raise ValidationError(_("Enter a valid backup code."), code="invalid_backup_code")
+    return value
+
+
+def validate_avatar_size(value):
+    if value.size > AVATAR_MAX_SIZE_BYTES:
+        raise ValidationError(_("Avatar must not exceed %(mb)d MB.") % {"mb": AVATAR_MAX_SIZE_BYTES // (1024 * 1024)}, code="avatar_too_large")
+    return value
+
+
+def validate_avatar_extension(value):
+    name = getattr(value, "name", "") or ""
+    extension = name.rsplit(".", 1)[-1].lower() if "." in name else ""
+    if extension not in AVATAR_ALLOWED_EXTENSIONS:
+        raise ValidationError(_("Avatar must be one of: %(exts)s.") % {"exts": ", ".join(AVATAR_ALLOWED_EXTENSIONS)}, code="avatar_invalid_extension")
+    return value
+
+
+def validate_avatar_mime_type(value):
+    content_type = getattr(value, "content_type", "") or ""
+    if content_type not in AVATAR_ALLOWED_MIME_TYPES:
+        raise ValidationError(_("Avatar must be one of: %(types)s.") % {"types": ", ".join(AVATAR_ALLOWED_MIME_TYPES)}, code="avatar_invalid_mime")
+    return value
+
+
+def validate_no_null_bytes(value):
+    if isinstance(value, str) and "\x00" in value:
+        raise ValidationError(_("Input must not contain null bytes."), code="null_bytes")
+    return value
+
+
+def validate_safe_url(value):
+    parsed = urlparse(value)
+    if parsed.scheme not in ("http", "https"):
+        raise ValidationError(_("Enter a valid URL."), code="invalid_url_scheme")
+    if not parsed.netloc:
+        raise ValidationError(_("Enter a valid URL."), code="invalid_url_host")
+    return value

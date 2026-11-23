@@ -1,0 +1,11 @@
+# create: npm create vite@latest frontend -- --template react-ts
+# navigate: cd frontend
+# instal: npm install
+# run: npm run dev
+
+
+Setup clean:
+npm run typecheck
+npm run lint
+npm run build
+npm run dev

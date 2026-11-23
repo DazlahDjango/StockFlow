@@ -1,0 +1,241 @@
+src/
+│
+├── assets/
+│   ├── images/
+│   ├── fonts/
+│   ├── logos/
+│   └── illustrations/
+│
+├── constants/
+│   ├── api/
+│   │   ├── accounts.ts
+│   │   ├── tenants.ts
+│   │   ├── inventory.ts
+│   │   ├── products.ts
+│   │   ├── warehouses.ts
+│   │   └── index.ts
+│   │
+│   ├── routes/
+│   │   ├── accounts.ts
+│   │   ├── inventory.ts
+│   │   ├── products.ts
+│   │   └── index.ts
+│   │
+│   ├── app.ts
+│   └── index.ts
+│
+├── types/
+│   ├── common/
+│   │   ├── api.types.ts
+│   │   ├── pagination.types.ts
+│   │   ├── response.types.ts
+│   │   └── index.ts
+│   │
+│   ├── accounts/
+│   │   ├── user.types.ts
+│   │   ├── auth.types.ts
+│   │   └── index.ts
+│   │
+│   ├── tenants/
+│   │   ├── tenant.types.ts
+│   │   └── index.ts
+│   │
+│   ├── inventory/
+│   │   ├── stock.types.ts
+│   │   ├── movement.types.ts
+│   │   └── index.ts
+│   │
+│   ├── products/
+│   │   ├── product.types.ts
+│   │   └── index.ts
+│   │
+│   ├── warehouses/
+│   │   ├── warehouse.types.ts
+│   │   └── index.ts
+│   │
+│   └── index.ts
+│
+├── services/
+│   ├── config/
+│   │   ├── client.ts
+│   │   ├── createClient.ts
+│   │   ├── baseResources.ts
+│   │   ├── withRetry.ts
+│   │   ├── axios.config.ts
+│   │   ├── interceptors.ts
+│   │   ├── constants.ts
+│   │   └── index.ts
+│   │
+│   ├── accounts/
+│   │   ├── auth.service.ts
+│   │   ├── user.service.ts
+│   │   └── index.ts
+│   │
+│   ├── tenants/
+│   │   ├── tenant.service.ts
+│   │   └── index.ts
+│   │
+│   ├── inventory/
+│   │   ├── stock.service.ts
+│   │   ├── movement.service.ts
+│   │   └── index.ts
+│   │
+│   ├── products/
+│   │   ├── product.service.ts
+│   │   └── index.ts
+│   │
+│   └── warehouses/
+│       ├── warehouse.service.ts
+│       └── index.ts
+│
+├── store/
+│   ├── accounts/
+│   │   ├── slices/
+│   │   │   ├── auth.slice.ts
+│   │   │   └── user.slice.ts
+│   │   ├── selectors/
+│   │   │   └── auth.selectors.ts
+│   │   ├── middleware/
+│   │   │   └── auth.middleware.ts
+│   │   └── index.ts
+│   │
+│   ├── inventory/
+│   │   ├── slices/
+│   │   ├── selectors/
+│   │   ├── middleware/
+│   │   └── index.ts
+│   │
+│   ├── products/
+│   │   ├── slices/
+│   │   ├── selectors/
+│   │   ├── middleware/
+│   │   └── index.ts
+│   │
+│   ├── warehouses/
+│   │   ├── slices/
+│   │   ├── selectors/
+│   │   ├── middleware/
+│   │   └── index.ts
+│   │
+│   ├── rootReducer.ts
+│   ├── store.ts
+│   ├── hooks.ts
+│   └── index.ts
+│
+├── hooks/
+│   ├── accounts/
+│   │   ├── useAuth.ts
+│   │   └── useCurrentUser.ts
+│   ├── inventory/
+│   ├── products/
+│   ├── warehouses/
+│   └── index.ts
+│
+├── components/
+│   ├── global/
+│   │   ├── navigation/
+│   │   ├── sidebar/
+│   │   ├── topbar/
+│   │   ├── buttons/
+│   │   ├── inputs/
+│   │   ├── dialogs/
+│   │   ├── tables/
+│   │   ├── feedback/
+│   │   └── global.css
+│   │
+│   ├── accounts/
+│   │   ├── auth/
+│   │   │   ├── LoginForm.tsx
+│   │   │   ├── RegisterForm.tsx
+│   │   │   └── auth.css
+│   │   ├── users/
+│   │   ├── common/
+│   │   │   └── common.css
+│   │   └── accounts.css
+│   │
+│   ├── inventory/
+│   │   ├── stock/
+│   │   ├── movements/
+│   │   ├── common/
+│   │   └── inventory.css
+│   │
+│   ├── products/
+│   │   ├── catalog/
+│   │   ├── categories/
+│   │   ├── common/
+│   │   └── products.css
+│   │
+│   └── warehouses/
+│       ├── management/
+│       ├── transfers/
+│       ├── common/
+│       └── warehouses.css
+│
+├── providers/
+│   ├── index.tsx
+│   ├── StoreProvider.tsx
+│   ├── ThemeProvider.tsx
+│   ├── QueryProvider.tsx
+│   ├── RouterProvider.tsx
+│   └── ErrorBoundaryProvider.tsx
+│
+├── contexts/
+│   ├── accounts/
+│   │   └── AuthContext.tsx
+│   ├── tenants/
+│   │   └── TenantContext.tsx
+│   ├── inventory/
+│   │   └── InventoryContext.tsx
+│   └── index.ts
+│
+├── pages/
+│   ├── accounts/
+│   │   ├── LoginPage.tsx
+│   │   ├── RegisterPage.tsx
+│   │   └── ForgotPasswordPage.tsx
+│   │
+│   ├── dashboard/
+│   │   └── DashboardPage.tsx
+│   │
+│   ├── inventory/
+│   ├── products/
+│   ├── warehouses/
+│   ├── purchases/
+│   ├── suppliers/
+│   ├── reports/
+│   └── settings/
+│
+├── routes/
+│   ├── index.tsx
+│   ├── PublicRoutes.tsx
+│   ├── PrivateRoutes.tsx
+│   ├── accounts.routes.tsx
+│   ├── inventory.routes.tsx
+│   ├── products.routes.tsx
+│   ├── warehouses.routes.tsx
+│   └── route.types.ts
+│
+├── layouts/
+│   ├── MainLayout.tsx
+│   ├── AuthLayout.tsx
+│   ├── DashboardLayout.tsx
+│   └── layouts.css
+│
+├── utils/
+│   ├── formatters/
+│   ├── validators/
+│   ├── storage/
+│   ├── helpers/
+│   └── index.ts
+│
+├── styles/
+│   ├── variables.css
+│   ├── reset.css
+│   ├── typography.css
+│   ├── themes.css
+│   ├── utilities.css
+│   └── index.css
+│
+├── index.css
+├── App.tsx
+└── main.tsx

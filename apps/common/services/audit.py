@@ -51,6 +51,26 @@ def _target_id_of(instance):
     return str(instance.pk) if instance.pk is not None else ""
 
 
+def _sanitize_metadata(metadata):
+    if metadata is None:
+        return None
+    if not isinstance(metadata, dict):
+        return {"value": str(metadata)}
+    cleaned = {}
+    for key, value in metadata.items():
+        if value is None:
+            continue
+        if isinstance(value, (str, int, float, bool)):
+            cleaned[str(key)] = value
+        elif isinstance(value, (list, tuple)):
+            cleaned[str(key)] = [str(v) if not isinstance(v, (str, int, float, bool)) else v for v in value]
+        elif isinstance(value, dict):
+            cleaned[str(key)] = {str(k): str(v) if not isinstance(v, (str, int, float, bool)) else v for k, v in value.items()}
+        else:
+            cleaned[str(key)] = str(value)
+    return cleaned
+
+
 @transaction.atomic
 def record_audit(
     *,
@@ -64,21 +84,28 @@ def record_audit(
     actor=None,
     tenant=None,
     tenant_required=None,
+    require_target=None,
     request=None,
 ):
     if action not in AuditAction.values:
         raise DomainError("Unsupported audit action.", details={"action": action})
 
     resolved_actor = _resolve_actor(actor)
+    if require_target is None:
+        require_target = target is not None
     if tenant_required is None:
-        tenant_required = target is not None
+        tenant_required = require_target and resolved_actor is not None
     resolved_tenant = _resolve_tenant(tenant, required=tenant_required)
 
     resolved_target_type = target_type if target_type is not None else _target_type_of(target)
     resolved_target_id = target_id if target_id is not None else _target_id_of(target)
 
-    if not resolved_target_type or not resolved_target_id:
-        raise DomainError("Audit target type and id are required.", details={"target_type": resolved_target_type, "target_id": resolved_target_id})
+    if require_target:
+        if not resolved_target_type or not resolved_target_id:
+            raise DomainError("Audit target type and id are required.", details={"target_type": resolved_target_type, "target_id": resolved_target_id})
+    else:
+        if (resolved_target_type and not resolved_target_id) or (resolved_target_id and not resolved_target_type):
+            raise DomainError("Audit target type and id must be provided together.", details={"target_type": resolved_target_type, "target_id": resolved_target_id})
 
     resolved_request = request if request is not None else current_request()
 
@@ -86,12 +113,17 @@ def record_audit(
         tenant=resolved_tenant,
         actor=resolved_actor,
         action=action,
-        target_type=resolved_target_type,
-        target_id=resolved_target_id,
+        target_type=resolved_target_type or "",
+        target_id=resolved_target_id or "",
         before=_snapshot(before) if before is not None else None,
         after=_snapshot(after) if after is not None else None,
-        metadata=metadata,
+        metadata=_sanitize_metadata(metadata),
         actor_ip=_client_ip_from_request(resolved_request),
         user_agent=_user_agent_from_request(resolved_request),
     )
     return event
+
+
+@transaction.atomic
+def record_security_event(*, action, actor=None, tenant=None, metadata=None, request=None, target=None):
+    return record_audit(action=action, actor=actor, tenant=tenant, tenant_required=False, require_target=target is not None, target=target, metadata=metadata, request=request)

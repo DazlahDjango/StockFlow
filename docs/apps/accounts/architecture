@@ -1,103 +1,253 @@
-apps/
-└── accounts/
-    │
+apps/accounts/
+├── __init__.py
+├── apps.py
+├── admin.py
+├── constants.py
+├── exceptions.py
+├── signals.py
+├── validators.py
+├── urls.py
+│
+├── models/
+│   ├── __init__.py
+│   ├── user.py
+│   ├── profile.py
+│   ├── role.py
+│   ├── permission.py
+│   ├── session.py
+│   ├── mfa.py
+│   ├── login_attempt.py
+│   ├── preferences.py
+│   ├── password_history.py
+│   ├── email_verification.py
+│   ├── password_reset.py
+│   └── api_key.py
+│
+├── querysets/
+│   ├── __init__.py
+│   ├── base.py
+│   ├── user.py
+│   ├── profile.py
+│   ├── role.py
+│   ├── permission.py
+│   ├── session.py
+│   ├── mfa.py
+│   ├── login_attempt.py
+│   ├── preferences.py
+│   ├── password_history.py
+│   ├── email_verification.py
+│   ├── password_reset.py
+│   └── api_key.py
+│
+├── managers/
+│   ├── __init__.py
+│   ├── base.py
+│   ├── user.py
+│   ├── profile.py
+│   ├── role.py
+│   ├── permission.py
+│   ├── session.py
+│   ├── mfa.py
+│   ├── login_attempt.py
+│   ├── preferences.py
+│   ├── password_history.py
+│   ├── email_verification.py
+│   ├── password_reset.py
+│   └── api_key.py
+│
+├── services/
+│   ├── __init__.py
+│   ├── auth/
+│   │   ├── __init__.py
+│   │   ├── authentication.py
+│   │   ├── jwt.py
+│   │   ├── mfa.py
+│   │   ├── password.py
+│   │   ├── session.py
+│   │   └── api_key.py
+│   ├── registration/
+│   │   ├── __init__.py
+│   │   ├── user_registration.py
+│   │   ├── tenant_registration.py
+│   │   ├── invitation.py
+│   │   └── email_verification.py
+│   ├── authorization/
+│   │   ├── __init__.py
+│   │   ├── rbac.py
+│   │   ├── permissions.py
+│   │   └── tenant_access.py
+│   ├── profile/
+│   │   ├── __init__.py
+│   │   ├── profile_manager.py
+│   │   ├── avatar.py
+│   │   └── preferences.py
+│   ├── security/
+│   │   ├── __init__.py
+│   │   ├── login_attempt.py
+│   │   ├── password_policy.py
+│   │   └── lockout.py
+│   ├── audit/
+│   │   ├── __init__.py
+│   │   └── account_audit.py          # thin adapter over common audit
+│   └── sso/
+│       ├── __init__.py
+│       ├── oauth.py
+│       ├── saml.py
+│       └── ldap.py
+│
+├── access/
+│   ├── __init__.py
+│   ├── policies.py
+│   ├── assertions.py
+│   ├── actor.py
+│   └── registry.py
+│
+├── middleware/
+│   ├── __init__.py
+│   ├── authentication.py
+│   ├── mfa_gate.py
+│   ├── session_activity.py
+│   └── login_attempt.py
+│
+├── api/
+│   ├── __init__.py
+│   └── v1/
+│       ├── __init__.py
+│       ├── serializers/
+│       │   ├── __init__.py
+│       │   ├── auth.py
+│       │   ├── user.py
+│       │   ├── profile.py
+│       │   ├── role.py
+│       │   ├── permission.py
+│       │   ├── session.py
+│       │   ├── mfa.py
+│       │   ├── password.py
+│       │   ├── email_verification.py
+│       │   ├── invitation.py
+│       │   ├── preferences.py
+│       │   └── api_key.py
+│       ├── permissions/
+│       │   ├── __init__.py
+│       │   ├── base.py
+│       │   ├── role.py
+│       │   ├── tenant.py
+│       │   ├── mfa.py
+│       │   └── ownership.py
+│       ├── views/
+│       │   ├── __init__.py
+│       │   ├── auth.py
+│       │   ├── registration.py
+│       │   ├── user.py
+│       │   ├── profile.py
+│       │   ├── role.py
+│       │   ├── permission.py
+│       │   ├── session.py
+│       │   ├── mfa.py
+│       │   ├── password.py
+│       │   ├── email_verification.py
+│       │   ├── invitation.py
+│       │   ├── preferences.py
+│       │   └── api_key.py
+│       ├── filters/
+│       │   ├── __init__.py
+│       │   ├── user.py
+│       │   ├── session.py
+│       │   └── login_attempt.py
+│       ├── pagination.py
+│       ├── throttles.py
+│       └── urls.py
+│
+├── tasks/
+│   ├── __init__.py
+│   ├── email.py
+│   ├── cleanup.py
+│   ├── session_cleanup.py
+│   ├── login_attempt_cleanup.py
+│   └── audit_retention.py
+│
+├── consumers/
+│   ├── __init__.py
+│   ├── routing.py
+│   └── notifications.py
+│
+└── tests/
     ├── __init__.py
-    ├── apps.py
-    ├── admin.py
-    ├── signals.py
-    ├── tests/
+    ├── conftest.py
+    ├── factories/
     │   ├── __init__.py
-    │   ├── test_models.py
-    │   ├── test_managers.py
-    │   ├── test_services.py
-    │   ├── test_signals.py
-    │   └── test_api/
-    │       ├── __init__.py
-    │       ├── test_serializers.py
-    │       ├── test_views.py
-    │       └── test_permissions.py
-    │
-    ├── constants.py
-    ├── validators.py
-    ├── utils.py
-    ├── exceptions.py
-    │
-    ├── managers/
-    │   ├── __init__.py
-    │   ├── base.py
-    │   ├── user.py
-    │   └── ...
-    │
-    ├── models/
-    │   ├── __init__.py
-    │   ├── base.py
     │   ├── user.py
     │   ├── profile.py
     │   ├── role.py
-    │   ├── permission.py
-    │   ├── user_session.py
-    │   └── ...
-    │
+    │   ├── session.py
+    │   ├── mfa.py
+    │   └── api_key.py
+    ├── models/
+    │   ├── __init__.py
+    │   ├── test_user.py
+    │   ├── test_profile.py
+    │   ├── test_role.py
+    │   ├── test_session.py
+    │   └── test_mfa.py
+    ├── querysets/
+    │   ├── __init__.py
+    │   ├── test_user.py
+    │   ├── test_session.py
+    │   └── test_tenant_scoping.py
+    ├── managers/
+    │   ├── __init__.py
+    │   └── test_user.py
     ├── services/
     │   ├── __init__.py
-    │   ├── authentication.py
-    │   ├── registration.py
-    │   ├── user.py
-    │   ├── password.py
-    │   ├── role.py
-    │   └── ...
-    │
-    ├── middlewares/
+    │   ├── auth/
+    │   │   ├── test_authentication.py
+    │   │   ├── test_jwt.py
+    │   │   ├── test_mfa.py
+    │   │   ├── test_password.py
+    │   │   └── test_session.py
+    │   ├── registration/
+    │   │   ├── test_user_registration.py
+    │   │   ├── test_tenant_registration.py
+    │   │   ├── test_invitation.py
+    │   │   └── test_email_verification.py
+    │   ├── authorization/
+    │   │   ├── test_rbac.py
+    │   │   ├── test_permissions.py
+    │   │   └── test_tenant_access.py
+    │   ├── profile/
+    │   │   ├── test_profile_manager.py
+    │   │   └── test_preferences.py
+    │   ├── security/
+    │   │   ├── test_login_attempt.py
+    │   │   ├── test_password_policy.py
+    │   │   └── test_lockout.py
+    │   └── sso/
+    │       ├── test_oauth.py
+    │       └── test_saml.py
+    ├── access/
     │   ├── __init__.py
-    │   ├── authentication.py
-    │   ├── account_status.py
-    │   └── ...
-    │
+    │   ├── test_policies.py
+    │   └── test_assertions.py
+    ├── api/
+    │   ├── __init__.py
+    │   └── v1/
+    │       ├── test_auth_endpoints.py
+    │       ├── test_user_endpoints.py
+    │       ├── test_role_endpoints.py
+    │       ├── test_session_endpoints.py
+    │       ├── test_mfa_endpoints.py
+    │       └── test_invitation_endpoints.py
+    ├── middleware/
+    │   ├── __init__.py
+    │   ├── test_authentication.py
+    │   └── test_mfa_gate.py
     ├── tasks/
     │   ├── __init__.py
-    │   ├── celery.py
-    │   ├── authentication.py
-    │   ├── user.py
-    │   └── ...
-    │
-    ├── consumers/
-    │   ├── __init__.py
-    │   ├── routing.py
-    │   ├── authentication.py
-    │   └── ...
-    │
-    └── api/
+    │   ├── test_email_tasks.py
+    │   └── test_cleanup_tasks.py
+    └── integration/
         ├── __init__.py
-        ├── urls.py
-        │
-        ├── schema/
-        │   ├── __init__.py
-        │   └── ...
-        │
-        ├── pagination/
-        │   ├── __init__.py
-        │   └── ...
-        │
-        ├── filters/
-        │   ├── __init__.py
-        │   └── ...
-        │
-        ├── serializers/
-        │   ├── __init__.py
-        │   ├── authentication.py
-        │   ├── registration.py
-        │   ├── user.py
-        │   └── ...
-        │
-        ├── views/
-        │   ├── __init__.py
-        │   ├── authentication.py
-        │   ├── registration.py
-        │   ├── user.py
-        │   └── ...
-        │
-        └── permissions/
-            ├── __init__.py
-            ├── base.py
-            ├── user.py
-            └── ...
+        ├── test_auth_flow.py
+        ├── test_tenant_isolation.py
+        ├── test_account_lifecycle.py
+        └── test_mfa_flow.py
