@@ -24,31 +24,20 @@ class MFADeviceViewSet(GenericViewSet):
         if tenant is None:
             return MFADevice.objects.none()
         parent_user_pk = self.kwargs.get("user_pk")
-        if parent_user_pk:
-            from apps.accounts.models.user import User
-            actor = getattr(self.request, "actor", None)
-            if actor is None or not (actor.is_tenant_admin or actor.is_platform_admin):
-                from apps.accounts.exceptions import PermissionDeniedError
-                raise PermissionDeniedError(message="Administrator privileges required for nested access.")
-            return MFADevice.objects.for_tenant(tenant).by_user_id(parent_user_pk).alive()
-        base = MFADevice.objects.for_tenant(tenant).alive()
         actor = getattr(self.request, "actor", None)
-        if actor is not None and (actor.is_tenant_admin or actor.is_platform_admin):
-            return base
-        return base.by_user(self.request.user)
+        if parent_user_pk:
+            if actor is None or not (actor.is_tenant_admin or actor.is_platform_admin or actor.is_superuser):
+                from apps.accounts.exceptions import PermissionDeniedError
+                raise PermissionDeniedError(message="Administrator privileges required for nested user resources.")
+            return MFADevice.objects.for_tenant(tenant).by_user_id(parent_user_pk).alive()
+        return MFADevice.objects.for_tenant(tenant).by_user(self.request.user).alive()
 
     def list(self, request):
-        tenant = getattr(request, "tenant", None)
-        if tenant is None:
-            raise TenantContextMissingError()
-        devices = MFAService.list_devices(user=request.user, tenant=tenant)
-        return Response({"success": True, "data": MFADeviceSerializer(devices, many=True).data}, status=status.HTTP_200_OK)
+        queryset = self.get_queryset()
+        return Response({"success": True, "data": MFADeviceSerializer(queryset, many=True).data}, status=status.HTTP_200_OK)
 
     def retrieve(self, request, pk=None):
-        tenant = getattr(request, "tenant", None)
-        if tenant is None:
-            raise TenantContextMissingError()
-        device = MFADevice.objects.for_tenant(tenant).by_user(request.user).filter(pk=pk).first()
+        device = self.get_queryset().filter(pk=pk).first()
         if device is None:
             from apps.accounts.exceptions import MFADeviceNotFoundError
             raise MFADeviceNotFoundError()

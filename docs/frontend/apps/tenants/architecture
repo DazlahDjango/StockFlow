@@ -1,0 +1,143 @@
+src/
+├── constants/
+│   ├── api/
+│   │   └── tenants.ts              ← endpoint path builders
+│   └── routes/
+│       └── tenants.ts              ← route path constants
+│
+├── types/
+│   └── tenants/
+│       ├── tenant.types.ts         ← Tenant, TenantSettings, TenantDomain
+│       ├── membership.types.ts     ← TenantMembership, Invitation
+│       ├── context.types.ts        ← ContextRead shape, Permission union
+│       ├── dto.types.ts            ← Create/Update/Reset request payloads
+│       └── index.ts
+│
+├── services/
+│   └── tenants/
+│       ├── tenant.service.ts       ← list/create/get/patch/activate/suspend/archive/transfer
+│       ├── membership.service.ts   ← list/invite/detail/changeRole/suspend/reactivate/remove
+│       ├── invitation.service.ts   ← list/revoke/accept/decline
+│       ├── domain.service.ts       ← list/create/verify/delete
+│       ├── settings.service.ts     ← get/patch/reset
+│       ├── context.service.ts      ← GET /t/{slug}/context/
+│       └── index.ts
+│
+├── store/
+│   └── tenants/
+│       ├── slices/
+│       │   ├── tenant.slice.ts
+│       │   ├── membership.slice.ts
+│       │   ├── invitation.slice.ts
+│       │   ├── domain.slice.ts
+│       │   ├── settings.slice.ts
+│       │   └── context.slice.ts
+│       ├── selectors/
+│       │   ├── tenant.selectors.ts
+│       │   └── context.selectors.ts
+│       ├── middleware/
+│       │   └── tenant.middleware.ts   ← sets X-Tenant / refetch on slug change
+│       └── index.ts
+│
+├── hooks/
+│   └── tenants/
+│       ├── useTenant.ts
+│       ├── useTenantContext.ts
+│       ├── useMemberships.ts
+│       ├── useInvitations.ts
+│       ├── useDomains.ts
+│       ├── useTenantSettings.ts
+│       ├── usePermission.ts           ← reads ContextView.permissions (UX-only)
+│       └── index.ts
+│
+├── contexts/
+│   └── tenants/
+│       └── TenantContext.tsx          ← active slug, tenant summary, permissions
+│
+├── components/
+│   └── tenants/
+│       ├── common/
+│       │   ├── TenantGuard.tsx        ← resolves slug → context → renders children
+│       │   ├── RequirePermission.tsx  ← UX gating only
+│       │   ├── RoleBadge.tsx
+│       │   ├── StatusBadge.tsx
+│       │   └── tenants.css
+│       ├── tenant/
+│       │   ├── TenantSwitcher.tsx
+│       │   ├── TenantGeneralForm.tsx
+│       │   ├── TenantLifecycleActions.tsx
+│       │   └── TenantTransferOwnershipDialog.tsx
+│       ├── members/
+│       │   ├── MemberList.tsx
+│       │   ├── MemberRow.tsx
+│       │   ├── InviteMemberDialog.tsx
+│       │   ├── ChangeRoleDialog.tsx
+│       │   └── MemberActionsMenu.tsx
+│       ├── invitations/
+│       │   ├── PendingInvitationList.tsx
+│       │   ├── RevokeInvitationDialog.tsx
+│       │   ├── InvitationTokenReveal.tsx   ← one-time display, no persistence
+│       │   └── AcceptInvitePage.tsx
+│       ├── domains/
+│       │   ├── DomainList.tsx
+│       │   ├── AddDomainDialog.tsx
+│       │   ├── VerifyDomainDialog.tsx
+│       │   └── DomainVerificationToken.tsx
+│       └── settings/
+│           ├── TenantSettingsForm.tsx
+│           └── ResetSettingsDialog.tsx
+│
+├── pages/
+│   └── tenants/
+│       ├── TenantOverviewPage.tsx
+│       ├── TenantMembersPage.tsx
+│       ├── TenantInvitationsPage.tsx
+│       ├── TenantDomainsPage.tsx
+│       ├── TenantSettingsPage.tsx
+│       └── TenantOnboardingPage.tsx
+│
+└── routes/
+    └── tenants.routes.tsx           ← /t/:slug/... tree, lazy-loaded
+
+
+
+src/components/tenants/
+├── common/
+│   ├── TenantGuard.tsx
+│   ├── RequirePermission.tsx
+│   ├── RoleBadge.tsx
+│   ├── StatusBadge.tsx
+│   ├── TenantLoadingSkeleton.tsx
+│   ├── EmptyState.tsx
+│   ├── ConfirmDialog.tsx
+│   ├── PageHeader.tsx
+│   └── tenants.css
+├── tenant/
+│   ├── TenantSwitcher.tsx
+│   ├── TenantGeneralForm.tsx
+│   ├── TenantLifecycleActions.tsx
+│   ├── TenantTransferOwnershipDialog.tsx
+│   └── tenant.css
+├── members/
+│   ├── MemberList.tsx
+│   ├── MemberRow.tsx
+│   ├── InviteMemberDialog.tsx
+│   ├── ChangeRoleDialog.tsx
+│   ├── MemberActionsMenu.tsx
+│   └── members.css
+├── invitations/
+│   ├── PendingInvitationList.tsx
+│   ├── RevokeInvitationDialog.tsx
+│   ├── InvitationTokenReveal.tsx
+│   ├── AcceptInvitePage.tsx
+│   └── invitations.css
+├── domains/
+│   ├── DomainList.tsx
+│   ├── AddDomainDialog.tsx
+│   ├── VerifyDomainDialog.tsx
+│   ├── DomainVerificationToken.tsx
+│   └── domains.css
+└── settings/
+    ├── TenantSettingsForm.tsx
+    ├── ResetSettingsDialog.tsx
+    └── settings.css

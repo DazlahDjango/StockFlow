@@ -33,7 +33,9 @@
             ]
         },
         "types": [
-            "vite/client"
+            "vite/client",
+            "react",
+            "react-dom"
         ]
     },
     "include": [

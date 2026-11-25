@@ -40,10 +40,11 @@ class AccountAuthenticationMiddleware(MiddlewareMixin):
             return None
         if header.startswith(self.BEARER_PREFIX):
             self._authenticate_bearer(request, header[len(self.BEARER_PREFIX):].strip())
-            return None
-        if header.startswith(self.API_KEY_PREFIX):
+        elif header.startswith(self.API_KEY_PREFIX):
             self._authenticate_api_key(request, header[len(self.API_KEY_PREFIX):].strip())
-            return None
+        if request.access_context is not None:
+            from apps.accounts.access.actor import ActorResolver
+            ActorResolver.attach(request, actor=ActorResolver.resolve(request))
         return None
 
     def _authenticate_bearer(self, request, token):

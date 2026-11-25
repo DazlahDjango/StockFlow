@@ -1,25 +1,29 @@
-const timeout = Number(
-    import.meta.env.VITE_API_TIMEOUT_MS ?? 15000
-);
-
-if (!Number.isFinite(timeout) || timeout < 1000) {
-    throw new Error(
-        "VITE_API_TIMEOUT_MS must be at least 1000."
-    );
+interface Env {
+    apiBaseUrl: string;
+    apiTimeoutMs: number;
+    apiRetryAttempts: number;
+    apiRetryBaseDelayMs: number;
+    circuitBreakerThreshold: number;
+    circuitBreakerCooldownMs: number;
+    isDev: boolean;
+    isProd: boolean;
 }
 
-const baseURL = import.meta.env.VITE_API_BASE_URL?.trim();
+const readInt = (value: string | undefined, fallback: number): number => {
+    if (!value) {
+        return fallback;
+    }
+    const parsed = Number.parseInt(value, 10);
+    return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
+};
 
-if (!baseURL && import.meta.env.PROD) {
-    throw new Error(
-        "VITE_API_BASE_URL is required in production."
-    );
-}
-
-export const env = {
-    appName: import.meta.env.VITE_APP_NAME || "StockFlow",
-    apiBaseUrl: baseURL || "http://127.0.0.1:8000",
-    apiTimeoutMs: timeout,
-    apiWithCredentials:
-        import.meta.env.VITE_API_WITH_CREDENTIALS === "true",
-} as const;
+export const env: Env = {
+    apiBaseUrl: import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000/api",
+    apiTimeoutMs: readInt(import.meta.env.VITE_API_TIMEOUT_MS, 20000),
+    apiRetryAttempts: readInt(import.meta.env.VITE_API_RETRY_ATTEMPTS, 2),
+    apiRetryBaseDelayMs: readInt(import.meta.env.VITE_API_RETRY_BASE_DELAY_MS, 400),
+    circuitBreakerThreshold: readInt(import.meta.env.VITE_CIRCUIT_BREAKER_THRESHOLD, 5),
+    circuitBreakerCooldownMs: readInt(import.meta.env.VITE_CIRCUIT_BREAKER_COOLDOWN_MS, 30000),
+    isDev: import.meta.env.DEV,
+    isProd: import.meta.env.PROD,
+};

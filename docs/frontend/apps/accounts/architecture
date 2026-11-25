@@ -1,0 +1,200 @@
+src/
+├── constants/
+│   ├── api/
+│   │   └── accounts.ts
+│   └── routes/
+│       └── accounts.ts
+│
+├── types/
+│   └── accounts/
+│       ├── user.types.ts
+│       ├── auth.types.ts
+│       ├── session.types.ts
+│       ├── mfa.types.ts
+│       ├── role.types.ts
+│       ├── permission.types.ts
+│       ├── profile.types.ts
+│       ├── preferences.types.ts
+│       ├── apiKey.types.ts
+│       ├── invitation.types.ts
+│       ├── password.types.ts
+│       ├── emailVerification.types.ts
+│       └── index.ts
+│
+├── services/
+│   └── accounts/
+│       ├── auth.service.ts
+│       ├── user.service.ts
+│       ├── profile.service.ts
+│       ├── preferences.service.ts
+│       ├── session.service.ts
+│       ├── mfa.service.ts
+│       ├── password.service.ts
+│       ├── emailVerification.service.ts
+│       ├── apiKey.service.ts
+│       ├── role.service.ts
+│       ├── permission.service.ts
+│       ├── invitation.service.ts
+│       └── index.ts
+│
+├── store/
+│   └── accounts/
+│       ├── slices/
+│       │   ├── auth.slice.ts
+│       │   ├── user.slice.ts
+│       │   ├── profile.slice.ts
+│       │   ├── preferences.slice.ts
+│       │   ├── session.slice.ts
+│       │   ├── mfa.slice.ts
+│       │   ├── apiKey.slice.ts
+│       │   ├── role.slice.ts
+│       │   ├── permission.slice.ts
+│       │   └── invitation.slice.ts
+│       ├── selectors/
+│       │   ├── auth.selectors.ts
+│       │   ├── user.selectors.ts
+│       │   ├── profile.selectors.ts
+│       │   ├── preferences.selectors.ts
+│       │   ├── session.selectors.ts
+│       │   ├── mfa.selectors.ts
+│       │   ├── apiKey.selectors.ts
+│       │   ├── role.selectors.ts
+│       │   ├── permission.selectors.ts
+│       │   └── invitation.selectors.ts
+│       ├── middleware/
+│       │   └── auth.middleware.ts
+│       └── index.ts
+│
+├── hooks/
+│   └── accounts/
+│       ├── useAuth.ts
+│       ├── useCurrentUser.ts
+│       ├── useLogin.ts
+│       ├── useRegister.ts
+│       ├── useLogout.ts
+│       ├── useMfa.ts
+│       ├── usePassword.ts
+│       ├── useEmailVerification.ts
+│       ├── useSession.ts
+│       ├── useApiKeys.ts
+│       ├── useProfile.ts
+│       ├── usePreferences.ts
+│       ├── useRoles.ts
+│       ├── usePermissions.ts
+│       ├── useInvitations.ts
+│       └── index.ts
+│
+├── components/
+│   └── accounts/
+│       ├── auth/
+│       │   ├── LoginForm.tsx
+│       │   ├── RegisterForm.tsx
+│       │   ├── ForgotPasswordForm.tsx
+│       │   ├── ResetPasswordForm.tsx
+│       │   ├── VerifyEmailNotice.tsx
+│       │   ├── MfaChallengeForm.tsx
+│       │   ├── MfaEnrollForm.tsx
+│       │   ├── MfaDisableForm.tsx
+│       │   ├── PasswordChangeForm.tsx
+│       │   └── auth.css
+│       ├── users/
+│       │   ├── UserList.tsx
+│       │   ├── UserCard.tsx
+│       │   ├── UserDetail.tsx
+│       │   ├── UserEditForm.tsx
+│       │   ├── UserStatusBadge.tsx
+│       │   ├── UserActivateDialog.tsx
+│       │   ├── UserDeactivateDialog.tsx
+│       │   ├── UserDeleteDialog.tsx
+│       │   ├── UserInviteForm.tsx
+│       │   └── users.css
+│       ├── sessions/
+│       │   ├── SessionList.tsx
+│       │   ├── SessionCard.tsx
+│       │   ├── SessionRevokeDialog.tsx
+│       │   ├── SessionRevokeAllDialog.tsx
+│       │   └── sessions.css
+│       ├── mfa/
+│       │   ├── MfaDeviceList.tsx
+│       │   ├── MfaDeviceCard.tsx
+│       │   ├── MfaBackupCodes.tsx
+│       │   ├── MfaRegenerateBackupCodesDialog.tsx
+│       │   ├── MfaRemoveDeviceDialog.tsx
+│       │   └── mfa.css
+│       ├── apiKeys/
+│       │   ├── ApiKeyList.tsx
+│       │   ├── ApiKeyCard.tsx
+│       │   ├── ApiKeyCreateForm.tsx
+│       │   ├── ApiKeyCreatedDialog.tsx
+│       │   ├── ApiKeyRevokeDialog.tsx
+│       │   └── apiKeys.css
+│       ├── profile/
+│       │   ├── ProfileView.tsx
+│       │   ├── ProfileEditForm.tsx
+│       │   ├── AvatarUploader.tsx
+│       │   ├── AvatarRemoveDialog.tsx
+│       │   └── profile.css
+│       ├── preferences/
+│       │   ├── PreferencesView.tsx
+│       │   ├── PreferencesEditForm.tsx
+│       │   ├── NotificationChannelsForm.tsx
+│       │   ├── NotificationCategoriesForm.tsx
+│       │   ├── PreferencesResetDialog.tsx
+│       │   └── preferences.css
+│       ├── roles/
+│       │   ├── RoleList.tsx
+│       │   ├── RoleCard.tsx
+│       │   ├── RoleDetail.tsx
+│       │   ├── RoleForm.tsx
+│       │   ├── RolePermissionsPicker.tsx
+│       │   ├── RoleDeleteDialog.tsx
+│       │   └── roles.css
+│       ├── permissions/
+│       │   ├── PermissionList.tsx
+│       │   ├── PermissionCard.tsx
+│       │   ├── PermissionFilterBar.tsx
+│       │   └── permissions.css
+│       ├── invitations/
+│       │   ├── InvitationList.tsx
+│       │   ├── InvitationCard.tsx
+│       │   ├── InvitationSendForm.tsx
+│       │   ├── InvitationRevokeDialog.tsx
+│       │   ├── InvitationAcceptForm.tsx
+│       │   └── invitations.css
+│       ├── common/
+│       │   ├── RoleBadge.tsx
+│       │   ├── PermissionBadge.tsx
+│       │   ├── StatusBadge.tsx
+│       │   ├── SecurityBadge.tsx
+│       │   ├── LastSeenText.tsx
+│       │   ├── common.css
+│       │   └── index.ts
+│       └── accounts.css
+│
+├── contexts/
+│   └── accounts/
+│       └── AuthContext.tsx
+│
+├── pages/
+│   └── accounts/
+│       ├── LoginPage.tsx
+│       ├── RegisterPage.tsx
+│       ├── ForgotPasswordPage.tsx
+│       ├── ResetPasswordPage.tsx
+│       ├── VerifyEmailPage.tsx
+│       ├── MfaChallengePage.tsx
+│       ├── AcceptInvitationPage.tsx
+│       ├── UsersPage.tsx
+│       ├── UserDetailPage.tsx
+│       ├── ProfilePage.tsx
+│       ├── PreferencesPage.tsx
+│       ├── SessionsPage.tsx
+│       ├── SecurityPage.tsx
+│       ├── ApiKeysPage.tsx
+│       ├── RolesPage.tsx
+│       ├── RoleDetailPage.tsx
+│       ├── PermissionsPage.tsx
+│       └── InvitationsPage.tsx
+│
+└── routes/
+    └── accounts.routes.tsx

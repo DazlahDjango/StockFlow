@@ -28,16 +28,14 @@ class SessionViewSet(GenericViewSet):
         if tenant is None:
             return Session.objects.none()
         parent_user_pk = self.kwargs.get("user_pk")
+        actor = getattr(self.request, "actor", None)
         if parent_user_pk:
-            from apps.accounts.models.user import User
-            actor = getattr(self.request, "actor", None)
-            if actor is None or not (actor.is_tenant_admin or actor.is_platform_admin):
+            if actor is None or not (actor.is_tenant_admin or actor.is_platform_admin or actor.is_superuser):
                 from apps.accounts.exceptions import PermissionDeniedError
-                raise PermissionDeniedError(message="Administrator privileges required for nested access.")
+                raise PermissionDeniedError(message="Administrator privileges required for nested user resources.")
             return Session.objects.for_tenant(tenant).by_user_id(parent_user_pk).alive()
         base = Session.objects.for_tenant(tenant).alive()
-        actor = getattr(self.request, "actor", None)
-        if actor is not None and (actor.is_tenant_admin or actor.is_platform_admin):
+        if actor is not None and (actor.is_tenant_admin or actor.is_platform_admin or actor.is_superuser):
             return base
         return base.by_user(self.request.user)
 

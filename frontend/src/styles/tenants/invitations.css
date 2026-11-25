@@ -1,0 +1,54 @@
+.sf-invitation-list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sf-invitation-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sf-space-3);
+    min-height: 52px;
+    padding: var(--sf-space-2);
+    border-bottom: 1px solid var(--sf-border);
+}
+
+.sf-invitation-row:last-child {
+    border-bottom: none;
+}
+
+.sf-invitation-row__main {
+    display: flex;
+    align-items: center;
+    gap: var(--sf-space-3);
+    flex: 1;
+}
+
+.sf-invitation-row__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.sf-invitation-row__email {
+    font-size: var(--sf-text-base);
+    color: var(--sf-text);
+    font-weight: var(--sf-weight-medium);
+}
+
+.sf-invitation-row__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--sf-space-3);
+    font-size: var(--sf-text-xs);
+    color: var(--sf-text-muted);
+}
+
+.sf-invitation-row__side {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sf-space-2);
+}
