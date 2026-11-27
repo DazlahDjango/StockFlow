@@ -1,0 +1,198 @@
+/* ==========================================================================
+   StockFlow Preferences Module CSS
+   Class prefix: .acc-
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Layout & Containers
+   -------------------------------------------------------------------------- */
+.acc-preferences-container {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    max-width: 800px;
+}
+
+.acc-preferences-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.acc-page-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--sf-text);
+    margin: 0 0 4px 0;
+}
+
+.acc-preferences-content {
+    background-color: var(--sf-surface);
+    border: 1px solid var(--sf-border);
+    border-radius: var(--sf-radius-card);
+    padding: 32px;
+}
+
+.acc-preferences-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.acc-divider {
+    border: 0;
+    height: 1px;
+    background-color: var(--sf-border);
+    margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Tab Navigation
+   -------------------------------------------------------------------------- */
+.acc-tabs-nav {
+    display: flex;
+    gap: 8px;
+    border-bottom: 1px solid var(--sf-border);
+    padding-bottom: 1px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    /* Hide scrollbar for Firefox */
+}
+
+.acc-tabs-nav::-webkit-scrollbar {
+    display: none;
+    /* Hide scrollbar for Chrome/Safari */
+}
+
+.acc-tab-btn {
+    background: transparent;
+    border: none;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--sf-text-secondary);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+    white-space: nowrap;
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+.acc-tab-btn:hover {
+    color: var(--sf-text);
+}
+
+.acc-tab-btn-active {
+    color: var(--sf-primary);
+    border-bottom-color: var(--sf-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Checkbox Cards (for Notification Channels & Categories)
+   -------------------------------------------------------------------------- */
+.acc-checkbox-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.acc-checkbox-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    background-color: var(--sf-bg);
+    border: 1px solid var(--sf-border);
+    border-radius: var(--sf-radius-control);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+    position: relative;
+}
+
+.acc-checkbox-card:hover {
+    border-color: var(--sf-primary-hover);
+    background-color: var(--sf-surface-hover);
+}
+
+/* Highlight the card when the checkbox is checked */
+.acc-checkbox-card:has(.acc-checkbox:checked) {
+    border-color: var(--sf-primary);
+    background-color: rgba(139, 92, 246, 0.05);
+}
+
+.acc-checkbox-card input[type="checkbox"] {
+    margin-top: 4px;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--sf-primary);
+    cursor: pointer;
+}
+
+.acc-checkbox-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--sf-text-secondary);
+    margin-top: 2px;
+}
+
+.acc-checkbox-card:has(.acc-checkbox:checked) .acc-checkbox-card-icon {
+    color: var(--sf-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Utilities & Form Overrides
+   -------------------------------------------------------------------------- */
+.acc-settings-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 100%;
+    /* Override the default from profile.css if applied */
+}
+
+.acc-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.acc-mb-4 {
+    margin-bottom: 16px;
+}
+
+.acc-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Adjustments
+   -------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+    .acc-preferences-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .acc-preferences-header button {
+        width: 100%;
+    }
+
+    .acc-preferences-content {
+        padding: 20px;
+    }
+
+    .acc-form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .acc-checkbox-group {
+        grid-template-columns: 1fr;
+    }
+}

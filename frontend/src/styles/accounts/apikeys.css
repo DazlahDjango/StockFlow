@@ -1,0 +1,313 @@
+/* ==========================================================================
+   StockFlow API Keys Module CSS
+   Class prefix: .acc-
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Layouts & Grids
+   -------------------------------------------------------------------------- */
+.acc-apikeys-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.acc-flex-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.gap-1 {
+    gap: 4px;
+}
+
+.gap-2 {
+    gap: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   API Key Cards
+   -------------------------------------------------------------------------- */
+.acc-apikey-card {
+    background-color: var(--sf-surface);
+    border: 1px solid var(--sf-border);
+    border-radius: var(--sf-radius-card);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.acc-apikey-card:hover {
+    border-color: var(--sf-primary);
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.1);
+}
+
+.acc-apikey-card-revoked {
+    opacity: 0.6;
+    background-color: var(--sf-bg);
+}
+
+.acc-apikey-card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.acc-apikey-icon {
+    background-color: var(--sf-surface-elevated);
+    border: 1px solid var(--sf-border);
+    border-radius: var(--sf-radius-control);
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--sf-text-secondary);
+}
+
+.acc-apikey-title {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.acc-apikey-title h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--sf-text);
+    margin: 0;
+}
+
+.acc-apikey-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--sf-border);
+}
+
+.acc-apikey-detail-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--sf-text-secondary);
+}
+
+.acc-apikey-scopes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.acc-apikey-card-actions {
+    padding-top: 16px;
+    border-top: 1px solid var(--sf-border);
+}
+
+/* --------------------------------------------------------------------------
+   Forms & Modals
+   -------------------------------------------------------------------------- */
+.acc-checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.acc-checkbox-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+    background-color: var(--sf-surface);
+    border: 1px solid var(--sf-border);
+    border-radius: var(--sf-radius-control);
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.acc-checkbox-card:hover {
+    border-color: var(--sf-primary-hover);
+}
+
+.acc-checkbox-card input[type="checkbox"] {
+    margin-top: 2px;
+}
+
+/* Key Display (Show Once) */
+.acc-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(16, 11, 26, 0.85);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+}
+
+.acc-modal-content {
+    background-color: var(--sf-surface-elevated);
+    border: 1px solid var(--sf-border);
+    border-radius: var(--sf-radius-card);
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    display: flex;
+    flex-direction: column;
+}
+
+.acc-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--sf-border);
+}
+
+.acc-modal-header h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--sf-text);
+    margin: 0;
+}
+
+.acc-mfa-step {
+    padding: 24px;
+}
+
+.acc-mfa-step p {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.acc-auth-secret-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--sf-sidebar);
+    border: 1px dashed var(--sf-border);
+    border-radius: var(--sf-radius-control);
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+.acc-auth-secret-box code {
+    font-family: monospace;
+    font-size: 16px;
+    color: var(--sf-text);
+    letter-spacing: 1px;
+    word-break: break-all;
+}
+
+.acc-backup-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background-color: rgba(251, 191, 36, 0.1);
+    border: 1px solid rgba(251, 191, 36, 0.2);
+    padding: 16px;
+    border-radius: var(--sf-radius-control);
+}
+
+.acc-backup-warning p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--sf-warning);
+    line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   Utilities & Overrides
+   -------------------------------------------------------------------------- */
+.w-full {
+    width: 100%;
+}
+
+.font-mono {
+    font-family: 'Courier New', monospace;
+    letter-spacing: 1px;
+}
+
+.font-medium {
+    font-weight: 500;
+}
+
+.text-xs {
+    font-size: 12px;
+}
+
+.text-sm {
+    font-size: 14px;
+}
+
+.shrink-0 {
+    flex-shrink: 0;
+}
+
+.break-all {
+    word-break: break-all;
+}
+
+.m-0 {
+    margin: 0;
+}
+
+.mb-4 {
+    margin-bottom: 16px;
+}
+
+.acc-mt-4 {
+    margin-top: 16px;
+}
+
+.acc-text-danger {
+    color: var(--sf-danger);
+}
+
+.acc-text-muted {
+    color: var(--sf-text-muted);
+}
+
+.acc-text-secondary {
+    color: var(--sf-text-secondary);
+}
+
+.acc-text-success {
+    color: var(--sf-success);
+}
+
+.acc-text-warning {
+    color: var(--sf-warning);
+}
+
+.acc-tr-muted {
+    opacity: 0.6;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Adjustments
+   -------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+    .acc-apikeys-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .acc-modal-content {
+        max-height: 100vh;
+        border-radius: 0;
+    }
+
+    .acc-apikey-card-header {
+        flex-wrap: wrap;
+    }
+}

@@ -1,0 +1,445 @@
+/* ==========================================================================
+   StockFlow Users Module CSS
+   Class prefix: .acc-
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Layout & Containers
+   -------------------------------------------------------------------------- */
+.acc-module-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+.acc-user-detail-container {
+    background-color: var(--sf-surface);
+    border: 1px solid var(--sf-border);
+    border-radius: var(--sf-radius-card);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.acc-user-detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.acc-user-detail-profile {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.acc-user-detail-name {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--sf-text);
+    margin: 0 0 4px 0;
+}
+
+.acc-user-detail-actions {
+    display: flex;
+    gap: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Filters Bar
+   -------------------------------------------------------------------------- */
+.acc-filters-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    background-color: var(--sf-surface);
+    padding: 12px 16px;
+    border: 1px solid var(--sf-border);
+    border-radius: var(--sf-radius-card);
+}
+
+.acc-search-input-wrapper {
+    position: relative;
+    flex: 1;
+    min-width: 250px;
+}
+
+.acc-search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--sf-text-muted);
+}
+
+.acc-pl-10 {
+    padding-left: 38px !important;
+}
+
+.acc-select {
+    appearance: none;
+    width: auto;
+    min-width: 160px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2381758F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 36px;
+    cursor: pointer;
+}
+
+.acc-btn-text {
+    background: transparent;
+    border: none;
+    color: var(--sf-text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 12px;
+    border-radius: var(--sf-radius-control);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.acc-btn-text:hover {
+    background-color: var(--sf-surface-hover);
+    color: var(--sf-text);
+}
+
+/* --------------------------------------------------------------------------
+   Bulk Actions Bar
+   -------------------------------------------------------------------------- */
+.acc-bulk-actions-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--sf-surface-elevated);
+    border: 1px solid var(--sf-primary);
+    border-radius: var(--sf-radius-card);
+    padding: 12px 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    animation: slideDown 0.2s ease-out;
+}
+
+.acc-bulk-count {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--sf-accent-soft);
+}
+
+.acc-bulk-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.acc-btn-sm {
+    padding: 6px 12px;
+    font-size: 13px;
+    width: auto;
+}
+
+.acc-bulk-clear {
+    color: var(--sf-text-muted);
+    margin-left: 16px;
+}
+
+/* --------------------------------------------------------------------------
+   Tables
+   -------------------------------------------------------------------------- */
+.acc-table-container {
+    width: 100%;
+    overflow-x: auto;
+    background-color: var(--sf-surface);
+    border: 1px solid var(--sf-border);
+    border-radius: var(--sf-radius-card);
+}
+
+.acc-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.acc-table th {
+    position: sticky;
+    top: 0;
+    background-color: var(--sf-surface-elevated);
+    padding: 12px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--sf-text-secondary);
+    border-bottom: 1px solid var(--sf-border);
+    z-index: 10;
+}
+
+.acc-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--sf-border);
+    vertical-align: middle;
+    height: 52px;
+    /* Spec: 44-52px */
+}
+
+.acc-tr {
+    transition: background-color 0.15s ease;
+    cursor: pointer;
+}
+
+.acc-tr:hover {
+    background-color: var(--sf-surface-hover);
+}
+
+.acc-tr-selected {
+    background-color: rgba(139, 92, 246, 0.05);
+}
+
+.acc-tr-selected:hover {
+    background-color: rgba(139, 92, 246, 0.1);
+}
+
+.acc-th-checkbox,
+.acc-td-checkbox {
+    width: 48px;
+    text-align: center;
+    padding: 0 !important;
+}
+
+.acc-th-actions,
+.acc-td-actions {
+    width: 60px;
+    text-align: right;
+}
+
+/* --------------------------------------------------------------------------
+   Table Specific Cells
+   -------------------------------------------------------------------------- */
+.acc-table-user-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.acc-table-user-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.acc-table-user-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--sf-text);
+}
+
+.acc-table-user-email {
+    font-size: 12px;
+    color: var(--sf-text-muted);
+}
+
+.acc-icon-btn {
+    background: transparent;
+    border: none;
+    color: var(--sf-text-secondary);
+    cursor: pointer;
+    padding: 6px;
+    border-radius: var(--sf-radius-control);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.acc-icon-btn:hover {
+    background-color: var(--sf-surface-hover);
+    color: var(--sf-text);
+}
+
+/* --------------------------------------------------------------------------
+   User Cards
+   -------------------------------------------------------------------------- */
+.acc-user-card {
+    background-color: var(--sf-surface);
+    border: 1px solid var(--sf-border);
+    border-radius: var(--sf-radius-card);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.acc-user-card:hover {
+    border-color: var(--sf-primary);
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.1);
+}
+
+.acc-user-card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    position: relative;
+}
+
+.acc-user-card-title {
+    flex: 1;
+}
+
+.acc-user-card-title h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--sf-text);
+    margin: 0 0 2px 0;
+}
+
+.acc-user-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--sf-border);
+}
+
+.acc-user-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--sf-text-secondary);
+}
+
+.acc-user-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid var(--sf-border);
+}
+
+/* --------------------------------------------------------------------------
+   User Detail View
+   -------------------------------------------------------------------------- */
+.acc-user-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+.acc-detail-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.acc-detail-label {
+    display: block;
+    font-size: 12px;
+    color: var(--sf-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.acc-detail-value {
+    font-size: 14px;
+    color: var(--sf-text);
+    font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   Form Actions
+   -------------------------------------------------------------------------- */
+.acc-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--sf-border);
+}
+
+/* --------------------------------------------------------------------------
+   Utilities & Animations
+   -------------------------------------------------------------------------- */
+.acc-cursor-pointer {
+    cursor: pointer;
+}
+
+.acc-flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.acc-ml-2 {
+    margin-left: 8px;
+}
+
+.acc-mt-2 {
+    margin-top: 8px;
+}
+
+.acc-mb-4 {
+    margin-bottom: 16px;
+}
+
+.acc-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--sf-border);
+    border-top-color: var(--sf-primary);
+    border-radius: 50%;
+    animation: acc-spin-anim 1s linear infinite;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Adjustments
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    .acc-user-detail-header {
+        flex-direction: column;
+    }
+
+    .acc-user-detail-actions {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .acc-bulk-actions-bar {
+        flex-direction: column;
+        gap: 16px;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .acc-bulk-buttons {
+        justify-content: center;
+    }
+
+    .acc-bulk-clear {
+        margin-left: 0;
+    }
+
+    .acc-table th,
+    .acc-table td {
+        padding: 12px;
+    }
+}

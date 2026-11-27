@@ -1,0 +1,143 @@
+apps/inventory/
+├── __init__.py
+├── apps.py
+├── admin.py
+├── constants.py
+├── exceptions.py
+├── signals.py
+├── validators.py
+├── urls.py
+│
+├── models/
+│   ├── __init__.py
+│   ├── stock_movement.py          # append-only ledger (source of truth)
+│   ├── stock_balance.py           # balance projection (derived from ledger)
+│   ├── stock_reservation.py       # reserved quantities (sales/procurement holds)
+│   ├── stock_transfer.py          # transfer header (source → destination warehouse)
+│   ├── stock_transfer_line.py     # transfer lines referencing movement pairs
+│   ├── stock_adjustment.py        # adjustment header (reason, approval)
+│   ├── stock_adjustment_line.py   # adjustment lines referencing ledger movements
+│   ├── stock_count.py             # count session header (scope, status)
+│   ├── stock_count_line.py        # counted vs book, variance
+│   ├── movement_reference.py      # idempotency / durable operation references
+│   └── enums.py                   # movement type, reason, state enums (if not in constants)
+│
+├── querysets/
+│   ├── __init__.py
+│   ├── base.py                    # fail-closed tenant-scoped base queryset
+│   ├── stock_movement.py
+│   ├── stock_balance.py
+│   ├── stock_reservation.py
+│   ├── stock_transfer.py
+│   ├── stock_adjustment.py
+│   ├── stock_count.py
+│   └── movement_reference.py
+│
+├── managers/
+│   ├── __init__.py
+│   ├── base.py
+│   ├── stock_movement.py
+│   ├── stock_balance.py
+│   ├── stock_reservation.py
+│   ├── stock_transfer.py
+│   ├── stock_adjustment.py
+│   ├── stock_count.py
+│   └── movement_reference.py
+│
+├── services/
+│   ├── __init__.py
+│   ├── posting/
+│   │   ├── __init__.py
+│   │   ├── ledger.py               # single funnel: write movement + update balance in one tx
+│   │   ├── receipt.py              # goods receipt posting (procurement → inventory)
+│   │   ├── issue.py                # stock issue posting (sales → inventory)
+│   │   ├── transfer.py             # inter-warehouse transfer posting
+│   │   ├── adjustment.py           # adjustment posting (approved variance)
+│   │   └── reversal.py             # compensating movements (cancel/reverse)
+│   ├── availability/
+│   │   ├── __init__.py
+│   │   ├── availability.py         # on-hand / reserved / available / incoming math
+│   │   └── reservation.py          # reserve / release / commit reservation lifecycle
+│   ├── reconciliation/
+│   │   ├── __init__.py
+│   │   ├── reconcile.py            # re-derive balance from ledger, report drift
+│   │   └── invariants.py           # ledger/balance invariant checks
+│   ├── counts/
+│   │   ├── __init__.py
+│   │   ├── count_session.py        # open/close count, capture submissions
+│   │   └── variance.py             # variance calc + adjustment hand-off
+│   ├── queries/
+│   │   ├── __init__.py
+│   │   ├── stock_lookup.py         # public read interface for other apps
+│   │   └── movement_history.py     # traceability: why is this balance X
+│   ├── idempotency/
+│   │   ├── __init__.py
+│   │   └── operation_key.py        # idempotency key handling for retry-prone ops
+│   ├── audit/
+│   │   ├── __init__.py
+│   │   └── inventory_audit.py      # thin adapter over common audit
+│   └── locks/
+│       ├── __init__.py
+│       └── stock_lock.py           # select_for_update helpers, lock ordering
+│
+├── access/
+│   ├── __init__.py
+│   ├── policies.py                 # inventory-specific permission policies
+│   ├── assertions.py               # service-layer tenant/warehouse scope assertions
+│   ├── actor.py                    # actor resolution (user vs system actor for tasks)
+│   └── registry.py                 # permission/action registry for inventory
+│
+├── middleware/
+│   ├── __init__.py
+│   └── warehouse_scope.py          # warehouse-scope resolution (optional, layered on tenant)
+│
+├── api/
+│   ├── __init__.py
+│   └── v1/
+│       ├── __init__.py
+│       ├── serializers/
+│       │   ├── __init__.py
+│       │   ├── stock_movement.py
+│       │   ├── stock_balance.py
+│       │   ├── stock_reservation.py
+│       │   ├── stock_transfer.py
+│       │   ├── stock_adjustment.py
+│       │   ├── stock_count.py
+│       │   └── availability.py
+│       ├── permissions/
+│       │   ├── __init__.py
+│       │   ├── base.py
+│       │   ├── role.py
+│       │   ├── warehouse.py        # warehouse-scoped permissions
+│       │   └── ownership.py
+│       ├── views/
+│       │   ├── __init__.py
+│       │   ├── stock_movement.py
+│       │   ├── stock_balance.py
+│       │   ├── stock_reservation.py
+│       │   ├── stock_transfer.py
+│       │   ├── stock_adjustment.py
+│       │   ├── stock_count.py
+│       │   └── availability.py
+│       ├── filters/
+│       │   ├── __init__.py
+│       │   ├── stock_movement.py
+│       │   ├── stock_balance.py
+│       │   ├── stock_transfer.py
+│       │   ├── stock_adjustment.py
+│       │   └── stock_count.py
+│       ├── pagination.py
+│       ├── throttles.py
+│       └── urls.py
+│
+├── tasks/
+│   ├── __init__.py
+│   ├── reconciliation.py           # scheduled ledger/balance reconciliation
+│   ├── reservation_expiry.py       # expire stale reservations
+│   ├── count_reminders.py          # count session reminders/expiry
+│   └── cleanup.py                  # idempotency key retention, stale refs
+│
+└── consumers/
+    ├── __init__.py
+    ├── routing.py
+    └── stock_updates.py            # real-time balance/availability push (optional)

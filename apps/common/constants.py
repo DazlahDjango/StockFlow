@@ -30,7 +30,8 @@ class AuditAction(models.TextChoices):
     REJECT = "reject", "Reject"
     POST = "post", "Post"
     CANCEL = "cancel", "Cancel"
-
+    
+    # Accounts audits
     LOGIN = "login", "Login"
     LOGIN_SUCCESS = "login_success", "Login Success"
     LOGIN_FAILED = "login_failed", "Login Failed"

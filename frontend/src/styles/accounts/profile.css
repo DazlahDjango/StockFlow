@@ -1,0 +1,262 @@
+/* ==========================================================================
+   StockFlow Profile Module CSS
+   Class prefix: .acc-
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Layout & Containers
+   -------------------------------------------------------------------------- */
+.acc-profile-container {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    width: 100%;
+    max-width: 1000px;
+}
+
+.acc-profile-grid {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+.acc-profile-section {
+    background-color: var(--sf-surface);
+    border: 1px solid var(--sf-border);
+    border-radius: var(--sf-radius-card);
+    padding: 24px;
+}
+
+.acc-section-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--sf-text);
+    margin-top: 0;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--sf-border);
+}
+
+/* --------------------------------------------------------------------------
+   Profile Header
+   -------------------------------------------------------------------------- */
+.acc-profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background-color: var(--sf-surface-elevated);
+    border: 1px solid var(--sf-border);
+    border-radius: var(--sf-radius-card);
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Subtle violet glow in the top left corner */
+.acc-profile-header::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    left: -50px;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.acc-profile-header-info {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    position: relative;
+    z-index: 1;
+}
+
+.acc-profile-header-text h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--sf-text);
+    margin: 0 0 4px 0;
+}
+
+.acc-profile-header-badges {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.acc-profile-header>button {
+    position: relative;
+    z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Avatar Uploader
+   -------------------------------------------------------------------------- */
+.acc-avatar-uploader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.acc-avatar-preview {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid var(--sf-surface-elevated);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+.acc-avatar-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.acc-avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    background-color: var(--sf-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.acc-avatar-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.acc-avatar-actions label.acc-btn-secondary {
+    cursor: pointer;
+    margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Details Grid
+   -------------------------------------------------------------------------- */
+.acc-profile-details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.acc-profile-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.acc-col-span-2 {
+    grid-column: span 2;
+}
+
+.acc-detail-label {
+    display: block;
+    font-size: 12px;
+    color: var(--sf-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.acc-detail-value {
+    font-size: 14px;
+    color: var(--sf-text);
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   Utilities
+   -------------------------------------------------------------------------- */
+.hidden {
+    display: none;
+}
+
+.opacity-50 {
+    opacity: 0.5;
+}
+
+.pointer-events-none {
+    pointer-events: none;
+}
+
+.acc-btn-sm {
+    padding: 8px 12px;
+    font-size: 13px;
+    height: auto;
+    width: 100%;
+    justify-content: center;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Adjustments
+   -------------------------------------------------------------------------- */
+@media (max-width: 860px) {
+    .acc-profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .acc-profile-avatar-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .acc-profile-avatar-section .acc-section-title {
+        width: 100%;
+    }
+
+    .acc-avatar-actions {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .acc-avatar-actions .acc-btn-sm,
+    .acc-avatar-actions label.acc-btn-secondary {
+        width: auto;
+    }
+}
+
+@media (max-width: 640px) {
+    .acc-profile-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .acc-profile-header-info {
+        flex-direction: column;
+    }
+
+    .acc-profile-header-badges {
+        justify-content: center;
+    }
+
+    .acc-profile-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .acc-col-span-2 {
+        grid-column: span 1;
+    }
+
+    .acc-avatar-actions {
+        flex-direction: column;
+    }
+
+    .acc-avatar-actions .acc-btn-sm,
+    .acc-avatar-actions label.acc-btn-secondary {
+        width: 100%;
+    }
+}

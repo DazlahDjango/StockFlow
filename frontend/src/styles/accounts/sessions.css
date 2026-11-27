@@ -1,0 +1,192 @@
+/* ==========================================================================
+   StockFlow Sessions Module CSS
+   Class prefix: .acc-
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Grid Layout for Cards (Mobile / Self-Service View)
+   -------------------------------------------------------------------------- */
+.acc-sessions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Session Card
+   -------------------------------------------------------------------------- */
+.acc-session-card {
+    background-color: var(--sf-surface);
+    border: 1px solid var(--sf-border);
+    border-radius: var(--sf-radius-card);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.acc-session-card:hover {
+    border-color: var(--sf-primary);
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.1);
+}
+
+.acc-session-card-current {
+    border-color: var(--sf-primary);
+    background: linear-gradient(180deg, rgba(139, 92, 246, 0.05) 0%, transparent 100%);
+}
+
+.acc-session-card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.acc-session-icon {
+    background-color: var(--sf-surface-elevated);
+    border: 1px solid var(--sf-border);
+    border-radius: var(--sf-radius-control);
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--sf-text-secondary);
+}
+
+.acc-session-card-current .acc-session-icon {
+    background-color: var(--sf-primary);
+    color: #FFFFFF;
+    border-color: var(--sf-primary);
+}
+
+.acc-session-title {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.acc-session-title h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--sf-text);
+    margin: 0;
+    line-height: 1.3;
+    word-break: break-word;
+}
+
+.acc-session-title .acc-badge {
+    align-self: flex-start;
+    margin-top: 2px;
+}
+
+.acc-session-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--sf-border);
+}
+
+.acc-session-detail-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--sf-text-secondary);
+}
+
+.acc-session-detail-item span {
+    line-height: 1.4;
+}
+
+.acc-session-card-actions {
+    padding-top: 16px;
+    border-top: 1px solid var(--sf-border);
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* --------------------------------------------------------------------------
+   Table Specific Overrides (for SessionTable)
+   -------------------------------------------------------------------------- */
+/* Utility to prevent long User-Agents from breaking the table layout */
+.acc-table .truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: block;
+}
+
+.acc-table .acc-text-xs {
+    font-size: 11px;
+}
+
+.acc-table .acc-text-primary {
+    color: var(--sf-primary);
+}
+
+.acc-table .acc-text-danger {
+    color: var(--sf-danger);
+}
+
+.acc-table .acc-text-danger:hover {
+    background-color: rgba(251, 113, 133, 0.1);
+    color: var(--sf-danger);
+}
+
+/* --------------------------------------------------------------------------
+   Utilities & Spacing
+   -------------------------------------------------------------------------- */
+.acc-p-8 {
+    padding: 32px;
+}
+
+.acc-ml-2 {
+    margin-left: 8px;
+}
+
+.acc-text-secondary {
+    color: var(--sf-text-secondary);
+}
+
+.acc-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--sf-border);
+    border-top-color: var(--sf-primary);
+    border-radius: 50%;
+    animation: acc-spin-anim 1s linear infinite;
+}
+
+.acc-btn-sm {
+    padding: 8px 12px;
+    font-size: 13px;
+    height: auto;
+}
+
+.w-full {
+    width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Adjustments
+   -------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+    .acc-sessions-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .acc-session-card {
+        padding: 16px;
+    }
+
+    .acc-session-icon {
+        padding: 8px;
+    }
+
+    .acc-session-title h4 {
+        font-size: 14px;
+    }
+}
