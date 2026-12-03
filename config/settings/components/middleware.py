@@ -22,6 +22,7 @@ MIDDLEWARE = [
 
     # Custom middleware
     "apps.tenants.middleware.TenantContextMiddleware",
+    "apps.warehouse.middleware.WarehouseContextMiddleware",
     "apps.tenants.middleware.TenantCleanupMiddleware",
     "apps.common.middleware.RequestContextMiddleware",
 

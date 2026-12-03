@@ -12,10 +12,15 @@ REST_FRAMEWORK = {
     ],
     "DEFAULT_SCHEMA_CLASS": "apps.common.api.schema.TenantAwareAutoSchema",
     "DEFAULT_PAGINATION_CLASS": "apps.common.api.pagination.DefaultPageNumberPagination",
+    "PAGE_SIZE": 25,
     "DEFAULT_RENDERER_CLASSES": [
         "apps.common.api.renderers.EnvelopeJSONRenderer",
     ],
-    "PAGE_SIZE": 25,
+    "DEFAULT_PARSER_CLASSES": [
+        "rest_framework.parsers.JSONParser",
+        "rest_framework.parsers.MultiPartParser",
+        "rest_framework.parsers.FormParser",
+    ],
     "EXCEPTION_HANDLER": "apps.common.api.exception_handler.stockflow_exception_handler",
     "DEFAULT_THROTTLE_CLASSES": [
         "rest_framework.throttling.AnonRateThrottle",
@@ -23,6 +28,7 @@ REST_FRAMEWORK = {
     ],
     "DEFAULT_THROTTLE_RATES": {
         "anon": "60/min",
+        "user": "1000/min",
         "auth": "60/min",
         "auth_login": "5/min",
         "auth_login_ip": "20/min",
@@ -40,14 +46,20 @@ REST_FRAMEWORK = {
         "auth_avatar_upload": "10/hour",
         "invitation_accept": "10/min",
         "invitation_decline": "10/min",
+        "cat--burst": "120/min",
+        "cat--sustained": "2000/hour",
+        "cat--write": "60/min",
+        "cat--export": "10/hour",
+        "ware--burst": "120/min",
+        "ware--sustained": "2000/hour",
+        "ware--write": "60/min",
+        "ware--export": "10/hour",
     },
-    "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
-    "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser", "rest_framework.parsers.MultiPartParser", "rest_framework.parsers.FormParser"],
     "DATETIME_FORMAT": "%Y-%m-%dT%H:%M:%S.%fZ",
     "DATE_FORMAT": "%Y-%m-%d",
     "UNAUTHENTICATED_USER": "django.contrib.auth.models.AnonymousUser",
     "TEST_REQUEST_DEFAULT_FORMAT": "json",
-    "COERCE_DECIMAL_TO_STRING": False,
+    "COERCE_DECIMAL_TO_STRING": True,
 }
 
 SPECTACULAR_SETTINGS = {
@@ -56,7 +68,7 @@ SPECTACULAR_SETTINGS = {
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
     "COMPONENT_SPLIT_REQUEST": True,
-    "SCHEMA_PATH_PREFIX": r"/api/v1",
+    "SCHEMA_PATH_PREFIX": r"/api/",
     "SCHEMA_PATH_PREFIX_TRIM": True,
     "SORT_OPERATIONS": True,
     "SWAGGER_UI_SETTINGS": {

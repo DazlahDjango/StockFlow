@@ -22,6 +22,13 @@ class Actor:
     user_agent: str = ""
     auth_method: str = "jwt"
 
+    @property
+    def user(self):
+        if not self.user_id:
+            return None
+        from apps.accounts.models import User
+        return User.objects.filter(pk=self.user_id).first()
+
     def to_access_context(self):
         return AccessContext(
             user_id=self.user_id,

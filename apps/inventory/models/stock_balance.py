@@ -21,9 +21,9 @@ class StockBalance(TenantScopedModel):
         verbose_name_plural = "Stock Balances"
         constraints = [
             models.UniqueConstraint(fields=["tenant", "product", "warehouse"], name="uniq_balance_tenant_product_warehouse"),
-            models.CheckConstraint(check=models.Q(quantity_on_hand__gte=0), name="balance_on_hand_non_negative"),
-            models.CheckConstraint(check=models.Q(quantity_reserved__gte=0), name="balance_reserved_non_negative"),
-            models.CheckConstraint(check=models.Q(quantity_reserved__lte=models.F("quantity_on_hand")), name="balance_reserved_lte_on_hand"),
+            models.CheckConstraint(condition=models.Q(quantity_on_hand__gte=0), name="balance_on_hand_non_negative"),
+            models.CheckConstraint(condition=models.Q(quantity_reserved__gte=0), name="balance_reserved_non_negative"),
+            models.CheckConstraint(condition=models.Q(quantity_reserved__lte=models.F("quantity_on_hand")), name="balance_reserved_lte_on_hand"),
         ]
         indexes = [
             models.Index(fields=["tenant", "warehouse", "product"]),

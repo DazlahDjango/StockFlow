@@ -8,7 +8,7 @@ from apps.tenants.access.resolver import resolve_membership, resolve_tenant
 from apps.tenants.constants import TENANT_EXEMPT_PATH_PREFIXES
 
 
-_TENANT_PATH_RE = re.compile(r"^/api/v\d+/t/(?P<slug>[a-z0-9][a-z0-9-]{0,62})/")
+_TENANT_PATH_RE = re.compile(r"^/api/(?:v\d+/)?t/(?P<slug>[a-z0-9][a-z0-9-]{0,62})/")
 
 
 class TenantContextMiddleware:

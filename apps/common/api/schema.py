@@ -58,6 +58,6 @@ PAGINATED_ENVELOPE_SCHEMA = {
 
 
 class TenantAwareAutoSchema(AutoSchema):
-    def get_tags(self, operation_keys=None):
-        tags = super().get_tags(operation_keys)
+    def get_tags(self):
+        tags = super().get_tags()
         return tags or ["api"]

@@ -22,19 +22,19 @@ def _reset_tenant_context():
 @pytest.fixture
 def owner_user(db):
     from apps.accounts.models import User
-    return User.objects.create_user(email="owner@test.local", password="test-pass-123")
+    return User.objects.create_user(email="owner@test.local", username="owner", password="test-pass-123")
 
 
 @pytest.fixture
 def other_user(db):
     from apps.accounts.models import User
-    return User.objects.create_user(email="other@test.local", password="test-pass-123")
+    return User.objects.create_user(email="other@test.local", username="other", password="test-pass-123")
 
 
 @pytest.fixture
 def third_user(db):
     from apps.accounts.models import User
-    return User.objects.create_user(email="third@test.local", password="test-pass-123")
+    return User.objects.create_user(email="third@test.local", username="third", password="test-pass-123")
 
 
 @pytest.fixture

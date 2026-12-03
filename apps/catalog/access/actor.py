@@ -1,0 +1,59 @@
+# apps/catalog/access/actor.py
+
+from apps.accounts.access.actor import Actor, ActorResolver
+
+__all__ = ["Actor", "ActorResolver", "resolve_catalog_actor", "require_catalog_actor"]
+
+
+def _build_actor_from_request(request):
+    user = getattr(request, "user", None)
+    tenant = getattr(request, "tenant", None)
+    if user is None or not getattr(user, "is_authenticated", False) or tenant is None:
+        return None
+    from apps.catalog.access.policies import CATALOG_POLICIES
+    from apps.tenants.constants import ADMIN_ROLES, OWNER_ROLES
+    from apps.tenants.models import TenantMembership
+
+    membership = getattr(request, "tenant_membership", None)
+    if membership is None:
+        membership = TenantMembership.objects.resolve_for(user, tenant)
+    if membership is None:
+        return None
+
+    is_owner = membership.role in OWNER_ROLES or tenant.owner_id == user.pk
+    is_admin = membership.role in ADMIN_ROLES or is_owner
+    permission_codes = frozenset(
+        perm
+        for policy in CATALOG_POLICIES
+        if is_admin or not policy.requires_admin
+        for perm in policy.required_permissions
+    )
+    actor = Actor(
+        user_id=str(user.pk),
+        tenant_id=str(tenant.pk),
+        membership_id=str(membership.pk),
+        email=getattr(user, "email", ""),
+        user_type=getattr(user, "user_type", ""),
+        role_codes=frozenset([membership.role]) if membership.role else frozenset(),
+        permission_codes=permission_codes,
+        is_tenant_owner=is_owner,
+        is_tenant_admin=is_admin,
+        is_superuser=bool(getattr(user, "is_superuser", False)),
+    )
+    ActorResolver.attach(request, actor=actor)
+    return actor
+
+
+def resolve_catalog_actor(request):
+    actor = ActorResolver.resolve(request)
+    if actor is not None:
+        return actor
+    return _build_actor_from_request(request)
+
+
+def require_catalog_actor(request):
+    actor = resolve_catalog_actor(request)
+    if actor is None or not actor.is_authenticated or not actor.user_id:
+        from apps.accounts.exceptions import AuthenticationError
+        raise AuthenticationError(message="Authentication required.", code="not_authenticated")
+    return actor

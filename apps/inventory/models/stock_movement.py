@@ -29,7 +29,7 @@ class StockMovement(TenantScopedModel):
         ordering = ["-occurred_at", "-id"]
         constraints = [
             models.UniqueConstraint(fields=["tenant", "idempotency_key"], name="uniq_movement_tenant_idempotency"),
-            models.CheckConstraint(check=models.Q(quantity__gt=0), name="movement_quantity_positive"),
+            models.CheckConstraint(condition=models.Q(quantity__gt=0), name="movement_quantity_positive"),
         ]
         indexes = [
             models.Index(fields=["tenant", "warehouse", "product", "occurred_at"]),

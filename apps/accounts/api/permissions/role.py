@@ -28,6 +28,9 @@ class HasPermission(BaseAPIPermission):
         self.permission_code = permission_code
         super().__init__(code=code, message=message)
 
+    def __call__(self):
+        return self
+
     def has_permission(self, request, view):
         actor = self.resolve_actor(request)
         if actor is None or not actor.is_authenticated:

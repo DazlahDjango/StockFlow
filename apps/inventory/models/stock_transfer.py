@@ -20,7 +20,7 @@ class StockTransfer(TenantScopedModel):
         verbose_name = "Stock Transfer"
         verbose_name_plural = "Stock Transfers"
         constraints = [
-            models.CheckConstraint(check=~models.Q(source_warehouse=models.F("destination_warehouse")), name="transfer_warehouses_differ"),
+            models.CheckConstraint(condition=~models.Q(source_warehouse=models.F("destination_warehouse")), name="transfer_warehouses_differ"),
         ]
         indexes = [
             models.Index(fields=["tenant", "status"]),

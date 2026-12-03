@@ -1,0 +1,186 @@
+apps/warehouse/
+├── __init__.py
+├── apps.py
+├── admin.py
+├── constants.py                          # WarehouseStatus, LocationType, capacity units, error codes
+├── exceptions.py                         # WarehouseDomainError, WarehouseNotFound, LocationConflict, CapacityExceeded, etc.
+├── signals.py                            # post_save hooks (audit, cache invalidation, assignment propagation)
+├── validators.py                         # warehouse code/slug format, location code uniqueness, capacity validation
+├── urls.py                               # app-level URL include (delegates to api/v1/urls.py)
+│
+├── models/
+│   ├── __init__.py
+│   ├── warehouse.py                      # Warehouse (tenant-scoped, status, address, metadata)
+│   ├── location.py                       # Zone / Rack / Shelf / Bin hierarchy (self-referential or typed)
+│   ├── location_type.py                  # LocationType enum-backed reference model (optional lookup)
+│   ├── assignment.py                     # UserWarehouseAssignment (user ↔ warehouse, scoped role)
+│   ├── settings.py                       # WarehouseSettings (per-warehouse policy flags: allow_negative, default_location, etc.)
+│   └── capacity.py                       # WarehouseCapacity / LocationCapacity (optional volumetric constraints)
+│
+├── querysets/
+│   ├── __init__.py
+│   ├── base.py                           # WarehouseScopedQuerySet base (tenant + warehouse scoping)
+│   ├── warehouse.py                      # WarehouseQuerySet (active, by_status, for_tenant, with_counts)
+│   ├── location.py                       # LocationQuerySet (by_warehouse, by_type, tree traversal, active)
+│   ├── assignment.py                     # AssignmentQuerySet (for_user, for_warehouse, active)
+│   ├── settings.py                       # SettingsQuerySet (for_warehouse)
+│   └── capacity.py                       # CapacityQuerySet
+│
+├── managers/
+│   ├── __init__.py
+│   ├── base.py                           # WarehouseScopedManager base (wraps TenantScopedManager + warehouse filter)
+│   ├── warehouse.py                      # WarehouseManager
+│   ├── location.py                       # LocationManager
+│   ├── assignment.py                     # AssignmentManager
+│   ├── settings.py                       # SettingsManager
+│   └── capacity.py                       # CapacityManager
+│
+├── services/
+│   ├── __init__.py
+│   ├── warehouse/
+│   │   ├── __init__.py
+│   │   ├── lifecycle.py                  # create_warehouse, activate, suspend, archive, restore, soft_delete
+│   │   ├── update.py                     # update_warehouse_details, change_status (with audit + concurrency)
+│   │   └── query.py                      # get_warehouse, list_warehouses (tenant-scoped, permission-aware)
+│   ├── location/
+│   │   ├── __init__.py
+│   │   ├── lifecycle.py                  # create_zone/rack/shelf/bin, move_location, archive
+│   │   ├── hierarchy.py                  # reparent, validate tree integrity, cycle prevention
+│   │   └── query.py                      # get_location, list_locations, tree_for_warehouse
+│   ├── assignment/
+│   │   ├── __init__.py
+│   │   ├── assign.py                     # assign_user_to_warehouse, revoke_assignment (select_for_update)
+│   │   ├── scope.py                      # resolve_warehouse_scope_for_user (used by permission layer)
+│   │   └── query.py                      # list_assignments, users_for_warehouse
+│   ├── settings/
+│   │   ├── __init__.py
+│   │   ├── configure.py                  # update_warehouse_settings (validated, audited)
+│   │   └── query.py                      # get_settings
+│   ├── capacity/
+│   │   ├── __init__.py
+│   │   ├── enforce.py                    # check_capacity, reserve_capacity (called by inventory later)
+│   │   └── query.py                      # current_utilization
+│   └── audit/
+│       ├── __init__.py
+│       └── warehouse_audit.py            # thin adapter over common.audit (WarehouseAuditService)
+│
+├── access/
+│   ├── __init__.py
+│   ├── policies.py                       # WarehouseAccessPolicy (role → allowed warehouse actions)
+│   ├── assertions.py                     # assert_warehouse_access, assert_location_access, assert_assignment_scope
+│   ├── actor.py                          # ActorContext resolution (user + tenant + warehouse scope)
+│   └── registry.py                       # register warehouse-scoped permission classes
+│
+├── middleware/
+│   ├── __init__.py
+│   └── warehouse_context.py              # Optional: resolve X-Warehouse header/query param into request.warehouse
+│                                         # (tenant context still owned by tenants app; warehouse context layered on top)
+│
+├── api/
+│   ├── __init__.py
+│   └── v1/
+│       ├── __init__.py
+│       ├── serializers/
+│       │   ├── __init__.py
+│       │   ├── warehouse.py              # WarehouseSerializer, WarehouseListSerializer, WarehouseDetailSerializer
+│       │   ├── location.py               # LocationSerializer, LocationTreeSerializer, LocationMoveSerializer
+│       │   ├── assignment.py             # AssignmentSerializer, AssignUserSerializer
+│       │   ├── settings.py               # WarehouseSettingsSerializer
+│       │   └── capacity.py               # CapacitySerializer
+│       ├── permissions/
+│       │   ├── __init__.py
+│       │   ├── base.py                   # WarehouseBasePermission (tenant + active membership)
+│       │   ├── warehouse.py              # CanViewWarehouse, CanManageWarehouse, CanArchiveWarehouse
+│       │   ├── location.py               # CanManageLocation, CanMoveLocation
+│       │   ├── assignment.py             # CanAssignUsers, CanRevokeAssignment
+│       │   └── scope.py                  # WarehouseScopedPermission (user must be assigned to target warehouse)
+│       ├── views/
+│       │   ├── __init__.py
+│       │   ├── warehouse.py              # WarehouseViewSet (CRUD + activate/suspend/archive actions)
+│       │   ├── location.py               # LocationViewSet (CRUD + move/reparent/tree actions)
+│       │   ├── assignment.py             # AssignmentViewSet (assign/revoke/list)
+│       │   ├── settings.py               # WarehouseSettingsView
+│       │   └── capacity.py               # CapacityView (read-only utilization)
+│       ├── filters/
+│       │   ├── __init__.py
+│       │   ├── warehouse.py              # WarehouseFilter (status, created_at, search)
+│       │   ├── location.py               # LocationFilter (warehouse, type, parent, active)
+│       │   └── assignment.py             # AssignmentFilter (user, warehouse, active)
+│       ├── pagination.py                 # WarehousePagination (if app-specific tuning needed)
+│       ├── throttles.py                  # WarehouseWriteThrottle (rate-limit high-impact mutations)
+│       └── urls.py                       # Router registration for all v1 views
+│
+├── tasks/
+│   ├── __init__.py
+│   ├── cleanup.py                        # purge soft-deleted warehouses/locations past retention
+│   ├── capacity.py                       # recompute capacity snapshots
+│   └── audit_retention.py                # warehouse-domain audit pruning (delegates to common policy)
+│
+└── tests/
+    ├── __init__.py
+    ├── conftest.py                       # fixtures: tenant, user, warehouse, location tree, assignment
+    ├── factories/
+    │   ├── __init__.py
+    │   ├── warehouse.py
+    │   ├── location.py
+    │   ├── assignment.py
+    │   └── settings.py
+    ├── models/
+    │   ├── __init__.py
+    │   ├── test_warehouse.py             # constraints, PROTECT FK, soft-delete, timestamps
+    │   ├── test_location.py              # tree integrity, tenant FK, cycle prevention
+    │   ├── test_assignment.py            # unique (user, warehouse), active-only constraints
+    │   └── test_settings.py
+    ├── querysets/
+    │   ├── __init__.py
+    │   ├── test_warehouse.py             # for_tenant, fail-closed (tenant=None → none())
+    │   ├── test_location.py
+    │   ├── test_assignment.py
+    │   └── test_tenant_scoping.py        # cross-tenant isolation at queryset layer
+    ├── managers/
+    │   ├── __init__.py
+    │   └── test_managers.py
+    ├── services/
+    │   ├── __init__.py
+    │   ├── warehouse/
+    │   │   ├── test_lifecycle.py
+    │   │   ├── test_update.py
+    │   │   └── test_query.py
+    │   ├── location/
+    │   │   ├── test_lifecycle.py
+    │   │   ├── test_hierarchy.py
+    │   │   └── test_query.py
+    │   ├── assignment/
+    │   │   ├── test_assign.py
+    │   │   ├── test_scope.py
+    │   │   └── test_query.py
+    │   ├── settings/
+    │   │   └── test_configure.py
+    │   ├── capacity/
+    │   │   └── test_enforce.py
+    │   └── audit/
+    │       └── test_warehouse_audit.py
+    ├── access/
+    │   ├── __init__.py
+    │   ├── test_policies.py
+    │   └── test_assertions.py
+    ├── api/
+    │   ├── __init__.py
+    │   └── v1/
+    │       ├── test_warehouse_endpoints.py
+    │       ├── test_location_endpoints.py
+    │       ├── test_assignment_endpoints.py
+    │       ├── test_settings_endpoints.py
+    │       └── test_capacity_endpoints.py
+    ├── middleware/
+    │   ├── __init__.py
+    │   └── test_warehouse_context.py
+    ├── tasks/
+    │   ├── __init__.py
+    │   └── test_cleanup_tasks.py
+    └── integration/
+        ├── __init__.py
+        ├── test_warehouse_tenant_isolation.py   # cross-tenant read/write, URL manipulation, ignored headers
+        ├── test_warehouse_scope_isolation.py    # user assigned to WH-A cannot touch WH-B in same tenant
+        ├── test_assignment_flow.py              # end-to-end assign → access → revoke → deny
+        └── test_audit_integration.py            # every mutating service emits a common.audit event

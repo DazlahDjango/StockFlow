@@ -1,0 +1,150 @@
+apps/catalog/
+├── __init__.py
+├── apps.py
+├── admin.py
+├── constants.py
+├── exceptions.py
+├── validators.py
+├── signals.py
+├── urls.py
+│
+├── models/
+│   ├── __init__.py
+│   ├── category.py
+│   ├── unit_of_measure.py
+│   ├── product.py
+│   ├── product_attribute.py
+│   ├── product_variant.py
+│   └── product_image.py
+│
+├── querysets/
+│   ├── __init__.py
+│   ├── base.py
+│   ├── category.py
+│   ├── unit_of_measure.py
+│   ├── product.py
+│   ├── product_attribute.py
+│   ├── product_variant.py
+│   └── product_image.py
+│
+├── managers/
+│   ├── __init__.py
+│   ├── base.py
+│   ├── category.py
+│   ├── unit_of_measure.py
+│   ├── product.py
+│   ├── product_attribute.py
+│   ├── product_variant.py
+│   └── product_image.py
+│
+├── services/
+│   ├── __init__.py
+│   ├── catalog/
+│   │   ├── __init__.py
+│   │   ├── category.py
+│   │   ├── unit_of_measure.py
+│   │   ├── product.py
+│   │   ├── product_attribute.py
+│   │   ├── product_variant.py
+│   │   └── product_image.py
+│   ├── lifecycle/
+│   │   ├── __init__.py
+│   │   ├── activation.py
+│   │   ├── archiving.py
+│   │   └── soft_delete.py
+│   ├── integrity/
+│   │   ├── __init__.py
+│   │   ├── sku_registry.py
+│   │   └── reference_guard.py
+│   └── audit/
+│       ├── __init__.py
+│       └── catalog_audit.py
+│
+├── access/
+│   ├── __init__.py
+│   ├── policies.py
+│   ├── assertions.py
+│   ├── actor.py
+│   └── registry.py
+│
+├── api/
+│   └── v1/
+│       ├── __init__.py
+│       ├── serializers/
+│       │   ├── __init__.py
+│       │   ├── category.py
+│       │   ├── unit_of_measure.py
+│       │   ├── product.py
+│       │   ├── product_attribute.py
+│       │   ├── product_variant.py
+│       │   └── product_image.py
+│       ├── permissions/
+│       │   ├── __init__.py
+│       │   ├── base.py
+│       │   ├── role.py
+│       │   └── tenant.py
+│       ├── views/
+│       │   ├── __init__.py
+│       │   ├── category.py
+│       │   ├── unit_of_measure.py
+│       │   ├── product.py
+│       │   ├── product_attribute.py
+│       │   ├── product_variant.py
+│       │   └── product_image.py
+│       ├── filters/
+│       │   ├── __init__.py
+│       │   ├── category.py
+│       │   ├── unit_of_measure.py
+│       │   ├── product.py
+│       │   └── product_variant.py
+│       ├── pagination.py
+│       ├── throttles.py
+│       └── urls.py
+│
+├── tasks/
+│   ├── __init__.py
+│   ├── cleanup.py
+│   └── audit_retention.py
+│
+└── tests/
+    ├── __init__.py
+    ├── factories/
+    │   ├── __init__.py
+    │   ├── category.py
+    │   ├── unit_of_measure.py
+    │   ├── product.py
+    │   └── product_variant.py
+    ├── models/
+    │   ├── __init__.py
+    │   ├── test_category.py
+    │   ├── test_unit_of_measure.py
+    │   ├── test_product.py
+    │   └── test_product_variant.py
+    ├── services/
+    │   ├── __init__.py
+    │   ├── test_category_service.py
+    │   ├── test_unit_of_measure_service.py
+    │   ├── test_product_service.py
+    │   ├── test_product_variant_service.py
+    │   ├── test_sku_registry.py
+    │   ├── test_reference_guard.py
+    │   └── test_lifecycle.py
+    ├── api/
+    │   ├── __init__.py
+    │   ├── test_category_api.py
+    │   ├── test_unit_of_measure_api.py
+    │   ├── test_product_api.py
+    │   ├── test_product_attribute_api.py
+    │   ├── test_product_variant_api.py
+    │   └── test_product_image_api.py
+    ├── access/
+    │   ├── __init__.py
+    │   ├── test_policies.py
+    │   └── test_assertions.py
+    └── isolation/
+        ├── __init__.py
+        ├── test_cross_tenant_reads.py
+        ├── test_cross_tenant_writes.py
+        ├── test_url_manipulation.py
+        ├── test_missing_tenant_context.py
+        └── test_response_leakage.py

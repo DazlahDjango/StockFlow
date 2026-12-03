@@ -13,7 +13,10 @@ from apps.common.services.context import (
 
 
 def _resolve_actor(actor):
-    return actor if actor is not None else current_actor()
+    resolved = actor if actor is not None else current_actor()
+    if resolved is not None and not hasattr(resolved, "_meta") and hasattr(resolved, "user"):
+        return resolved.user
+    return resolved
 
 
 def _resolve_tenant(tenant, *, required):
@@ -23,20 +26,23 @@ def _resolve_tenant(tenant, *, required):
     return resolved
 
 
+def _serialize_value(value):
+    if hasattr(value, "isoformat"):
+        return value.isoformat()
+    if isinstance(value, (str, int, float, bool, type(None), list, dict)):
+        return value
+    return str(value)
+
+
 def _snapshot(instance):
     if instance is None:
         return None
     if isinstance(instance, dict):
-        return instance
-    snapshot = {}
-    for field in instance._meta.concrete_fields:
-        value = getattr(instance, field.attname, None)
-        if hasattr(value, "isoformat"):
-            value = value.isoformat()
-        elif hasattr(value, "__str__") and not isinstance(value, (str, int, float, bool, type(None), list, dict)):
-            value = str(value)
-        snapshot[field.attname] = value
-    return snapshot
+        return {key: _serialize_value(value) for key, value in instance.items()}
+    return {
+        field.attname: _serialize_value(getattr(instance, field.attname, None))
+        for field in instance._meta.concrete_fields
+    }
 
 
 def _target_type_of(instance):

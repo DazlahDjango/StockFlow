@@ -21,7 +21,7 @@ class StockAdjustmentLine(TenantScopedModel):
         verbose_name_plural = "Stock Adjustment Lines"
         constraints = [
             models.UniqueConstraint(fields=["tenant", "adjustment", "product"], name="uniq_adjustment_line_tenant_adjustment_product"),
-            models.CheckConstraint(check=models.Q(quantity__gt=0), name="adjustment_line_quantity_positive"),
+            models.CheckConstraint(condition=models.Q(quantity__gt=0), name="adjustment_line_quantity_positive"),
         ]
         indexes = [
             models.Index(fields=["tenant", "adjustment"]),

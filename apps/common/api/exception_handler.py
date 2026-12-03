@@ -14,7 +14,7 @@ from apps.tenants.exceptions import (
     TenantSlugTaken,
 )
 from apps.tenants.access.isolation import CrossTenantWriteForbidden
-
+from apps.common.api.exception_registry import get_status_for_domain_error
 from apps.common.exceptions import (
     BusinessRuleViolation,
     ConcurrencyError,
@@ -66,6 +66,9 @@ def _envelope(*, code, message, details=None, status_code):
 
 
 def _status_for_domain(exc: DomainError) -> int:
+    extra = get_status_for_domain_error(exc)
+    if extra is not None:
+        return extra
     for exc_type in type(exc).__mro__:
         if exc_type in _DOMAIN_STATUS_MAP:
             return _DOMAIN_STATUS_MAP[exc_type]

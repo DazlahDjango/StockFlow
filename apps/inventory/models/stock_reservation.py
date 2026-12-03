@@ -24,7 +24,7 @@ class StockReservation(TenantScopedModel):
         verbose_name_plural = "Stock Reservations"
         constraints = [
             models.UniqueConstraint(fields=["tenant", "product", "warehouse", "reference_type", "reference_id"], name="uniq_reservation_tenant_product_warehouse_reference"),
-            models.CheckConstraint(check=models.Q(quantity__gt=0), name="reservation_quantity_positive"),
+            models.CheckConstraint(condition=models.Q(quantity__gt=0), name="reservation_quantity_positive"),
         ]
         indexes = [
             models.Index(fields=["tenant", "status", "expires_at"]),

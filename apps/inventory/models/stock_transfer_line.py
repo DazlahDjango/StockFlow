@@ -19,7 +19,7 @@ class StockTransferLine(TenantScopedModel):
         verbose_name_plural = "Stock Transfer Lines"
         constraints = [
             models.UniqueConstraint(fields=["tenant", "transfer", "product"], name="uniq_transfer_line_tenant_transfer_product"),
-            models.CheckConstraint(check=models.Q(quantity__gt=0), name="transfer_line_quantity_positive"),
+            models.CheckConstraint(condition=models.Q(quantity__gt=0), name="transfer_line_quantity_positive"),
         ]
         indexes = [
             models.Index(fields=["tenant", "transfer"]),
