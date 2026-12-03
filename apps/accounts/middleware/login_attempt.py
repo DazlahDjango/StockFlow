@@ -5,8 +5,8 @@ from apps.accounts.services.security.login_attempt import LoginAttemptService
 
 
 class LoginAttemptMiddleware(MiddlewareMixin):
-    LOGIN_PATH_SUFFIX = "/accounts/auth/login/"
-    MFA_VERIFY_PATH_SUFFIX = "/accounts/auth/mfa/verify/"
+    LOGIN_PATH_SUFFIX = "/auth/login/"
+    MFA_VERIFY_PATH_SUFFIX = "/auth/mfa/verify/"
 
     def process_response(self, request, response):
         path = getattr(request, "path", "") or ""

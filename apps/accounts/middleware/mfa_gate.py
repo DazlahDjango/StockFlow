@@ -10,14 +10,15 @@ class MFAGateMiddleware(MiddlewareMixin):
     MFA_CONFIRM_PATH = "/accounts/auth/mfa/confirm/"
     MFA_DISABLE_PATH = "/accounts/auth/mfa/disable/"
     EXEMPT_SUFFIXES = (
-        "/accounts/auth/mfa/verify/",
-        "/accounts/auth/mfa/enroll/",
-        "/accounts/auth/mfa/confirm/",
-        "/accounts/auth/mfa/disable/",
-        "/accounts/auth/refresh/",
-        "/accounts/auth/logout/",
-        "/accounts/auth/password/reset/",
-        "/accounts/auth/password/reset/confirm/",
+        "/auth/mfa/verify/",
+        "/auth/mfa/enroll/",
+        "/auth/mfa/confirm/",
+        "/auth/mfa/disable/",
+        "/auth/refresh/",
+        "/auth/logout/",
+        "/auth/login/",
+        "/auth/password/reset/",
+        "/auth/password/reset/confirm/",
     )
 
     def process_request(self, request):

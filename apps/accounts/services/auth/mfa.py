@@ -61,11 +61,15 @@ class MFAService:
 
     @staticmethod
     def verify_code(*, user, tenant, code):
-        if tenant is None:
-            raise TenantContextMissingError()
         if not user.is_mfa_enabled:
             return True
-        devices = MFADevice.objects.for_tenant(tenant).by_user(user).active().confirmed()
+        if tenant is None:
+            from apps.accounts.access.platform import is_platform_operator
+            if not is_platform_operator(user):
+                raise TenantContextMissingError()
+            devices = MFADevice.objects.by_user(user).active().confirmed()
+        else:
+            devices = MFADevice.objects.for_tenant(tenant).by_user(user).active().confirmed()
         for device in devices:
             if device.mfa_type == MFAType.TOTP and device.totp_secret:
                 if pyotp.TOTP(device.totp_secret).verify(code, valid_window=1):

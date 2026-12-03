@@ -5,35 +5,47 @@ from django.utils import timezone
 from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework_simplejwt.tokens import AccessToken, RefreshToken
 
-from apps.accounts.constants import SessionRevokeReason, SessionStatus
+from apps.accounts.constants import SessionRevokeReason, SessionStatus, TokenScope
 from apps.accounts.exceptions import InvalidTokenError, TokenExpiredError, TokenRevokedError
 from apps.accounts.models.session import Session
 
 
 class JWTService:
     @staticmethod
-    def issue_tokens(*, user, tenant, session):
-        access = AccessToken()
-        refresh = RefreshToken()
-        access["user_id"] = str(user.id)
-        access["tenant_id"] = str(tenant.id)
-        access["session_id"] = str(session.id)
-        access["jti"] = str(uuid.uuid4())
-        refresh["user_id"] = str(user.id)
-        refresh["tenant_id"] = str(tenant.id)
-        refresh["session_id"] = str(session.id)
-        refresh["jti"] = str(uuid.uuid4())
+    def _stamp(token, *, user, session, scope, tenant=None):
+        token["user_id"] = str(user.id)
+        token["session_id"] = str(session.id)
+        token["scope"] = scope
+        token["jti"] = str(uuid.uuid4())
+        if tenant is not None:
+            token["tenant_id"] = str(tenant.id)
+        return token
+
+    @staticmethod
+    def _pair(*, user, session, scope, tenant=None):
+        access = JWTService._stamp(AccessToken(), user=user, session=session, scope=scope, tenant=tenant)
+        refresh = JWTService._stamp(RefreshToken(), user=user, session=session, scope=scope, tenant=tenant)
         session.token_jti = access["jti"]
         session.refresh_jti = refresh["jti"]
         session.save(update_fields=["token_jti", "refresh_jti", "updated_at"])
         return {"access": str(access), "refresh": str(refresh), "token_type": "Bearer", "expires_in": int(access["exp"] - access["iat"])}
 
     @staticmethod
-    def issue_mfa_token(*, user, tenant):
+    def issue_tokens(*, user, tenant, session):
+        return JWTService._pair(user=user, session=session, scope=TokenScope.TENANT, tenant=tenant)
+
+    @staticmethod
+    def issue_platform_tokens(*, user, session):
+        return JWTService._pair(user=user, session=session, scope=TokenScope.PLATFORM, tenant=None)
+
+    @staticmethod
+    def issue_mfa_token(*, user, tenant=None):
         token = AccessToken()
         token["user_id"] = str(user.id)
-        token["tenant_id"] = str(tenant.id)
         token["purpose"] = "mfa"
+        token["scope"] = TokenScope.PLATFORM if tenant is None else TokenScope.TENANT
+        if tenant is not None:
+            token["tenant_id"] = str(tenant.id)
         token.set_exp(lifetime=timezone.timedelta(minutes=10))
         return str(token)
 
@@ -45,10 +57,10 @@ class JWTService:
             raise InvalidTokenError(message=str(exc))
         if decoded.get("purpose") != "mfa":
             raise InvalidTokenError(message="Token is not an MFA token.")
-        return {"user_id": decoded["user_id"], "tenant_id": decoded["tenant_id"]}
+        return {"user_id": decoded["user_id"], "tenant_id": decoded.get("tenant_id") or "", "scope": decoded.get("scope") or TokenScope.TENANT}
 
     @staticmethod
-    def refresh_tokens(*, refresh_token, tenant):
+    def refresh_tokens(*, refresh_token, tenant=None):
         try:
             old = RefreshToken(refresh_token)
         except TokenError as exc:
@@ -56,6 +68,11 @@ class JWTService:
             if "expired" in message:
                 raise TokenExpiredError()
             raise InvalidTokenError(message=str(exc))
+        if old.get("scope") == TokenScope.PLATFORM:
+            return JWTService._refresh_platform(old)
+        if tenant is None:
+            from apps.accounts.exceptions import TenantContextMissingError
+            raise TenantContextMissingError()
         session = Session.objects.for_tenant(tenant).by_refresh_jti(old["jti"]).first()
         if session is None or session.status != SessionStatus.ACTIVE or not session.is_active:
             raise TokenRevokedError()
@@ -65,21 +82,23 @@ class JWTService:
         if user is None or not user.can_authenticate:
             raise TokenRevokedError()
         old.blacklist()
-        access = AccessToken()
-        refresh = RefreshToken()
-        access["user_id"] = str(user.id)
-        access["tenant_id"] = str(tenant.id)
-        access["session_id"] = str(session.id)
-        access["jti"] = str(uuid.uuid4())
-        refresh["user_id"] = str(user.id)
-        refresh["tenant_id"] = str(tenant.id)
-        refresh["session_id"] = str(session.id)
-        refresh["jti"] = str(uuid.uuid4())
-        session.token_jti = access["jti"]
-        session.refresh_jti = refresh["jti"]
         session.last_activity_at = timezone.now()
-        session.save(update_fields=["token_jti", "refresh_jti", "last_activity_at", "updated_at"])
-        return {"access": str(access), "refresh": str(refresh), "token_type": "Bearer", "expires_in": int(access["exp"] - access["iat"])}
+        session.save(update_fields=["last_activity_at", "updated_at"])
+        return JWTService._pair(user=user, session=session, scope=TokenScope.TENANT, tenant=tenant)
+
+    @staticmethod
+    def _refresh_platform(old):
+        session = Session.objects.platform().by_refresh_jti(old["jti"]).first()
+        if session is None or session.status != SessionStatus.ACTIVE or not session.is_active:
+            raise TokenRevokedError()
+        from apps.accounts.models.user import User
+        user = User.objects.filter(pk=old["user_id"]).first()
+        if user is None or not getattr(user, "is_platform_superadmin", False):
+            raise TokenRevokedError()
+        old.blacklist()
+        session.last_activity_at = timezone.now()
+        session.save(update_fields=["last_activity_at", "updated_at"])
+        return JWTService._pair(user=user, session=session, scope=TokenScope.PLATFORM, tenant=None)
 
     @staticmethod
     def blacklist_refresh(*, refresh_token):
@@ -91,7 +110,10 @@ class JWTService:
 
     @staticmethod
     def revoke_all_user_sessions(*, user, tenant, reason=SessionRevokeReason.SECURITY_EVENT):
-        active = Session.objects.for_tenant(tenant).by_user(user).active()
+        if tenant is None:
+            active = Session.objects.platform().by_user(user).active()
+        else:
+            active = Session.objects.for_tenant(tenant).by_user(user).active()
         for session in active:
             session.revoke(reason=reason)
         return active.count()

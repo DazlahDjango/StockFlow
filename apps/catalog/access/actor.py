@@ -8,7 +8,14 @@ __all__ = ["Actor", "ActorResolver", "resolve_catalog_actor", "require_catalog_a
 def _build_actor_from_request(request):
     user = getattr(request, "user", None)
     tenant = getattr(request, "tenant", None)
-    if user is None or not getattr(user, "is_authenticated", False) or tenant is None:
+    if user is None or not getattr(user, "is_authenticated", False):
+        return None
+    from apps.accounts.access.platform import is_platform_superadmin, platform_actor_for
+    if is_platform_superadmin(user):
+        actor = platform_actor_for(user, tenant)
+        ActorResolver.attach(request, actor=actor)
+        return actor
+    if tenant is None:
         return None
     from apps.catalog.access.policies import CATALOG_POLICIES
     from apps.tenants.constants import ADMIN_ROLES, OWNER_ROLES

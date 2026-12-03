@@ -130,7 +130,7 @@ class AccountAuditService:
 
     @staticmethod
     def login_succeeded(*, actor, tenant, session, request=None):
-        return record_audit(action=AuditAction.LOGIN_SUCCESS, actor=actor, tenant=tenant, tenant_required=True, target_type=AccountAuditService.TARGET_SESSION, target_id=str(session.id), after=AccountAuditService.snapshot_session(session), request=request)
+        return record_audit(action=AuditAction.LOGIN_SUCCESS, actor=actor, tenant=tenant, tenant_required=tenant is not None, target_type=AccountAuditService.TARGET_SESSION, target_id=str(session.id), after=AccountAuditService.snapshot_session(session), request=request)
 
     @staticmethod
     def login_failed(*, email, reason, tenant=None, request=None):
@@ -146,11 +146,11 @@ class AccountAuditService:
 
     @staticmethod
     def logout(*, actor, tenant, session, request=None):
-        return record_audit(action=AuditAction.LOGOUT, actor=actor, tenant=tenant, tenant_required=True, target_type=AccountAuditService.TARGET_SESSION, target_id=str(session.id), after=AccountAuditService.snapshot_session(session), request=request)
+        return record_audit(action=AuditAction.LOGOUT, actor=actor, tenant=tenant, tenant_required=tenant is not None, target_type=AccountAuditService.TARGET_SESSION, target_id=str(session.id), after=AccountAuditService.snapshot_session(session), request=request)
 
     @staticmethod
     def logout_all(*, actor, tenant, revoked_count, request=None):
-        return record_audit(action=AuditAction.LOGOUT_ALL, actor=actor, tenant=tenant, tenant_required=True, target_type=AccountAuditService.TARGET_USER, target_id=str(actor.id), metadata={"revoked_count": revoked_count}, request=request)
+        return record_audit(action=AuditAction.LOGOUT_ALL, actor=actor, tenant=tenant, tenant_required=tenant is not None, target_type=AccountAuditService.TARGET_USER, target_id=str(actor.id), metadata={"revoked_count": revoked_count}, request=request)
 
     @staticmethod
     def password_changed(*, actor, user, request=None):

@@ -95,6 +95,14 @@ class User(AbstractBaseUser, PermissionsMixin, TimeStampedModel, SoftDeleteModel
     def can_authenticate(self):
         return self.is_active and not self.is_deleted and self.status not in (UserStatus.SUSPENDED, UserStatus.ARCHIVED, UserStatus.LOCKED)
 
+    @property
+    def is_platform_operator(self):
+        return bool(self.is_superuser and self.is_staff and self.user_type == UserType.PLATFORM)
+
+    @property
+    def is_platform_superadmin(self):
+        return self.is_platform_operator and self.can_authenticate
+
     def mark_email_verified(self):
         self.is_email_verified = True
         self.email_verified_at = timezone.now()

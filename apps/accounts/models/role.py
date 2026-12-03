@@ -39,3 +39,11 @@ class Role(TenantScopedModel):
 
     def __str__(self):
         return f"{self.tenant_id}:{self.code}"
+
+    @property
+    def is_platform_role(self):
+        return self.user_type == UserType.PLATFORM
+
+    @property
+    def is_platform_definition(self):
+        return self.user_type == UserType.PLATFORM

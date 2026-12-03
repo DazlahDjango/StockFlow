@@ -1,3 +1,4 @@
+from apps.accounts.access.platform import is_platform_superadmin
 from apps.common.constants import TENANT_ADMIN_ROLES
 from apps.common.exceptions import PermissionDeniedError, TenantContextMissing
 from apps.tenants.models import TenantMembership
@@ -41,6 +42,8 @@ def assert_same_tenant(obj, tenant):
 def assert_tenant_access(user, tenant):
     if tenant is None:
         raise TenantContextMissing()
+    if is_platform_superadmin(user):
+        return None
     membership = TenantMembership.objects.resolve_for(user, tenant)
     if membership is None:
         raise PermissionDeniedError(details={"reason": "not_a_member"})
@@ -52,6 +55,10 @@ def assert_tenant_member(user, tenant):
 
 
 def assert_tenant_admin(user, tenant):
+    if is_platform_superadmin(user):
+        if tenant is None:
+            raise TenantContextMissing()
+        return None
     membership = assert_tenant_access(user, tenant)
     if membership.role not in TENANT_ADMIN_ROLES:
         raise PermissionDeniedError(details={"reason": "not_admin", "role": membership.role})
@@ -59,6 +66,10 @@ def assert_tenant_admin(user, tenant):
 
 def assert_tenant_owner(user, tenant):
     from apps.common.constants import UserRole
+    if is_platform_superadmin(user):
+        if tenant is None:
+            raise TenantContextMissing()
+        return None
     membership = assert_tenant_access(user, tenant)
     if membership.role != UserRole.BUSINESS_OWNER:
         raise PermissionDeniedError(details={"reason": "not_owner", "role": membership.role})

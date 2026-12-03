@@ -47,6 +47,14 @@ class UserQuerySet(SoftDeleteQuerySet):
     def platform_users(self):
         return self.filter(user_type=UserType.PLATFORM)
 
+    def platform_superadmins(self):
+        return self.platform_users().filter(
+            is_superuser=True,
+            is_staff=True,
+            is_active=True,
+            is_deleted=False,
+        ).exclude(status__in=(UserStatus.SUSPENDED, UserStatus.ARCHIVED, UserStatus.LOCKED))
+
     def tenant_users(self):
         return self.filter(user_type=UserType.TENANT)
 

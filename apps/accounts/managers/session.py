@@ -20,3 +20,6 @@ class SessionManager(TenantScopedManager.from_queryset(SessionQuerySet)):
 
     def user_active_sessions(self, user):
         return self.get_queryset().user_active_sessions(user)
+
+    def platform(self):
+        return self.get_queryset().platform()

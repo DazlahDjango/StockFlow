@@ -12,14 +12,24 @@ class SessionService:
     def create_session(*, user, tenant, ip_address=None, user_agent="", device_id=""):
         if tenant is None:
             raise TenantContextMissingError()
+        return SessionService._create(user=user, tenant=tenant, ip_address=ip_address, user_agent=user_agent, device_id=device_id)
+
+    @staticmethod
+    @transaction.atomic
+    def create_platform_session(*, user, ip_address=None, user_agent="", device_id=""):
+        if not getattr(user, "is_platform_operator", False):
+            raise TenantContextMissingError()
+        return SessionService._create(user=user, tenant=None, ip_address=ip_address, user_agent=user_agent, device_id=device_id)
+
+    @staticmethod
+    def _create(*, user, tenant, ip_address=None, user_agent="", device_id=""):
         now = timezone.now()
-        session = Session.objects.create(tenant=tenant, user=user, token_jti=f"pending-{user.id}-{now.timestamp()}", status=SessionStatus.ACTIVE, ip_address=ip_address, user_agent=user_agent or "", device_id=device_id or "", issued_at=now, last_activity_at=now, expires_at=now + timezone.timedelta(seconds=SESSION_ABSOLUTE_TIMEOUT))
-        return session
+        return Session.objects.create(tenant=tenant, user=user, token_jti=f"pending-{user.id}-{now.timestamp()}", status=SessionStatus.ACTIVE, ip_address=ip_address, user_agent=user_agent or "", device_id=device_id or "", issued_at=now, last_activity_at=now, expires_at=now + timezone.timedelta(seconds=SESSION_ABSOLUTE_TIMEOUT))
 
     @staticmethod
     def get_session(*, user, tenant, session_id):
         if tenant is None:
-            raise TenantContextMissingError()
+            return Session.objects.platform().by_user(user).filter(pk=session_id).first()
         return Session.objects.for_tenant(tenant).by_user(user).filter(pk=session_id).first()
 
     @staticmethod
@@ -35,8 +45,9 @@ class SessionService:
     @transaction.atomic
     def revoke_all(*, user, tenant, exclude_session_id=None, reason=SessionRevokeReason.SECURITY_EVENT):
         if tenant is None:
-            raise TenantContextMissingError()
-        active = Session.objects.for_tenant(tenant).by_user(user).active()
+            active = Session.objects.platform().by_user(user).active()
+        else:
+            active = Session.objects.for_tenant(tenant).by_user(user).active()
         if exclude_session_id is not None:
             active = active.exclude(pk=exclude_session_id)
         count = 0

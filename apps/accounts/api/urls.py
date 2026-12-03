@@ -2,7 +2,7 @@ from django.urls import include, path
 from rest_framework.routers import DefaultRouter
 
 from apps.accounts.api.views.api_key import APIKeyViewSet
-from apps.accounts.api.views.auth import LockoutCheckView, LoginView, LogoutView, MFALoginVerifyView, RefreshTokenView
+from apps.accounts.api.views.auth import LockoutCheckView, LoginView, LogoutView, MFALoginVerifyView, PlatformLoginView, PlatformLogoutView, PlatformMFALoginVerifyView, PlatformRefreshView, RefreshTokenView
 from apps.accounts.api.views.email_verification import EmailVerificationConfirmView, EmailVerificationResendView
 from apps.accounts.api.views.invitation import InvitationAcceptView, InvitationRevokeView, InvitationSendView
 from apps.accounts.api.views.mfa import MFADeviceViewSet, MFADisableView, MFAEnrollView, MFAConfirmView, MFARegenerateBackupCodesView
@@ -23,6 +23,10 @@ from apps.accounts.api.views.user import MeView, UserViewSet
 # ---------------------------------------------------------------------------
 
 public_auth_urlpatterns = [
+    path("login/", PlatformLoginView.as_view(), name="accounts-platform-login"),
+    path("logout/", PlatformLogoutView.as_view(), name="accounts-platform-logout"),
+    path("refresh/", PlatformRefreshView.as_view(), name="accounts-platform-refresh"),
+    path("mfa/verify/", PlatformMFALoginVerifyView.as_view(), name="accounts-platform-mfa-verify"),
     path("register/", RegisterView.as_view(), name="accounts-public-register"),
     path("email/verify/confirm/", EmailVerificationConfirmView.as_view(), name="accounts-public-email-verification-confirm"),
     path("email/verify/resend/", EmailVerificationResendView.as_view(), name="accounts-public-email-verification-resend"),

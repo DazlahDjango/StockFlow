@@ -1,5 +1,7 @@
 from django.contrib.auth.models import BaseUserManager
+from django.utils import timezone
 
+from apps.accounts.constants import UserStatus, UserType
 from apps.accounts.querysets.user import UserQuerySet
 
 
@@ -21,13 +23,20 @@ class UserManager(BaseUserManager.from_queryset(UserQuerySet)):
         return self._create_user(email, password, **extra_fields)
 
     def create_superuser(self, email, password=None, **extra_fields):
-        extra_fields.setdefault("is_staff", True)
-        extra_fields.setdefault("is_superuser", True)
-        if extra_fields.get("is_staff") is not True:
-            raise ValueError("Superuser must have is_staff=True.")
-        if extra_fields.get("is_superuser") is not True:
-            raise ValueError("Superuser must have is_superuser=True.")
+        extra_fields["is_staff"] = True
+        extra_fields["is_superuser"] = True
+        extra_fields["is_active"] = True
+        extra_fields["user_type"] = UserType.PLATFORM
+        extra_fields["status"] = UserStatus.ACTIVE
+        extra_fields["is_email_verified"] = True
+        extra_fields.setdefault("email_verified_at", timezone.now())
         return self._create_user(email, password, **extra_fields)
+
+    def create_platform_superadmin(self, email, password=None, **extra_fields):
+        return self.create_superuser(email, password, **extra_fields)
+
+    def platform_superadmins(self):
+        return self.get_queryset().platform_superadmins()
 
     def get_by_natural_key(self, username):
         return self.get(email__iexact=username)

@@ -1,5 +1,6 @@
 from rest_framework.permissions import SAFE_METHODS, BasePermission
 
+from apps.accounts.access.platform import is_platform_superadmin
 from apps.common.constants import TENANT_ADMIN_ROLES, UserRole
 
 
@@ -20,6 +21,8 @@ class HasTenantContext(BasePermission):
     message = "Tenant context is required for this operation."
 
     def has_permission(self, request, view):
+        if is_platform_superadmin(getattr(request, "user", None)):
+            return _tenant(request) is not None
         return _tenant(request) is not None and _membership(request) is not None
 
 
@@ -40,6 +43,8 @@ class IsTenantAdmin(HasTenantContext):
     def has_permission(self, request, view):
         if not super().has_permission(request, view):
             return False
+        if is_platform_superadmin(getattr(request, "user", None)):
+            return True
         return _role(request) in TENANT_ADMIN_ROLES
 
 
@@ -49,4 +54,6 @@ class IsTenantOwner(HasTenantContext):
     def has_permission(self, request, view):
         if not super().has_permission(request, view):
             return False
+        if is_platform_superadmin(getattr(request, "user", None)):
+            return True
         return _role(request) == UserRole.BUSINESS_OWNER

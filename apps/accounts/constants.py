@@ -16,6 +16,11 @@ class UserType(models.TextChoices):
     SYSTEM = "system", "System"
 
 
+class TokenScope(models.TextChoices):
+    PLATFORM = "platform", "Platform"
+    TENANT = "tenant", "Tenant"
+
+
 class Gender(models.TextChoices):
     MALE = "male", "Male"
     FEMALE = "female", "Female"

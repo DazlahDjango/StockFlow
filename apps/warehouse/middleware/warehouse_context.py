@@ -1,6 +1,7 @@
-from django.core.exceptions import ImproperlyConfigured
+from django.core.exceptions import ValidationError
 from django.http import JsonResponse
 
+from apps.accounts.access.platform import is_platform_superadmin
 from apps.warehouse.models import Warehouse
 
 
@@ -38,6 +39,9 @@ class WarehouseContextMiddleware:
             )
         request.warehouse = warehouse
         user = getattr(request, "user", None)
+        if is_platform_superadmin(user):
+            request.warehouse_scope = frozenset()
+            return self.get_response(request)
         if user is not None and getattr(user, "is_authenticated", False):
             from apps.warehouse.services.assignment.scope import AssignmentScopeService
             scope = AssignmentScopeService.warehouse_ids_for_user(tenant, user)
@@ -78,7 +82,9 @@ class WarehouseContextMiddleware:
     def _resolve_warehouse(self, tenant, reference):
         qs = Warehouse.objects.for_tenant(tenant)
         try:
-            return qs.filter(pk=reference).first()
-        except (ValueError, TypeError):
-            pass
+            match = qs.filter(pk=reference).first()
+        except (ValueError, TypeError, ValidationError):
+            match = None
+        if match is not None:
+            return match
         return qs.filter(slug=reference).first() or qs.filter(code=reference).first()

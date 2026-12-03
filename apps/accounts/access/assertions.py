@@ -14,6 +14,8 @@ class Assertions:
     @staticmethod
     def assert_same_tenant(actor, tenant_id):
         Assertions.assert_authenticated(actor)
+        if actor.is_superuser and actor.is_platform_admin:
+            return actor
         if str(actor.tenant_id) != str(tenant_id):
             raise PermissionDeniedError(message="Tenant access denied.", code="tenant_access_denied")
         return actor
@@ -37,10 +39,12 @@ class Assertions:
     @staticmethod
     def assert_policy(actor, policy_code, *, target_user_id=None):
         Assertions.assert_authenticated(actor)
+        context = actor.to_access_context()
+        if context.is_superuser and context.is_platform_admin:
+            return actor
         policy = PolicyRegistry.get(policy_code)
         if policy is None:
             raise PermissionDeniedError(message="Unknown policy.", details={"policy": policy_code})
-        context = actor.to_access_context()
         if policy.allow_superuser_bypass and RBACService.is_platform_admin(context):
             return actor
         if policy.requires_platform_admin and not RBACService.is_platform_admin(context):

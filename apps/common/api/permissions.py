@@ -1,5 +1,6 @@
 from rest_framework.permissions import SAFE_METHODS, BasePermission
 
+from apps.accounts.access.platform import is_platform_superadmin
 from apps.common.constants import READ_ONLY_ROLES, TENANT_ADMIN_ROLES, TENANT_STAFF_ROLES
 
 
@@ -25,6 +26,8 @@ class IsAuthenticatedAndTenantMember(BasePermission):
         user = getattr(request, "user", None)
         if user is None or not user.is_authenticated:
             return False
+        if is_platform_superadmin(user):
+            return _tenant_of(request) is not None
         if _tenant_of(request) is None:
             return False
         return _membership_of(request) is not None
@@ -36,6 +39,8 @@ class IsTenantStaff(BasePermission):
     def has_permission(self, request, view):
         if not IsAuthenticatedAndTenantMember().has_permission(request, view):
             return False
+        if is_platform_superadmin(getattr(request, "user", None)):
+            return True
         return _role_of(request) in TENANT_STAFF_ROLES or _role_of(request) in TENANT_ADMIN_ROLES
 
 
@@ -45,6 +50,8 @@ class IsTenantAdmin(BasePermission):
     def has_permission(self, request, view):
         if not IsAuthenticatedAndTenantMember().has_permission(request, view):
             return False
+        if is_platform_superadmin(getattr(request, "user", None)):
+            return True
         return _role_of(request) in TENANT_ADMIN_ROLES
 
 

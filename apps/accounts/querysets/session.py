@@ -66,3 +66,6 @@ class SessionQuerySet(TenantScopedQuerySet):
 
     def with_user(self):
         return self.select_related("user")
+
+    def platform(self):
+        return self.filter(tenant__isnull=True)

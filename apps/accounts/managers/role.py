@@ -20,3 +20,9 @@ class RoleManager(TenantScopedManager.from_queryset(RoleQuerySet)):
 
     def default_roles(self):
         return self.get_queryset().default_roles()
+
+    def platform_roles(self):
+        return self.get_queryset().platform_roles()
+
+    def tenant_roles(self):
+        return self.get_queryset().tenant_roles()

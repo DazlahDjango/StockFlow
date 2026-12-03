@@ -1,3 +1,4 @@
+from apps.accounts.access.platform import is_platform_superadmin
 from apps.common.constants import TENANT_ADMIN_ROLES, UserRole
 
 from .base import HasTenantContext, IsTenantAdmin
@@ -23,6 +24,8 @@ class CanChangeRole(IsTenantAdmin):
 
 
 def _can_change_role(request, target_membership):
+    if is_platform_superadmin(getattr(request, "user", None)):
+        return True
     actor_role = getattr(getattr(request, "tenant_membership", None), "role", None)
     if actor_role is None:
         return False

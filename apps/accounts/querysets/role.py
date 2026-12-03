@@ -28,6 +28,12 @@ class RoleQuerySet(TenantScopedQuerySet):
             return self.none()
         return self.filter(user_type=user_type)
 
+    def platform_roles(self):
+        return self.for_user_type(UserType.PLATFORM)
+
+    def tenant_roles(self):
+        return self.for_user_type(UserType.TENANT)
+
     def with_permissions(self):
         return self.prefetch_related("permissions")
 
