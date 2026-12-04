@@ -1,7 +1,7 @@
 import { ACCOUNTS_API } from "@/constants/api/accounts";
 import { PermissionError } from "@/services/accounts/errors";
 import type { Permission, PermissionListParams } from "@/types/accounts";
-import { BaseService, type RequestOptions } from "./base.service";
+import { BaseService } from "./base.service";
 
 class PermissionService extends BaseService<Permission, never, never, PermissionListParams> {
     constructor() {

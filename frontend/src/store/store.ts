@@ -9,6 +9,7 @@ import {
     errorMiddleware,
     syncMiddleware
 } from "./accounts";
+import { warehouseMiddleware } from "./warehouse";
 
 export const store = configureStore({
     reducer: rootReducer,
@@ -70,7 +71,8 @@ export const store = configureStore({
             .prepend(syncMiddleware)
             .prepend(tenantListenerMiddleware.middleware)
             .concat(authMiddleware)
-            .concat(errorMiddleware),
+            .concat(errorMiddleware)
+            .concat(warehouseMiddleware)
 });
 
 setUnauthorizedDispatcher(store.dispatch);

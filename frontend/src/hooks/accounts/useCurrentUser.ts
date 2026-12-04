@@ -3,8 +3,6 @@ import {
     selectCurrentUser,
     selectIsAuthenticated,
     selectUserPermissions,
-    selectHasPermission,
-    selectIsTenantAdmin
 } from "@/store/accounts";
 
 export const useCurrentUser = () => {

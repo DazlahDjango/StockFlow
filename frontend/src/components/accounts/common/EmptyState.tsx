@@ -1,4 +1,4 @@
-import React, { ReactNode } from "react";
+import React, { type ReactNode } from "react";
 
 interface EmptyStateProps {
     icon?: ReactNode;
@@ -23,3 +23,5 @@ export const EmptyState: React.FC<EmptyStateProps> = ({ icon, title, description
         </div>
     );
 };
+
+export default EmptyState;

@@ -68,3 +68,5 @@ export const MfaEnrollForm: React.FC<MfaEnrollFormProps> = ({ onConfirm, isLoadi
         </LoginLayout>
     );
 };
+
+export default MfaEnrollForm;

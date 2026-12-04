@@ -21,10 +21,13 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
 
     # Custom middleware
+    "apps.accounts.middleware.AccountAuthenticationMiddleware",
     "apps.tenants.middleware.TenantContextMiddleware",
-    "apps.warehouse.middleware.WarehouseContextMiddleware",
-    "apps.tenants.middleware.TenantCleanupMiddleware",
-    "apps.common.middleware.RequestContextMiddleware",
-
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "apps.accounts.middleware.MFAGateMiddleware",
+    "apps.accounts.middleware.SessionActivityMiddleware",
+    "apps.warehouse.middleware.WarehouseContextMiddleware",
+    "apps.accounts.middleware.LoginAttemptMiddleware",
+    "apps.tenants.middleware.TenantCleanupMiddleware",
+    "apps.inventory.middleware.WarehouseScopeMiddleware",
 ]

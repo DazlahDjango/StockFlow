@@ -43,3 +43,5 @@ export const MfaDisableForm: React.FC<MfaDisableFormProps> = ({ onSubmit, isLoad
         </LoginLayout>
     );
 };
+
+export default MfaDisableForm;

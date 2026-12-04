@@ -1,6 +1,5 @@
 import { ACCOUNTS_API } from "@/constants/api/accounts";
 import type {
-    AuthTokens,
     LockoutCheckPayload,
     LockoutCheckResponse,
     LoginPayload,

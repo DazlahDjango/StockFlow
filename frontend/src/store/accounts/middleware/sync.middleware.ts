@@ -1,7 +1,5 @@
 import type { Middleware } from "@reduxjs/toolkit";
-import { secureStorage } from "@/services/security/storage";
-import { ACCOUNTS_STORAGE_KEYS } from "@/constants/api/accounts";
-import { setAuthData, clearAuthData } from "../slices/auth.slice";
+import { clearAuthData } from "../slices/auth.slice";
 
 export const syncMiddleware: Middleware = (store) => (next) => {
     // Set up a listener for the axios interceptor to notify Redux of background refreshes

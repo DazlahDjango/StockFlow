@@ -3,7 +3,6 @@ import { LuMonitor, LuSmartphone, LuTablet, LuTrash2 } from "react-icons/lu";
 import type { Session } from "@/types/accounts";
 import { LastSeenText } from "../common/LastSeenText";
 import { StatusBadge } from "../common/StatusBadge";
-import { UserAvatar } from "../common/UserAvatar";
 
 interface SessionTableProps {
     sessions: Session[];

@@ -1,6 +1,6 @@
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
-        "rest_framework_simplejwt.authentication.JWTAuthentication",
+        "apps.accounts.authentication.TenantAwareJWTAuthentication",
     ],
     "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.IsAuthenticated",
@@ -46,6 +46,12 @@ REST_FRAMEWORK = {
         "auth_avatar_upload": "10/hour",
         "invitation_accept": "10/min",
         "invitation_decline": "10/min",
+        "inv_user": "1000/hour",
+        "inv_read": "600/minute",
+        "inv_write": "120/minute",
+        "inv_posting": "60/minute",
+        "inv_reconciliation": "6/hour",
+        "inv_export": "10/hour",
         "cat--burst": "120/min",
         "cat--sustained": "2000/hour",
         "cat--write": "60/min",

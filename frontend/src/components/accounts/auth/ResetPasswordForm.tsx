@@ -59,3 +59,5 @@ export const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({ onSubmit, 
         </LoginLayout>
     );
 };
+
+export default ResetPasswordForm;

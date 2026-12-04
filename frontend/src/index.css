@@ -1,9 +1,1 @@
 @import "@/styles/index.css";
-
-@import "@/components/global/global.css";
-
-@import "@/components/accounts/accounts.css";
-@import "@/components/products/products.css";
-@import "@/components/inventory/inventory.css";
-@import "@/components/warehouses/warehouses.css";
-@import "@/components/purchases/purchases.css";

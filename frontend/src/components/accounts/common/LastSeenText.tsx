@@ -25,3 +25,5 @@ export const LastSeenText: React.FC<LastSeenTextProps> = ({ dateString, fallback
         </span>
     );
 };
+
+export default LastSeenText;

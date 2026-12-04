@@ -1,0 +1,134 @@
+/* ==========================================================================
+   StockFlow Accounts Module - Master CSS Entry Point
+   ========================================================================== */
+
+/* Common UI Primitives (Badges, Buttons, Inputs, Modals) */
+@import "./common.css";
+
+/* Auth (Login, Register, MFA, Password Reset) */
+@import "./auth.css";
+
+/* Users (List, Table, Forms, Dialogs) */
+@import "./users.css";
+
+/* Sessions (Table, Cards, Revoke Dialogs) */
+@import "./sessions.css";
+
+/* MFA Devices (Cards, Tables, Backup Codes, Enroll Modal) */
+@import "./mfa.css";
+
+/* API Keys (Cards, Tables, Create Modal, Show-Once Dialog) */
+@import "./apiKeys.css";
+
+/* Profile (Header, Avatar Uploader, Details Grid) */
+@import "./profile.css";
+
+/* Preferences (Tabs, Checkbox Cards, Settings Forms) */
+@import "./preferences.css";
+
+/* Roles (Cards, Tables, Permissions Picker) */
+@import "./roles.css";
+
+/* Permissions (Table, Filters, Detail Drawer) */
+@import "./permissions.css";
+
+/* --------------------------------------------------------------------------
+   3. Global Accounts Overrides & Layout Utilities
+   Shared utilities that apply across multiple accounts modules.
+   -------------------------------------------------------------------------- */
+
+/* Standard Page Title across all accounts routes */
+.acc-page-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--sf-text);
+    margin: 0 0 8px 0;
+    letter-spacing: -0.5px;
+}
+
+/* Standard Page Subtitle / Description */
+.acc-page-subtitle {
+    font-size: 14px;
+    color: var(--sf-text-secondary);
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Standard Page Header Layout */
+.acc-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.acc-page-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+/* Global Form Grid (Used in EditForms) */
+.acc-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+/* Utility to hide elements but keep them accessible to screen readers */
+.acc-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* Standard Flex Utilities */
+.acc-flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.acc-flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* --------------------------------------------------------------------------
+   4. Responsive Adjustments (Global to Accounts)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    .acc-page-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .acc-page-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .acc-page-actions button,
+    .acc-page-actions a {
+        width: 100%;
+    }
+}
+
+@media (max-width: 640px) {
+    .acc-form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .acc-page-title {
+        font-size: 20px;
+    }
+}

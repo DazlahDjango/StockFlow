@@ -1,200 +1,248 @@
-src/
+frontend/src/
 ├── constants/
 │   ├── api/
-│   │   └── accounts.ts
+│   │   └── accounts.ts                    # All API endpoint URLs
 │   └── routes/
-│       └── accounts.ts
+│       └── accounts.ts                    # Route path strings (e.g. /login, /users)
 │
 ├── types/
 │   └── accounts/
-│       ├── user.types.ts
-│       ├── auth.types.ts
-│       ├── session.types.ts
-│       ├── mfa.types.ts
-│       ├── role.types.ts
-│       ├── permission.types.ts
-│       ├── profile.types.ts
-│       ├── preferences.types.ts
 │       ├── apiKey.types.ts
-│       ├── invitation.types.ts
-│       ├── password.types.ts
+│       ├── auth.types.ts
 │       ├── emailVerification.types.ts
-│       └── index.ts
+│       ├── index.ts
+│       ├── invitation.types.ts
+│       ├── mfa.types.ts
+│       ├── password.types.ts
+│       ├── permission.types.ts
+│       ├── preferences.types.ts
+│       ├── profile.types.ts
+│       ├── role.types.ts
+│       ├── session.types.ts
+│       └── user.types.ts
 │
 ├── services/
-│   └── accounts/
+│   ├── config/                            # Core Axios configuration and interceptors
+│   │   ├── circuitBreaker.ts
+│   │   ├── clients.ts                     # Export accountsApiClient
+│   │   ├── constants.ts
+│   │   ├── createClient.ts
+│   │   ├── env.ts
+│   │   ├── index.ts
+│   │   ├── interceptors.ts
+│   │   ├── tokenRefresh.ts
+│   │   └── withRetry.ts
+│   │
+│   ├── security/
+│   │   └── storage/                       # Secure storage layers
+│   │       ├── apiKeyStorage.ts
+│   │       ├── crypto.ts
+│   │       ├── index.ts
+│   │       ├── localStorage.ts
+│   │       ├── secureStorage.ts
+│   │       └── sessionStorage.ts
+│   │
+│   └── accounts/                          # Accounts API Services
+│       ├── apiKey.service.ts
 │       ├── auth.service.ts
-│       ├── user.service.ts
-│       ├── profile.service.ts
-│       ├── preferences.service.ts
-│       ├── session.service.ts
+│       ├── base.service.ts                # Base class with envelope unwrapping
+│       ├── emailVerification.service.ts
+│       ├── errors.ts                      # ApiError class hierarchy
+│       ├── index.ts
+│       ├── invitation.service.ts
 │       ├── mfa.service.ts
 │       ├── password.service.ts
-│       ├── emailVerification.service.ts
-│       ├── apiKey.service.ts
-│       ├── role.service.ts
 │       ├── permission.service.ts
-│       ├── invitation.service.ts
-│       └── index.ts
+│       ├── preferences.service.ts
+│       ├── profile.service.ts
+│       ├── role.service.ts
+│       ├── session.service.ts
+│       └── user.service.ts
 │
 ├── store/
 │   └── accounts/
-│       ├── slices/
-│       │   ├── auth.slice.ts
-│       │   ├── user.slice.ts
-│       │   ├── profile.slice.ts
-│       │   ├── preferences.slice.ts
-│       │   ├── session.slice.ts
-│       │   ├── mfa.slice.ts
-│       │   ├── apiKey.slice.ts
-│       │   ├── role.slice.ts
-│       │   ├── permission.slice.ts
-│       │   └── invitation.slice.ts
-│       ├── selectors/
-│       │   ├── auth.selectors.ts
-│       │   ├── user.selectors.ts
-│       │   ├── profile.selectors.ts
-│       │   ├── preferences.selectors.ts
-│       │   ├── session.selectors.ts
-│       │   ├── mfa.selectors.ts
-│       │   ├── apiKey.selectors.ts
-│       │   ├── role.selectors.ts
-│       │   ├── permission.selectors.ts
-│       │   └── invitation.selectors.ts
 │       ├── middleware/
-│       │   └── auth.middleware.ts
-│       └── index.ts
+│       │   ├── auth.middleware.ts         # Syncs Redux auth state with secure storage
+│       │   ├── error.middleware.ts        # Global error handling
+│       │   ├── index.ts
+│       │   └── sync.middleware.ts         # Syncs Axios 401s with Redux
+│       │
+│       ├── selectors/
+│       │   ├── apiKey.selectors.ts
+│       │   ├── auth.selectors.ts
+│       │   ├── base.selectors.ts          # PaginatedState<T>, EntityState<T> helpers
+│       │   ├── invitation.selectors.ts
+│       │   ├── mfa.selectors.ts
+│       │   ├── permission.selectors.ts
+│       │   ├── preferences.selectors.ts
+│       │   ├── profile.selectors.ts
+│       │   ├── role.selectors.ts
+│       │   ├── session.selectors.ts
+│       │   └── user.selectors.ts
+│       │
+│       ├── slices/
+│       │   ├── apiKey.slice.ts
+│       │   ├── auth.slice.ts
+│       │   ├── invitation.slice.ts
+│       │   ├── mfa.slice.ts
+│       │   ├── permission.slice.ts
+│       │   ├── preferences.slice.ts
+│       │   ├── profile.slice.ts
+│       │   ├── role.slice.ts
+│       │   ├── session.slice.ts
+│       │   └── user.slice.ts
+│       │
+│       ├── index.ts                       # Exports accountsReducer, thunks, selectors, middleware
+│       └── types.ts                       # AccountsState interface (AuthState, PaginatedState<User>, etc.)
 │
 ├── hooks/
 │   └── accounts/
+│       ├── index.ts                       # Barrel export
+│       ├── useApiKeys.ts
 │       ├── useAuth.ts
 │       ├── useCurrentUser.ts
-│       ├── useLogin.ts
-│       ├── useRegister.ts
-│       ├── useLogout.ts
-│       ├── useMfa.ts
-│       ├── usePassword.ts
-│       ├── useEmailVerification.ts
-│       ├── useSession.ts
-│       ├── useApiKeys.ts
-│       ├── useProfile.ts
-│       ├── usePreferences.ts
-│       ├── useRoles.ts
-│       ├── usePermissions.ts
 │       ├── useInvitations.ts
-│       └── index.ts
-│
-├── components/
-│   └── accounts/
-│       ├── auth/
-│       │   ├── LoginForm.tsx
-│       │   ├── RegisterForm.tsx
-│       │   ├── ForgotPasswordForm.tsx
-│       │   ├── ResetPasswordForm.tsx
-│       │   ├── VerifyEmailNotice.tsx
-│       │   ├── MfaChallengeForm.tsx
-│       │   ├── MfaEnrollForm.tsx
-│       │   ├── MfaDisableForm.tsx
-│       │   ├── PasswordChangeForm.tsx
-│       │   └── auth.css
-│       ├── users/
-│       │   ├── UserList.tsx
-│       │   ├── UserCard.tsx
-│       │   ├── UserDetail.tsx
-│       │   ├── UserEditForm.tsx
-│       │   ├── UserStatusBadge.tsx
-│       │   ├── UserActivateDialog.tsx
-│       │   ├── UserDeactivateDialog.tsx
-│       │   ├── UserDeleteDialog.tsx
-│       │   ├── UserInviteForm.tsx
-│       │   └── users.css
-│       ├── sessions/
-│       │   ├── SessionList.tsx
-│       │   ├── SessionCard.tsx
-│       │   ├── SessionRevokeDialog.tsx
-│       │   ├── SessionRevokeAllDialog.tsx
-│       │   └── sessions.css
-│       ├── mfa/
-│       │   ├── MfaDeviceList.tsx
-│       │   ├── MfaDeviceCard.tsx
-│       │   ├── MfaBackupCodes.tsx
-│       │   ├── MfaRegenerateBackupCodesDialog.tsx
-│       │   ├── MfaRemoveDeviceDialog.tsx
-│       │   └── mfa.css
-│       ├── apiKeys/
-│       │   ├── ApiKeyList.tsx
-│       │   ├── ApiKeyCard.tsx
-│       │   ├── ApiKeyCreateForm.tsx
-│       │   ├── ApiKeyCreatedDialog.tsx
-│       │   ├── ApiKeyRevokeDialog.tsx
-│       │   └── apiKeys.css
-│       ├── profile/
-│       │   ├── ProfileView.tsx
-│       │   ├── ProfileEditForm.tsx
-│       │   ├── AvatarUploader.tsx
-│       │   ├── AvatarRemoveDialog.tsx
-│       │   └── profile.css
-│       ├── preferences/
-│       │   ├── PreferencesView.tsx
-│       │   ├── PreferencesEditForm.tsx
-│       │   ├── NotificationChannelsForm.tsx
-│       │   ├── NotificationCategoriesForm.tsx
-│       │   ├── PreferencesResetDialog.tsx
-│       │   └── preferences.css
-│       ├── roles/
-│       │   ├── RoleList.tsx
-│       │   ├── RoleCard.tsx
-│       │   ├── RoleDetail.tsx
-│       │   ├── RoleForm.tsx
-│       │   ├── RolePermissionsPicker.tsx
-│       │   ├── RoleDeleteDialog.tsx
-│       │   └── roles.css
-│       ├── permissions/
-│       │   ├── PermissionList.tsx
-│       │   ├── PermissionCard.tsx
-│       │   ├── PermissionFilterBar.tsx
-│       │   └── permissions.css
-│       ├── invitations/
-│       │   ├── InvitationList.tsx
-│       │   ├── InvitationCard.tsx
-│       │   ├── InvitationSendForm.tsx
-│       │   ├── InvitationRevokeDialog.tsx
-│       │   ├── InvitationAcceptForm.tsx
-│       │   └── invitations.css
-│       ├── common/
-│       │   ├── RoleBadge.tsx
-│       │   ├── PermissionBadge.tsx
-│       │   ├── StatusBadge.tsx
-│       │   ├── SecurityBadge.tsx
-│       │   ├── LastSeenText.tsx
-│       │   ├── common.css
-│       │   └── index.ts
-│       └── accounts.css
+│       ├── useMfa.ts
+│       ├── usePermissions.ts
+│       ├── usePreferences.ts
+│       ├── useProfile.ts
+│       ├── useRoles.ts
+│       ├── useSessions.ts
+│       └── useUsers.ts
 │
 ├── contexts/
 │   └── accounts/
-│       └── AuthContext.tsx
+│       ├── AuthContext.tsx                # Handles tenant slug, redirection on login/logout
+│       ├── index.ts
+│       └── TenantContext.tsx              # Handles tenant switching (if applicable)
+│
+├── providers/
+│   └── accounts/
+│       └── AccountsProvider.tsx           # Wraps the app, bootstraps profile/preferences on mount
+│
+├── components/
+│   └── accounts/
+│       ├── accounts.css                   # Global accounts module styles (tokens import)
+│       │
+│       ├── common/                        # Reusable UI primitives
+│       │   ├── index.ts
+│       │   ├── common.css
+│       │   ├── ConfirmDialog.tsx
+│       │   ├── CopyButton.tsx
+│       │   ├── EmptyState.tsx
+│       │   ├── LastSeenText.tsx
+│       │   ├── PermissionBadge.tsx
+│       │   ├── RoleBadge.tsx
+│       │   ├── SecurityBadge.tsx
+│       │   ├── StatusBadge.tsx
+│       │   └── UserAvatar.tsx
+│       │
+│       ├── auth/                          # Authentication screens
+│       │   ├── index.ts
+│       │   ├── auth.css
+│       │   ├── AuthBackground.tsx
+│       │   ├── ForgotPasswordForm.tsx
+│       │   ├── LoginForm.tsx
+│       │   ├── LoginLayout.tsx
+│       │   ├── MfaChallengeForm.tsx
+│       │   ├── MfaDisableForm.tsx
+│       │   ├── MfaEnrollForm.tsx
+│       │   ├── MfaVerifyForm.tsx
+│       │   ├── PasswordChangeForm.tsx
+│       │   ├── RegisterForm.tsx
+│       │   ├── ResetPasswordForm.tsx
+│       │   └── VerifyEmailNotice.tsx
+│       │
+│       ├── users/                         # User management (Admin)
+│       │   ├── index.ts
+│       │   ├── users.css
+│       │   ├── UserActivateDialog.tsx
+│       │   ├── UserBulkActions.tsx
+│       │   ├── UserCard.tsx
+│       │   ├── UserCreateForm.tsx
+│       │   ├── UserDeactivateDialog.tsx
+│       │   ├── UserDeleteDialog.tsx
+│       │   ├── UserDetail.tsx
+│       │   ├── UserEditForm.tsx
+│       │   ├── UserFilters.tsx
+│       │   ├── UserInviteForm.tsx
+│       │   ├── UserList.tsx
+│       │   ├── UserStatusBadge.tsx
+│       │   └── UserTable.tsx
+│       │
+│       ├── sessions/                      # Session management
+│       │   ├── index.ts
+│       │   ├── sessions.css
+│       │   ├── SessionCard.tsx
+│       │   ├── SessionFilters.tsx
+│       │   ├── SessionList.tsx
+│       │   ├── SessionRevokeAllDialog.tsx
+│       │   ├── SessionRevokeDialog.tsx
+│       │   └── SessionTable.tsx
+│       │
+│       ├── mfa/                           # Multi-Factor Auth devices
+│       │   ├── index.ts
+│       │   ├── mfa.css
+│       │   ├── MfaBackupCodes.tsx
+│       │   ├── MfaDeviceCard.tsx
+│       │   ├── MfaDeviceList.tsx
+│       │   ├── MfaDeviceTable.tsx
+│       │   ├── MfaEnrollModal.tsx
+│       │   ├── MfaRegenerateBackupCodesDialog.tsx
+│       │   └── MfaRemoveDeviceDialog.tsx
+│       │
+│       ├── apiKeys/                       # API Key management
+│       │   ├── index.ts
+│       │   ├── apiKeys.css
+│       │   ├── ApiKeyCard.tsx
+│       │   ├── ApiKeyCreateForm.tsx
+│       │   ├── ApiKeyCreateModal.tsx
+│       │   ├── ApiKeyCreatedDialog.tsx
+│       │   ├── ApiKeyList.tsx
+│       │   ├── ApiKeyRevokeDialog.tsx
+│       │   └── ApiKeyTable.tsx
+│       │
+│       ├── profile/                       # User's own profile
+│       │   ├── index.ts
+│       │   ├── profile.css
+│       │   ├── AvatarRemoveDialog.tsx
+│       │   ├── AvatarUploader.tsx
+│       │   ├── ProfileEditForm.tsx
+│       │   ├── ProfileHeader.tsx
+│       │   └── ProfileView.tsx
+│       │
+│       └── preferences/                   # User settings (general, notifications)
+│           ├── index.ts
+│           ├── preferences.css
+│           ├── NotificationCategoriesForm.tsx
+│           ├── NotificationChannelsForm.tsx
+│           ├── PreferencesEditForm.tsx
+│           ├── PreferencesResetDialog.tsx
+│           ├── PreferencesTabs.tsx
+│           └── PreferencesView.tsx
 │
 ├── pages/
-│   └── accounts/
-│       ├── LoginPage.tsx
-│       ├── RegisterPage.tsx
-│       ├── ForgotPasswordPage.tsx
-│       ├── ResetPasswordPage.tsx
-│       ├── VerifyEmailPage.tsx
-│       ├── MfaChallengePage.tsx
+│   └── accounts/                          # "Smart" container pages that wire hooks to components
 │       ├── AcceptInvitationPage.tsx
-│       ├── UsersPage.tsx
-│       ├── UserDetailPage.tsx
-│       ├── ProfilePage.tsx
-│       ├── PreferencesPage.tsx
-│       ├── SessionsPage.tsx
-│       ├── SecurityPage.tsx
 │       ├── ApiKeysPage.tsx
-│       ├── RolesPage.tsx
-│       ├── RoleDetailPage.tsx
-│       ├── PermissionsPage.tsx
-│       └── InvitationsPage.tsx
+│       ├── ForgotPasswordPage.tsx
+│       ├── LoginPage.tsx
+│       ├── MfaChallengePage.tsx
+│       ├── PreferencesPage.tsx
+│       ├── ProfilePage.tsx
+│       ├── RegisterPage.tsx
+│       ├── ResetPasswordPage.tsx
+│       ├── SecurityPage.tsx               # Combines sessions + MFA tabs
+│       ├── UserDetailPage.tsx
+│       ├── UsersPage.tsx
+│       └── VerifyEmailPage.tsx
 │
-└── routes/
-    └── accounts.routes.tsx
+├── routes/
+│   └── accounts.routes.tsx                # Route definitions mapping paths to pages
+│
+├── layouts/
+│   ├── MainLayout.tsx
+│   ├── AuthLayout.tsx
+│   └── DashboardLayout.tsx
+│
+└── index.css                              # Contains the `:root` CSS variables for the --sf-* design tokens

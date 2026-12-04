@@ -1,10 +1,9 @@
 import { isAnyOf, type Middleware } from "@reduxjs/toolkit";
 import { secureStorage } from "@/services/security/storage";
 import { ACCOUNTS_STORAGE_KEYS } from "@/constants/api/accounts";
-import { loginThunk, verifyMfaThunk, logoutThunk, clearAuthData, setAuthData } from "../slices/auth.slice";
-import type { RootState } from "@/store";
+import { loginThunk, verifyMfaThunk, logoutThunk, clearAuthData } from "../slices/auth.slice";
 
-export const authMiddleware: Middleware = (store) => (next) => (action: any) => {
+export const authMiddleware: Middleware = (_store) => (next) => (action: any) => { // <--- FIXED: _store
     const result = next(action);
 
     // 1. Handle successful login (when MFA is NOT required)

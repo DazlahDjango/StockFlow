@@ -24,3 +24,5 @@ export const SecurityBadge: React.FC<SecurityBadgeProps> = ({ type, label }) => 
         </span>
     );
 };
+
+export default SecurityBadge;

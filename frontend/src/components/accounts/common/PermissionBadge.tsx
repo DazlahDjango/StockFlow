@@ -15,3 +15,5 @@ export const PermissionBadge: React.FC<PermissionBadgeProps> = ({ permission }) 
         </span>
     );
 };
+
+export default PermissionBadge;

@@ -2,7 +2,6 @@ import { createSlice, createAsyncThunk, type PayloadAction } from "@reduxjs/tool
 import { authService } from "@/services/accounts/auth.service";
 import { ApiError } from "@/services/accounts";
 import type { LoginPayload, User, AuthTokens, MfaVerifyPayload } from "@/types/accounts";
-import type { RootState } from "@/store";
 import type { AuthState } from "../types";
 
 const initialState: AuthState = {

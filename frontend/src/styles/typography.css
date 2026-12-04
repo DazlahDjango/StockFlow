@@ -1,0 +1,48 @@
+/* ==========================================================================
+   StockFlow Global Typography
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+h1 {
+    font-size: var(--sf-text-2xl);
+}
+
+h2 {
+    font-size: var(--sf-text-xl);
+}
+
+h3 {
+    font-size: var(--sf-text-lg);
+}
+
+h4 {
+    font-size: var(--sf-text-base);
+}
+
+h5 {
+    font-size: var(--sf-text-md);
+}
+
+h6 {
+    font-size: var(--sf-text-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+p {
+    font-size: var(--sf-text-base);
+    color: var(--sf-text-secondary);
+}
+
+small {
+    font-size: var(--sf-text-sm);
+    color: var(--sf-text-muted);
+}
+
+code,
+pre,
+kbd {
+    font-family: var(--sf-font-mono);
+    font-size: 0.9em;
+}

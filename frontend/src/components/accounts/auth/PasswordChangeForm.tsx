@@ -74,3 +74,5 @@ export const PasswordChangeForm: React.FC<PasswordChangeFormProps> = ({ onSubmit
         </form>
     );
 };
+
+export default PasswordChangeForm;

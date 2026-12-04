@@ -15,3 +15,5 @@ export const AuthBackground: React.FC<AuthBackgroundProps> = ({ children }) => {
         </div>
     );
 };
+
+export default AuthBackground;

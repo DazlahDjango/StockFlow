@@ -1,5 +1,5 @@
 import React from "react";
-import { LuAlertTriangle } from "react-icons/lu";
+import { AlertTriangle } from "lucide-react";
 
 interface ConfirmDialogProps {
     isOpen: boolean;
@@ -35,7 +35,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
                 <div className="flex items-start gap-4">
                     {isDestructive && (
                         <div className="p-2 rounded-full shrink-0" style={{ backgroundColor: "rgba(251, 113, 133, 0.1)", color: "var(--sf-danger)" }}>
-                            <LuAlertTriangle size={24} />
+                            <AlertTriangle size={24} />
                         </div>
                     )}
                     <div>
@@ -71,3 +71,5 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
         </div>
     );
 };
+
+export default ConfirmDialog;

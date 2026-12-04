@@ -1,5 +1,4 @@
 import type { RootState } from "@/store";
-import type { MFADevice } from "@/types/accounts";
 import {
     selectLoading, selectSubmitting, selectError,
     selectItems, selectPagination, selectEntity,
@@ -20,4 +19,4 @@ export const selectPrimaryMfaDevice = (state: RootState) =>
     selectMfaDeviceList(state).find((d) => d.is_primary && d.is_active);
 
 export const selectHasActiveMfa = (state: RootState) =>
-    selectMfaDeviceList(state).some((d) => d.is_active && d.confirmed);
+    selectMfaDeviceList(state).some((d) => d.is_active && d.is_confirmed); // <--- FIXED

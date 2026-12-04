@@ -1,0 +1,187 @@
+/* --- TREE VIEW --- */
+.war-tree-container {
+    background-color: var(--sf-surface);
+    border: 1px solid var(--sf-border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.war-tree {
+    display: flex;
+    flex-direction: column;
+}
+
+.war-tree-node {
+    display: flex;
+    flex-direction: column;
+}
+
+.war-tree-row {
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--sf-border);
+    background-color: var(--sf-surface);
+    transition: background-color 0.2s;
+    gap: 12px;
+}
+
+.war-tree-row:hover {
+    background-color: var(--sf-surface-hover);
+}
+
+.war-tree-expander {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    color: var(--sf-text-muted);
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.war-tree-expander:hover {
+    background-color: var(--sf-surface-elevated);
+    color: var(--sf-text);
+}
+
+.war-tree-spacer {
+    width: 20px;
+}
+
+.war-tree-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.war-tree-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.war-tree-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--sf-text);
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.war-tree-title:hover {
+    color: var(--sf-primary);
+}
+
+.war-tree-code {
+    font-size: 11px;
+    color: var(--sf-text-muted);
+    background-color: var(--sf-surface-elevated);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+}
+
+.war-tree-status {
+    width: 100px;
+}
+
+.war-tree-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.war-tree-row:hover .war-tree-actions {
+    opacity: 1;
+}
+
+.war-tree-actions .war-icon-btn {
+    font-size: 11px;
+    padding: 4px 8px;
+    height: 28px;
+    border-radius: 6px;
+}
+
+.war-tree-children {
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid var(--sf-border);
+    margin-left: 22px;
+}
+
+
+/* --- TOGGLE SWITCH (For Defaults) --- */
+.war-toggle-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background-color: var(--sf-surface);
+    border: 1px solid var(--sf-border);
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--sf-text);
+}
+
+.war-switch {
+    position: relative;
+    width: 36px;
+    height: 20px;
+    background-color: var(--sf-surface-elevated);
+    border: 1px solid var(--sf-border);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+    padding: 0;
+    display: flex;
+    align-items: center;
+}
+
+.war-switch.active {
+    background-color: var(--sf-primary);
+    border-color: var(--sf-primary);
+}
+
+.war-switch-thumb {
+    width: 14px;
+    height: 14px;
+    background-color: var(--sf-text);
+    border-radius: 50%;
+    transform: translateX(3px);
+    transition: transform 0.2s;
+}
+
+.war-switch.active .war-switch-thumb {
+    transform: translateX(17px);
+    background-color: #FFFFFF;
+}
+
+
+/* --- UTILITIES --- */
+.war-flex-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.gap-1 {
+    gap: 4px;
+}
+
+.gap-3 {
+    gap: 12px;
+}
+
+.capitalize {
+    text-transform: capitalize;
+}

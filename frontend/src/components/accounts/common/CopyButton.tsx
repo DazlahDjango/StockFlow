@@ -26,3 +26,5 @@ export const CopyButton: React.FC<CopyButtonProps> = ({ text, label = "Copy" }) 
         </button>
     );
 };
+
+export default CopyButton;

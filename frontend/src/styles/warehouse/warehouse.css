@@ -1,0 +1,32 @@
+/* --- MASTER IMPORTS --- */
+@import url('./common.css');
+@import url('./warehouses.css');
+@import url('./locations.css');
+@import url('./assignments.css');
+@import url('./capacity.css');
+@import url('./settings.css');
+
+/* --- GLOBAL TOKENS (If not defined in root index.css) --- */
+:root {
+    --sf-bg: #100B1A;
+    --sf-sidebar: #170F24;
+    --sf-surface: #1D1530;
+    --sf-surface-elevated: #261B3B;
+    --sf-surface-hover: #302247;
+
+    --sf-primary: #8B5CF6;
+    --sf-primary-hover: #A78BFA;
+    --sf-primary-active: #6D28D9;
+    --sf-accent-soft: #C4B5FD;
+
+    --sf-text: #F5F3FF;
+    --sf-text-secondary: #B8AEC9;
+    --sf-text-muted: #81758F;
+
+    --sf-border: #382A4B;
+
+    --sf-success: #34D399;
+    --sf-warning: #FBBF24;
+    --sf-danger: #FB7185;
+    --sf-info: #60A5FA;
+}

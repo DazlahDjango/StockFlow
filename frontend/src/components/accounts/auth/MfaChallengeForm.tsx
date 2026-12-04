@@ -43,3 +43,5 @@ export const MfaChallengeForm: React.FC<MfaChallengeFormProps> = ({ onConfirm, i
         </LoginLayout>
     );
 };
+
+export default MfaChallengeForm;

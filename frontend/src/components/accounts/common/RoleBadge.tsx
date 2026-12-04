@@ -15,3 +15,5 @@ export const RoleBadge: React.FC<RoleBadgeProps> = ({ role }) => {
         </span>
     );
 };
+
+export default RoleBadge;

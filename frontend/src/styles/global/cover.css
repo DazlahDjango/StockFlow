@@ -1,0 +1,213 @@
+/* ==========================================================================
+   StockFlow Cover / Landing Page CSS
+   Class prefix: .cover-
+   ========================================================================== */
+
+.cover-page {
+    min-height: 100vh;
+    background-color: var(--sf-bg);
+    color: var(--sf-text);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow-x: hidden;
+    font-family: var(--sf-font-family);
+}
+
+/* The "Restrained Violet Glow" from the spec */
+.cover-page::before {
+    content: '';
+    position: absolute;
+    top: -20vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80vw;
+    height: 60vh;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 60%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Navbar
+   -------------------------------------------------------------------------- */
+.cover-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 48px;
+    position: relative;
+    z-index: 10;
+    max-width: 1280px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.cover-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 20px;
+    font-weight: var(--sf-weight-semibold);
+    color: var(--sf-text);
+    letter-spacing: -0.5px;
+}
+
+.cover-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* --------------------------------------------------------------------------
+   Hero Section
+   -------------------------------------------------------------------------- */
+.cover-hero {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 80px 24px;
+    position: relative;
+    z-index: 10;
+    max-width: 1024px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.cover-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--sf-surface-elevated);
+    border: 1px solid var(--sf-border);
+    padding: 6px 16px;
+    border-radius: var(--sf-radius-full);
+    font-size: var(--sf-text-sm);
+    font-weight: var(--sf-weight-medium);
+    color: var(--sf-accent-soft);
+    margin-bottom: 32px;
+}
+
+.cover-badge-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--sf-primary);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--sf-primary);
+}
+
+.cover-title {
+    font-size: 56px;
+    font-weight: var(--sf-weight-semibold);
+    line-height: 1.1;
+    color: var(--sf-text);
+    margin: 0 0 24px 0;
+    letter-spacing: -1.5px;
+}
+
+.cover-subtitle {
+    font-size: 18px;
+    color: var(--sf-text-secondary);
+    max-width: 680px;
+    line-height: 1.6;
+    margin: 0 0 40px 0;
+}
+
+.cover-cta {
+    display: flex;
+    gap: 16px;
+}
+
+.cover-cta .sf-btn-lg {
+    padding: 14px 32px;
+    font-size: 16px;
+    border-radius: var(--sf-radius-control);
+}
+
+/* --------------------------------------------------------------------------
+   Feature Grid
+   -------------------------------------------------------------------------- */
+.cover-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 80px;
+    width: 100%;
+    text-align: left;
+}
+
+.cover-feature-card {
+    background-color: var(--sf-surface);
+    border: 1px solid var(--sf-border);
+    border-radius: var(--sf-radius-card);
+    padding: 32px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cover-feature-card:hover {
+    border-color: var(--sf-primary);
+    box-shadow: 0 8px 24px rgba(139, 92, 246, 0.1);
+}
+
+.cover-feature-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background-color: rgba(139, 92, 246, 0.1);
+    color: var(--sf-primary);
+    border-radius: var(--sf-radius-control);
+    margin-bottom: 20px;
+}
+
+.cover-feature-card h3 {
+    font-size: 18px;
+    font-weight: var(--sf-weight-semibold);
+    color: var(--sf-text);
+    margin: 0 0 8px 0;
+}
+
+.cover-feature-card p {
+    font-size: 14px;
+    color: var(--sf-text-secondary);
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Adjustments
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+    .cover-title {
+        font-size: 42px;
+    }
+
+    .cover-features {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-top: 48px;
+    }
+
+    .cover-nav {
+        padding: 16px 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .cover-title {
+        font-size: 32px;
+    }
+
+    .cover-subtitle {
+        font-size: 16px;
+    }
+
+    .cover-nav-actions {
+        display: none;
+        /* Hide on mobile, rely on CTA buttons in the hero */
+    }
+}

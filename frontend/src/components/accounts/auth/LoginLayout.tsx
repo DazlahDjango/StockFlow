@@ -35,3 +35,5 @@ export const LoginLayout: React.FC<LoginLayoutProps> = ({ children, title, subti
         </AuthBackground>
     );
 };
+
+export default LoginLayout;

@@ -1,5 +1,4 @@
 import type { RootState } from "@/store";
-import type { APIKey } from "@/types/accounts";
 import {
     selectLoading, selectSubmitting, selectError,
     selectItems, selectPagination, selectEntity,

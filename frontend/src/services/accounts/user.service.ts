@@ -6,7 +6,7 @@ import type {
     UserListParams,
     UserUpdatePayload,
 } from "@/types/accounts";
-import { BaseService, type PaginatedResult, type RequestOptions } from "./base.service";
+import { BaseService, type RequestOptions } from "./base.service";
 
 class UserService extends BaseService<User, UserCreatePayload, UserUpdatePayload, UserListParams> {
     constructor() {

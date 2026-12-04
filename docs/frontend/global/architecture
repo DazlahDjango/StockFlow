@@ -1,0 +1,67 @@
+src/
+├── components/
+│   └── global/
+│       ├── navigation/               # Sidebar and Topbar
+│       │   ├── Sidebar.tsx
+│       │   ├── SidebarGroup.tsx
+│       │   ├── SidebarItem.tsx
+│       │   ├── Topbar.tsx
+│       │   ├── UserMenu.tsx
+│       │   ├── NotificationMenu.tsx
+│       │   └── index.ts
+│       │
+│       ├── buttons/                  # Core button primitives
+│       │   ├── Button.tsx
+│       │   ├── IconButton.tsx
+│       │   └── index.ts
+│       │
+│       ├── inputs/                   # Core form primitives
+│       │   ├── Input.tsx
+│       │   ├── Select.tsx
+│       │   ├── Checkbox.tsx
+│       │   ├── Switch.tsx
+│       │   └── index.ts
+│       │
+│       ├── feedback/                 # Global feedback components
+│       │   ├── Spinner.tsx
+│       │   ├── LoadingScreen.tsx
+│       │   ├── ErrorFallback.tsx
+│       │   └── index.ts
+│       │
+│       ├── layout/                   # Structural global components
+│       │   ├── PageHeader.tsx        # Reusable page title/actions bar
+│       │   ├── Breadcrumbs.tsx
+│       │   └── index.ts
+│       │
+│       └── index.ts                  # Barrel export for all global components
+│
+├── layouts/
+│   ├── AuthLayout.tsx                # Centered layout for Login/Register/MFA
+│   ├── DashboardLayout.tsx           # Main layout with Sidebar + Topbar
+│   ├── BlankLayout.tsx               # For error pages or standalone screens
+│   └── index.ts
+│
+├── providers/
+│   ├── StoreProvider.tsx             # Redux Provider wrapper
+│   ├── QueryProvider.tsx             # TanStack Query Provider (if used)
+│   ├── ThemeProvider.tsx             # Theme (dark mode lock) provider
+│   ├── ErrorBoundaryProvider.tsx     # Catches React render errors
+│   ├── RouterProvider.tsx            # React Router provider wrapper
+│   └── index.tsx                     # AppProviders (combines all of the above)
+│
+├── routes/
+│   ├── index.tsx                     # Main router configuration (createBrowserRouter)
+│   ├── PublicRoutes.tsx              # Wrapper for unauthenticated routes
+│   ├── PrivateRoutes.tsx             # Wrapper for authenticated routes (includes auth guard)
+│   └── route.types.ts                # Shared types for route objects
+│
+└── styles/
+    ├── global/
+    │   ├── variables.css             # Design Tokens (--sf-bg, --sf-primary, etc.)
+    │   ├── typography.css            # Inter font imports and base text styles
+    │   ├── reset.css                 # CSS resets (margin, padding, box-sizing)
+    │   ├── utilities.css             # Global utility classes (flex, spacing, etc.)
+    │   └── index.css                 # Aggregates all global styles
+    │
+    └── accounts/                     # (Already built) Accounts module styles
+        └── ...

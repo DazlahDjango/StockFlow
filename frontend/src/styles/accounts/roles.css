@@ -1,0 +1,211 @@
+/* ==========================================================================
+   StockFlow Roles Module CSS
+   Class prefix: .acc-
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Layouts & Grids
+   -------------------------------------------------------------------------- */
+.acc-roles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Role Cards
+   -------------------------------------------------------------------------- */
+.acc-role-card {
+    background-color: var(--sf-surface);
+    border: 1px solid var(--sf-border);
+    border-radius: var(--sf-radius-card);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.acc-role-card:hover {
+    border-color: var(--sf-primary);
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.1);
+}
+
+.acc-role-card-system {
+    background: linear-gradient(180deg, rgba(139, 92, 246, 0.05) 0%, transparent 100%);
+}
+
+.acc-role-card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.acc-role-icon {
+    background-color: var(--sf-surface-elevated);
+    border: 1px solid var(--sf-border);
+    border-radius: var(--sf-radius-control);
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.acc-role-card-system .acc-role-icon {
+    background-color: var(--sf-primary);
+    color: #FFFFFF;
+    border-color: var(--sf-primary);
+}
+
+.acc-role-title {
+    flex: 1;
+}
+
+.acc-role-title h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--sf-text);
+    margin: 0 0 4px 0;
+}
+
+.acc-role-code {
+    font-family: monospace;
+    font-size: 12px;
+    color: var(--sf-text-muted);
+    background-color: var(--sf-bg);
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--sf-border);
+}
+
+.acc-role-description {
+    font-size: 13px;
+    color: var(--sf-text-secondary);
+    line-height: 1.5;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.acc-role-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px dashed var(--sf-border);
+}
+
+.acc-role-card-actions {
+    display: flex;
+    gap: 8px;
+    padding-top: 16px;
+    border-top: 1px solid var(--sf-border);
+}
+
+/* --------------------------------------------------------------------------
+   Role Permissions Picker
+   -------------------------------------------------------------------------- */
+.acc-permissions-picker {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background-color: var(--sf-bg);
+    border: 1px solid var(--sf-border);
+    border-radius: var(--sf-radius-control);
+    padding: 16px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.acc-permission-group {
+    border-bottom: 1px solid var(--sf-border);
+    padding-bottom: 16px;
+}
+
+.acc-permission-group:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.acc-permission-group-header {
+    margin-bottom: 12px;
+    position: sticky;
+    top: 0;
+    background-color: var(--sf-bg);
+    padding: 4px 0;
+    z-index: 1;
+}
+
+.acc-permission-group-header .acc-checkbox-label {
+    font-size: 14px;
+    color: var(--sf-text);
+    font-weight: 600;
+}
+
+.acc-permission-group-body {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    padding-left: 24px;
+}
+
+.acc-permission-item .acc-checkbox-label {
+    font-size: 13px;
+    color: var(--sf-text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   Modals
+   -------------------------------------------------------------------------- */
+.acc-modal-lg {
+    max-width: 680px !important;
+    /* Overrides the default 480px from mfa.css */
+}
+
+/* --------------------------------------------------------------------------
+   Utilities & Overrides
+   -------------------------------------------------------------------------- */
+.w-full {
+    width: 100%;
+}
+
+.font-medium {
+    font-weight: 500;
+}
+
+.mb-4 {
+    margin-bottom: 16px;
+}
+
+.block {
+    display: block;
+}
+
+.acc-mb-4 {
+    margin-bottom: 16px;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Adjustments
+   -------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+    .acc-roles-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .acc-role-card-actions {
+        flex-direction: column;
+    }
+
+    .acc-permission-group-body {
+        grid-template-columns: 1fr;
+    }
+
+    .acc-modal-lg {
+        max-width: 100% !important;
+    }
+}

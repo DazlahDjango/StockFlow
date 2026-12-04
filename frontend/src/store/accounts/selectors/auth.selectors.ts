@@ -6,7 +6,7 @@ const selectAuthState = (state: RootState) => state.accounts.auth;
 
 // Auth specific states
 export const selectCurrentUser = (state: RootState) => selectAuthState(state).user;
-export const selectIsAuthenticated = (state: RootState) => Boolean(selectAuthState(state).user && selectAuthState(state).accessToken);
+export const selectIsAuthenticated = (state: RootState) => Boolean(selectAuthState(state).user && selectAuthState(state).tokens);
 export const selectAuthTokens = (state: RootState) => selectAuthState(state).tokens;
 export const selectIsMfaPending = (state: RootState) => selectAuthState(state).mfaRequired;
 export const selectMfaToken = (state: RootState) => selectAuthState(state).mfaToken;
@@ -19,4 +19,3 @@ export const selectAuthError = (state: RootState) => selectError(selectAuthState
 // Derived
 export const selectUserPermissions = (state: RootState) => selectCurrentUser(state)?.permissions ?? [];
 export const selectHasPermission = (state: RootState, permission: string) => selectUserPermissions(state).includes(permission);
-export const selectIsTenantAdmin = (state: RootState) => selectHasPermission(state, "account.admin");

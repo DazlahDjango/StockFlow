@@ -83,3 +83,5 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSubmit, isLoading, serve
         </LoginLayout>
     );
 };
+
+export default LoginForm;

@@ -1,7 +1,6 @@
 import React, { createContext, useContext, useMemo, type ReactNode } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/hooks/accounts/useAuth";
-import { useCurrentUser } from "@/hooks/accounts/useCurrentUser";
 import type { User } from "@/types/accounts";
 
 interface AuthContextValue {
@@ -22,7 +21,6 @@ interface AuthProviderProps {
 
 export const AuthProvider = ({ children, tenantSlug }: AuthProviderProps) => {
     const navigate = useNavigate();
-    const location = useLocation();
 
     const {
         user,

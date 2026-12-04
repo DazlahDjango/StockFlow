@@ -46,3 +46,5 @@ export const MfaVerifyForm: React.FC<MfaVerifyFormProps> = ({ onSubmit, isLoadin
         </LoginLayout>
     );
 };
+
+export default MfaVerifyForm;

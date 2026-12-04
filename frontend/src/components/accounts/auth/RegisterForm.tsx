@@ -72,3 +72,5 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({ onSubmit, isLoading,
         </LoginLayout>
     );
 };
+
+export default RegisterForm;

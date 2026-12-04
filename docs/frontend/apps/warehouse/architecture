@@ -1,0 +1,161 @@
+frontend/src/
+├── constants/
+│   ├── api/
+│   │   └── warehouse.ts                    # Warehouse API endpoint URLs
+│   └── routes/
+│       └── warehouse.ts                    # Warehouse route path strings
+│
+├── types/
+│   └── warehouse/
+│       ├── assignment.types.ts
+│       ├── capacity.types.ts
+│       ├── index.ts
+│       ├── location.types.ts
+│       ├── settings.types.ts
+│       └── warehouse.types.ts
+│
+├── utils/
+│   └── warehouse/
+│       ├── capacity.util.ts                # Utilization formatting, safe division
+│       ├── hierarchy.util.ts               # Tree building, path parsing
+│       └── index.ts
+│
+├── services/
+│   └── warehouse/                          # Warehouse API Services
+│       ├── assignment.service.ts
+│       ├── base.service.ts                 # Base class extending accounts base for envelope unwrapping
+│       ├── capacity.service.ts
+│       ├── errors.ts                       # ApiError class hierarchy
+│       ├── index.ts
+│       ├── location.service.ts
+│       ├── settings.service.ts
+│       └── warehouse.service.ts
+│
+├── store/
+│   └── warehouse/
+│       ├── middleware/
+│       │   ├── index.ts
+│       │   └── warehouse.middleware.ts     # Handles warehouse scope/tenant sync, API errors
+│       │
+│       ├── selectors/
+│       │   ├── assignment.selectors.ts
+│       │   ├── capacity.selectors.ts
+│       │   ├── index.ts
+│       │   ├── location.selectors.ts
+│       │   ├── settings.selectors.ts
+│       │   └── warehouse.selectors.ts
+│       │
+│       ├── slices/
+│       │   ├── assignment.slice.ts
+│       │   ├── capacity.slice.ts
+│       │   ├── index.ts
+│       │   ├── location.slice.ts
+│       │   ├── settings.slice.ts
+│       │   └── warehouse.slice.ts
+│       │
+│       ├── index.ts                        # Exports warehouseReducer, thunks, selectors, middleware
+│       └── types.ts                        # WarehouseState interface
+│
+├── hooks/
+│   └── warehouse/
+│       ├── index.ts                        # Barrel export
+│       ├── useAssignments.ts
+│       ├── useCapacity.ts
+│       ├── useLocations.ts
+│       ├── useSettings.ts
+│       ├── useWarehouses.ts
+│       └── useWarehouseScope.ts            # Checks if user is assigned to the current warehouse
+│
+├── providers/
+│   └── warehouse/
+│       └── WarehouseProvider.tsx           # Wraps warehouse routes, bootstraps current warehouse context
+│
+├── components/
+│   └── warehouse/
+│       ├── warehouse.css                   # Global warehouse module styles (tokens import)
+│       │
+│       ├── common/                         # Reusable UI primitives for warehouse
+│       │   ├── index.ts
+│       │   ├── common.css
+│       │   ├── CapacityBadge.tsx           # Shows capacity status (e.g., "80% Full")
+│       │   ├── LocationPathBreadcrumbs.tsx # Renders LOC-0001 / LOC-0002
+│       │   ├── WarehouseBadge.tsx
+│       │   ├── WarehouseConfirmDialog.tsx
+│       │   ├── WarehouseEmptyState.tsx
+│       │   ├── WarehouseStatusBadge.tsx    # Active, Suspended, Draft, Archived
+│       │   └── WarehouseScopeGuard.tsx     # Wrapper checking if user has assignment
+│       │
+│       ├── warehouses/
+│       │   ├── index.ts
+│       │   ├── warehouses.css
+│       │   ├── WarehouseCard.tsx
+│       │   ├── WarehouseCreateForm.tsx
+│       │   ├── WarehouseDeleteDialog.tsx
+│       │   ├── WarehouseDetail.tsx
+│       │   ├── WarehouseEditForm.tsx
+│       │   ├── WarehouseFilters.tsx
+│       │   ├── WarehouseLifecycleDialog.tsx  # Activate, Suspend, Archive, Restore, Set Default
+│       │   ├── WarehouseList.tsx
+│       │   └── WarehouseTable.tsx
+│       │
+│       ├── locations/
+│       │   ├── index.ts
+│       │   ├── locations.css
+│       │   ├── LocationCard.tsx
+│       │   ├── LocationCreateForm.tsx
+│       │   ├── LocationDeleteDialog.tsx
+│       │   ├── LocationDetail.tsx
+│       │   ├── LocationEditForm.tsx
+│       │   ├── LocationMoveDialog.tsx
+│       │   ├── LocationSetDefaultDialog.tsx  # For receiving, dispatch, returns, quarantine
+│       │   ├── LocationTree.tsx              # Recursive tree view
+│       │   ├── LocationTreeList.tsx
+│       │   └── LocationTreeTable.tsx
+│       │
+│       ├── assignments/
+│       │   ├── index.ts
+│       │   ├── assignments.css
+│       │   ├── AssignmentBulkForm.tsx
+│       │   ├── AssignmentCard.tsx
+│       │   ├── AssignmentFilters.tsx
+│       │   ├── AssignmentList.tsx
+│       │   ├── AssignmentRevokeDialog.tsx
+│       │   ├── AssignmentRoleForm.tsx
+│       │   ├── AssignmentStatusDialog.tsx    # Suspend/Resume
+│       │   ├── AssignmentTable.tsx
+│       │   └── AssignmentUserForm.tsx        # Assign a specific user
+│       │
+│       ├── capacity/
+│       │   ├── index.ts
+│       │   ├── capacity.css
+│       │   ├── CapacityCard.tsx
+│       │   ├── CapacityCreateForm.tsx
+│       │   ├── CapacityDeleteDialog.tsx
+│       │   ├── CapacityFilters.tsx
+│       │   ├── CapacityLimitForm.tsx
+│       │   ├── CapacityList.tsx
+│       │   ├── CapacityTable.tsx
+│       │   └── CapacityUtilizationBar.tsx    # Visual progress bar
+│       │
+│       └── settings/
+│           ├── index.ts
+│           ├── settings.css
+│           ├── SettingsCustomMapForm.tsx     # For labels, units, priorities
+│           ├── SettingsDefaultsForm.tsx      # Default receiving, dispatch, etc.
+│           ├── SettingsGeneralForm.tsx       # Allow negative stock, etc.
+│           ├── SettingsResetDialog.tsx
+│           ├── SettingsTabs.tsx
+│           └── SettingsView.tsx
+│
+├── pages/
+│   └── warehouse/                          # "Smart" container pages
+│       ├── AssignmentsPage.tsx             # Map to <Route path=".../assignments" />
+│       ├── CapacitiesPage.tsx              # Map to <Route path=".../capacities" />
+│       ├── LocationTreePage.tsx            # Map to <Route path=".../locations" />
+│       ├── WarehouseDetailPage.tsx         # Map to <Route path=".../:id" />
+│       ├── WarehouseSettingsPage.tsx       # Map to <Route path=".../settings" />
+│       └── WarehousesPage.tsx              # Map to <Route path="..." />
+│
+└── routes/
+    └── warehouse.routes.tsx                # Route definitions mapping paths to pages
+    

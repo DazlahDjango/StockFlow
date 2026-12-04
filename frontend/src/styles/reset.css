@@ -1,0 +1,90 @@
+/* ==========================================================================
+   StockFlow Global Reset
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: var(--sf-font-family);
+    background-color: var(--sf-bg);
+    color: var(--sf-text);
+    line-height: 1.5;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: var(--sf-weight-semibold);
+    line-height: 1.2;
+    color: var(--sf-text);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+    background: transparent;
+    border: none;
+}
+
+img,
+svg,
+video,
+canvas {
+    display: block;
+    max-width: 100%;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+/* Custom Scrollbar (StockFlow Style) */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--sf-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--sf-border);
+    border-radius: var(--sf-radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--sf-border-strong);
+}

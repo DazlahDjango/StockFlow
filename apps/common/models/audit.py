@@ -1,7 +1,17 @@
 from django.conf import settings
 from django.db import models
-
 from apps.common.constants import AUDIT_ACTOR_IP_MAX_LENGTH, AUDIT_ACTION_MAX_LENGTH, AUDIT_TARGET_TYPE_MAX_LENGTH, AUDIT_USER_AGENT_MAX_LENGTH, AuditAction
+
+
+class ImmutableAuditEventManager(models.Manager):
+    def get_queryset(self):
+        return super().get_queryset()
+
+    def update(self, **kwargs):
+        raise NotImplementedError("Audit events are immutable.")
+
+    def delete(self):
+        raise NotImplementedError("Audit events cannot be deleted via the manager.")
 
 
 class AuditEvent(models.Model):
@@ -17,6 +27,8 @@ class AuditEvent(models.Model):
     user_agent = models.CharField(max_length=AUDIT_USER_AGENT_MAX_LENGTH, blank=True, default="")
     created_at = models.DateTimeField(auto_now_add=True, db_index=True)
 
+    objects = ImmutableAuditEventManager()
+
     class Meta:
         ordering = ["-created_at"]
         indexes = [
@@ -25,6 +37,14 @@ class AuditEvent(models.Model):
             models.Index(fields=["tenant", "actor", "created_at"]),
             models.Index(fields=["actor", "created_at"]),
         ]
+
+    def save(self, *args, **kwargs):
+        if self.pk is not None:
+            raise NotImplementedError("Audit events are immutable.")
+        super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        raise NotImplementedError("Audit events cannot be deleted individually.")
 
     def __str__(self):
         return f"{self.action}:{self.target_type}:{self.target_id}"

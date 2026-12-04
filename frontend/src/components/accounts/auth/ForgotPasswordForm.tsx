@@ -43,3 +43,5 @@ export const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({ onSubmit
         </LoginLayout>
     );
 };
+
+export default ForgotPasswordForm;

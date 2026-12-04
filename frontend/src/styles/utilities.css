@@ -1,0 +1,197 @@
+/* ==========================================================================
+   StockFlow Global Utilities
+   ========================================================================== */
+
+/* Flexbox */
+.sf-flex {
+    display: flex;
+}
+
+.sf-inline-flex {
+    display: inline-flex;
+}
+
+.sf-flex-col {
+    flex-direction: column;
+}
+
+.sf-flex-row {
+    flex-direction: row;
+}
+
+.sf-items-center {
+    align-items: center;
+}
+
+.sf-items-start {
+    align-items: flex-start;
+}
+
+.sf-items-end {
+    align-items: flex-end;
+}
+
+.sf-justify-center {
+    justify-content: center;
+}
+
+.sf-justify-between {
+    justify-content: space-between;
+}
+
+.sf-justify-end {
+    justify-content: flex-end;
+}
+
+.sf-flex-wrap {
+    flex-wrap: wrap;
+}
+
+.sf-flex-1 {
+    flex: 1;
+}
+
+/* Spacing (Margin) */
+.sf-m-0 {
+    margin: 0;
+}
+
+.sf-mt-1 {
+    margin-top: var(--sf-space-1);
+}
+
+.sf-mt-2 {
+    margin-top: var(--sf-space-2);
+}
+
+.sf-mt-4 {
+    margin-top: var(--sf-space-4);
+}
+
+.sf-mt-6 {
+    margin-top: var(--sf-space-6);
+}
+
+.sf-mb-1 {
+    margin-bottom: var(--sf-space-1);
+}
+
+.sf-mb-2 {
+    margin-bottom: var(--sf-space-2);
+}
+
+.sf-mb-4 {
+    margin-bottom: var(--sf-space-4);
+}
+
+.sf-mb-6 {
+    margin-bottom: var(--sf-space-6);
+}
+
+.sf-ml-2 {
+    margin-left: var(--sf-space-2);
+}
+
+.sf-mr-2 {
+    margin-right: var(--sf-space-2);
+}
+
+/* Spacing (Padding) */
+.sf-p-0 {
+    padding: 0;
+}
+
+.sf-p-2 {
+    padding: var(--sf-space-2);
+}
+
+.sf-p-4 {
+    padding: var(--sf-space-4);
+}
+
+.sf-p-6 {
+    padding: var(--sf-space-6);
+}
+
+.sf-p-8 {
+    padding: var(--sf-space-8);
+}
+
+/* Typography Colors */
+.sf-text-primary {
+    color: var(--sf-text);
+}
+
+.sf-text-secondary {
+    color: var(--sf-text-secondary);
+}
+
+.sf-text-muted {
+    color: var(--sf-text-muted);
+}
+
+.sf-text-success {
+    color: var(--sf-success);
+}
+
+.sf-text-warning {
+    color: var(--sf-warning);
+}
+
+.sf-text-danger {
+    color: var(--sf-danger);
+}
+
+.sf-text-accent {
+    color: var(--sf-primary);
+}
+
+/* Typography Weights */
+.sf-font-regular {
+    font-weight: var(--sf-weight-regular);
+}
+
+.sf-font-medium {
+    font-weight: var(--sf-weight-medium);
+}
+
+.sf-font-semibold {
+    font-weight: var(--sf-weight-semibold);
+}
+
+/* Misc */
+.sf-w-full {
+    width: 100%;
+}
+
+.sf-h-full {
+    height: 100%;
+}
+
+.sf-h-screen {
+    height: 100vh;
+}
+
+.sf-overflow-hidden {
+    overflow: hidden;
+}
+
+.sf-overflow-auto {
+    overflow: auto;
+}
+
+.sf-relative {
+    position: relative;
+}
+
+.sf-absolute {
+    position: absolute;
+}
+
+.sf-rounded-full {
+    border-radius: var(--sf-radius-full);
+}
+
+.sf-hidden {
+    display: none !important;
+}

@@ -1,0 +1,1 @@
+export { warehouseMiddleware } from "./warehouse.middleware";

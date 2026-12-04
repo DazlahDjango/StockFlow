@@ -1,0 +1,152 @@
+/* ==========================================================================
+   StockFlow Permissions Module CSS
+   Class prefix: .acc-
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Drawer / Side Panel
+   -------------------------------------------------------------------------- */
+.acc-drawer-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(16, 11, 26, 0.6);
+    backdrop-filter: blur(2px);
+    z-index: 90;
+    display: flex;
+    justify-content: flex-end;
+    animation: fadeIn 0.2s ease;
+}
+
+.acc-drawer {
+    width: 100%;
+    max-width: 400px;
+    background-color: var(--sf-surface-elevated);
+    border-left: 1px solid var(--sf-border);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    animation: slideInRight 0.2s ease;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.4);
+}
+
+.acc-drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--sf-border);
+}
+
+.acc-drawer-header h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--sf-text);
+    margin: 0;
+}
+
+.acc-drawer-body {
+    padding: 24px;
+    overflow-y: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   Detail Groups (Inside Drawer)
+   -------------------------------------------------------------------------- */
+.acc-detail-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.acc-detail-label {
+    font-size: 12px;
+    color: var(--sf-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.acc-detail-value {
+    font-size: 15px;
+    color: var(--sf-text);
+    font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   Role List (Inside Drawer)
+   -------------------------------------------------------------------------- */
+.acc-role-list-mini {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.acc-role-list-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background-color: var(--sf-surface);
+    border: 1px solid var(--sf-border);
+    border-radius: var(--sf-radius-control);
+    font-size: 13px;
+    color: var(--sf-text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   Utilities & Animations
+   -------------------------------------------------------------------------- */
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.capitalize {
+    text-transform: capitalize;
+}
+
+.text-sm {
+    font-size: 13px;
+}
+
+.flex {
+    display: flex;
+}
+
+.items-center {
+    align-items: center;
+}
+
+.gap-2 {
+    gap: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Adjustments
+   -------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+    .acc-drawer {
+        max-width: 100%;
+    }
+}

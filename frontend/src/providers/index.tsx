@@ -1,24 +1,31 @@
-import { StoreProvider } from "./StoreProvider";
-import { QueryProvider } from "./QueryProvider";
-import { ThemeProvider } from "./ThemeProvider";
-import { ErrorBoundaryProvider } from "./ErrorBoundaryProvider";
+import React, { type ReactNode } from "react";
+import StoreProvider from "./StoreProvider";
+import QueryProvider from "./QueryProvider";
+import ThemeProvider from "./ThemeProvider";
+import ErrorBoundaryProvider from "./ErrorBoundaryProvider";
+import { TenantProvider } from "./tenant/TenantProvider";
 import { AccountsProvider } from "./accounts/AccountsProvider";
-import { RouterProvider } from "./RouterProvider";
 
-export const AppProviders = ({ children }: { children: React.ReactNode }) => {
+interface AppProvidersProps {
+    children: ReactNode;
+}
+
+export const AppProviders: React.FC<AppProvidersProps> = ({ children }) => {
     return (
-        <StoreProvider>
-            <QueryProvider>
-                <ThemeProvider>
-                    <ErrorBoundaryProvider>
-                        <AccountsProvider>
-                            <RouterProvider>
+        <ErrorBoundaryProvider>
+            <StoreProvider>
+                <QueryProvider>
+                    <ThemeProvider>
+                        <TenantProvider>
+                            <AccountsProvider>
                                 {children}
-                            </RouterProvider>
-                        </AccountsProvider>
-                    </ErrorBoundaryProvider>
-                </ThemeProvider>
-            </QueryProvider>
-        </StoreProvider>
+                            </AccountsProvider>
+                        </TenantProvider>
+                    </ThemeProvider>
+                </QueryProvider>
+            </StoreProvider>
+        </ErrorBoundaryProvider>
     );
 };
+
+export default AppProviders;

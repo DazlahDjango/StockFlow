@@ -1,0 +1,441 @@
+/* --- CAPACITY PROGRESS BAR --- */
+.war-progress-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    background-color: var(--sf-surface-elevated);
+    border-radius: 6px;
+    height: 24px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid var(--sf-border);
+}
+
+.war-progress-bar {
+    height: 100%;
+    border-radius: 6px 0 0 6px;
+    transition: width 0.4s ease, background-color 0.4s ease;
+}
+
+.war-progress-text {
+    position: absolute;
+    right: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--sf-text);
+    z-index: 1;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+
+/* --- SHARED PAGE LAYOUT --- */
+.war-page-container {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 24px;
+    height: 100%;
+    overflow-y: auto;
+    background-color: var(--sf-bg);
+}
+
+.war-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.war-page-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--sf-text);
+    margin: 0 0 4px 0;
+}
+
+.war-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.war-flex-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.war-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+}
+
+
+/* --- CAPACITY CARD --- */
+.war-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--sf-surface);
+    border: 1px solid var(--sf-border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.war-card:hover {
+    border-color: var(--sf-primary);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.war-card-header {
+    display: flex;
+    align-items: flex-start;
+    padding: 16px;
+    gap: 12px;
+    border-bottom: 1px solid var(--sf-border);
+}
+
+.war-card-icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background-color: var(--sf-surface-elevated);
+}
+
+.war-card-title-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    overflow: hidden;
+}
+
+.war-card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--sf-text);
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.war-card-subtitle {
+    font-size: 12px;
+    color: var(--sf-text-muted);
+}
+
+.war-card-actions {
+    display: flex;
+    gap: 4px;
+}
+
+.war-card-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+}
+
+.war-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background-color: var(--sf-surface-elevated);
+    border-top: 1px solid var(--sf-border);
+}
+
+
+/* --- CAPACITY TABLE --- */
+.war-table-wrap {
+    background-color: var(--sf-surface);
+    border: 1px solid var(--sf-border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.war-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+}
+
+.war-table th {
+    background-color: var(--sf-surface-elevated);
+    color: var(--sf-text-muted);
+    font-weight: 500;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--sf-border);
+    white-space: nowrap;
+}
+
+.war-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--sf-border);
+    color: var(--sf-text);
+    vertical-align: middle;
+}
+
+.war-table tr:last-child td {
+    border-bottom: none;
+}
+
+.war-table tr:hover {
+    background-color: var(--sf-surface-hover);
+}
+
+.war-table-cell-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.war-table-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background-color: var(--sf-surface-elevated);
+    color: var(--sf-primary);
+}
+
+.war-table-link {
+    color: var(--sf-text);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.war-table-subtext {
+    font-size: 12px;
+    color: var(--sf-text-muted);
+    margin-top: 2px;
+}
+
+.war-table-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.war-view-toggle {
+    display: flex;
+    background-color: var(--sf-surface);
+    border: 1px solid var(--sf-border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.war-view-toggle .war-icon-btn {
+    border-radius: 0;
+    padding: 8px 12px;
+    color: var(--sf-text-muted);
+}
+
+.war-view-toggle .war-icon-btn.active {
+    background-color: var(--sf-surface-elevated);
+    color: var(--sf-primary);
+}
+
+
+/* --- FORMS & DIALOGS --- */
+.war-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.war-form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--sf-border);
+}
+
+.war-form-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--sf-text);
+    margin: 0;
+}
+
+.war-form-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.war-form-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--sf-border);
+}
+
+.war-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.war-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--sf-text-secondary);
+}
+
+.war-input {
+    background-color: var(--sf-bg);
+    border: 1px solid var(--sf-border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: var(--sf-text);
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.war-input:focus {
+    border-color: var(--sf-primary);
+}
+
+.war-input::placeholder {
+    color: var(--sf-text-muted);
+}
+
+.war-select {
+    background-color: var(--sf-bg);
+    border: 1px solid var(--sf-border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: var(--sf-text);
+    outline: none;
+    cursor: pointer;
+}
+
+.war-select option {
+    background-color: var(--sf-surface);
+    color: var(--sf-text);
+}
+
+
+/* --- BUTTONS & UTILITIES --- */
+.war-btn-primary,
+.war-btn-secondary,
+.war-btn-danger,
+.war-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+}
+
+.war-btn-primary {
+    background-color: var(--sf-primary);
+    color: #fff;
+}
+
+.war-btn-primary:hover {
+    background-color: var(--sf-primary-hover);
+}
+
+.war-btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.war-btn-secondary {
+    background-color: var(--sf-surface-elevated);
+    border: 1px solid var(--sf-border);
+    color: var(--sf-text);
+}
+
+.war-btn-secondary:hover {
+    background-color: var(--sf-surface-hover);
+}
+
+.war-btn-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.war-btn-danger {
+    background-color: var(--sf-danger);
+    color: #fff;
+}
+
+.war-btn-danger:hover {
+    background-color: #e11d48;
+}
+
+.war-btn-ghost {
+    background-color: transparent;
+    color: var(--sf-text-secondary);
+    padding: 4px 8px;
+}
+
+.war-btn-ghost:hover {
+    background-color: var(--sf-surface-hover);
+    color: var(--sf-text);
+}
+
+.war-btn-ghost.war-text-danger {
+    color: var(--sf-danger);
+}
+
+.war-btn-ghost.war-text-danger:hover {
+    background-color: rgba(251, 113, 133, 0.1);
+}
+
+.war-text-primary {
+    color: var(--sf-primary);
+}
+
+.war-text-muted {
+    color: var(--sf-text-muted);
+}
+
+.war-text-secondary {
+    color: var(--sf-text-secondary);
+}
+
+.war-text-danger {
+    color: var(--sf-danger);
+}
+
+.war-text-sm {
+    font-size: 12px;
+}
+
+.war-text-center {
+    text-align: center;
+}
+
+.war-p-8 {
+    padding: 32px;
+}
+
+.capitalize {
+    text-transform: capitalize;
+}

@@ -1,7 +1,7 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { userService } from "@/services/accounts/user.service";
 import { ApiError } from "@/services/accounts";
-import type { User, UserCreatePayload, UserUpdatePayload, UserListParams } from "@/types/accounts";
+import type { UserCreatePayload, UserUpdatePayload, UserListParams } from "@/types/accounts";
 import type { AccountsState } from "../types";
 
 type UserSliceState = AccountsState["users"];

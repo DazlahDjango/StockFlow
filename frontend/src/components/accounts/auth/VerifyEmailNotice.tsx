@@ -26,3 +26,5 @@ export const VerifyEmailNotice: React.FC<VerifyEmailNoticeProps> = ({ email, onR
         </LoginLayout>
     );
 };
+
+export default VerifyEmailNotice;
