@@ -8,6 +8,9 @@ const selectAuthState = (state: RootState) => state.accounts.auth;
 export const selectCurrentUser = (state: RootState) => selectAuthState(state).user;
 export const selectIsAuthenticated = (state: RootState) => Boolean(selectAuthState(state).user && selectAuthState(state).tokens);
 export const selectAuthTokens = (state: RootState) => selectAuthState(state).tokens;
+export const selectAuthScope = (state: RootState) => selectAuthState(state).authScope;
+export const selectAuthTenantSlug = (state: RootState) => selectAuthState(state).tenantSlug;
+export const selectAuthInitialized = (state: RootState) => selectAuthState(state).initialized;
 export const selectIsMfaPending = (state: RootState) => selectAuthState(state).mfaRequired;
 export const selectMfaToken = (state: RootState) => selectAuthState(state).mfaToken;
 

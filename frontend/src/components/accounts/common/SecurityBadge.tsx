@@ -1,6 +1,5 @@
 import React from "react";
 import { LuShieldCheck, LuShieldAlert, LuKey, LuMonitor } from "react-icons/lu";
-import "./common.css";
 
 interface SecurityBadgeProps {
     type: "mfa_enabled" | "mfa_disabled" | "api_key" | "session";

@@ -1,12 +1,15 @@
 import type {
     User, Session, MFADevice, APIKey, Role, Permission,
-    UserProfile, UserPreferences, Invitation, AuthTokens
+    UserProfile, UserPreferences, Invitation, AuthScope, AuthTokens
 } from "@/types/accounts";
 import type { PaginatedState, EntityState } from "./selectors/base.selectors";
 
 export interface AuthState {
     user: User | null;
     tokens: AuthTokens | null;
+    authScope: AuthScope | null;
+    tenantSlug: string | null;
+    initialized: boolean;
     loading: boolean;
     submitting: boolean;
     error: unknown | null;

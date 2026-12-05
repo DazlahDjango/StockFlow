@@ -1,8 +1,9 @@
 import React, { useState, useRef, useEffect } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { LuUser, LuSettings, LuLogOut, LuShield } from "react-icons/lu";
 import { useCurrentUser } from "@/hooks/accounts/useCurrentUser";
-import { useAuth } from "@/hooks/accounts/useAuth"; // Assuming you have a logout hook
+import { useAuth } from "@/hooks/accounts/useAuth";
+import { useTenantSlug } from "@/hooks/tenants";
 import { accountsPaths } from "@/constants/routes/accounts";
 import { UserAvatar } from "@/components/accounts/common";
 
@@ -11,8 +12,7 @@ export const UserMenu: React.FC = () => {
     const menuRef = useRef<HTMLDivElement>(null);
     const { user } = useCurrentUser();
     const { logout } = useAuth(); // Hook for logging out
-    const { slug } = useParams<{ slug: string }>();
-    const tenantSlug = slug || "";
+    const tenantSlug = useTenantSlug() ?? "";
 
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 240" role="img" aria-labelledby="title desc">
+  <title id="title">StockFlow</title><desc id="desc">StockFlow inventory and business operations platform.</desc>
+  <g transform="translate(0 0) scale(.46875)">
+    <rect x="24" y="24" width="464" height="464" rx="112" fill="#0B1220"/>
+    <path d="M112 177 251 99 399 183 258 263 112 177Z" fill="#C6A15B"/>
+    <path d="M112 177 258 263 258 411 112 326Z" fill="#A77F3F"/>
+    <path d="M258 263 399 183 399 331 258 411Z" fill="#D8B66F"/>
+    <path d="M183 137 322 216" fill="none" stroke="#F4E5C2" stroke-width="12" stroke-linecap="round"/>
+    <path d="M65 346c48 39 104 53 163 42 35-7 68-25 101-51" fill="none" stroke="#22D3EE" stroke-width="28" stroke-linecap="round"/>
+    <path d="M84 390c49 27 103 34 156 20" fill="none" stroke="#22D3EE" stroke-width="16" stroke-linecap="round" opacity=".85"/>
+  </g>
+  <text x="260" y="157" font-family="Inter, Arial, sans-serif" font-size="112" font-weight="750" letter-spacing="-5" fill="#0B1220">Stock</text>
+  <text x="565" y="157" font-family="Inter, Arial, sans-serif" font-size="112" font-weight="750" letter-spacing="-5" fill="#C6A15B">Flow</text>
+</svg>

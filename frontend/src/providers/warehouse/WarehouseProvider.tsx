@@ -2,16 +2,18 @@ import { useEffect, useMemo } from "react";
 import { useParams, useNavigate, Outlet } from "react-router-dom";
 import { WarehouseContext } from "@/contexts/warehouse";
 import { useWarehouse } from "@/hooks/warehouse/useWarehouses";
+import { useTenantSlug } from "@/hooks/tenants";
 
 interface WarehouseProviderProps {
     children?: React.ReactNode;
 }
 
 export const WarehouseProvider = ({ children }: WarehouseProviderProps) => {
-    const { slug, warehouseId } = useParams<{ slug: string; warehouseId: string }>();
+    const slug = useTenantSlug();
+    const { warehouseId } = useParams<{ warehouseId: string }>();
     const navigate = useNavigate();
 
-    const { entity: warehouse, loading, error, fetch } = useWarehouse(slug || "", warehouseId);
+    const { entity: warehouse, loading, error, fetch } = useWarehouse(slug ?? "", warehouseId);
 
     useEffect(() => {
         if (error) {
@@ -23,7 +25,7 @@ export const WarehouseProvider = ({ children }: WarehouseProviderProps) => {
 
     const contextValue = useMemo(() => ({
         warehouseId: warehouseId || null,
-        slug: slug || "",
+        slug: slug ?? "",
         warehouse,
         loading,
         error,

@@ -1,6 +1,5 @@
 import React from "react";
 import type { UserStatus, SessionStatus, MFAStatus } from "@/types/accounts";
-import "./common.css";
 
 type BadgeStatus = UserStatus | SessionStatus | MFAStatus;
 

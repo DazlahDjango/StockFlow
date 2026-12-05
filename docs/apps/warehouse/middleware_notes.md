@@ -22,7 +22,7 @@ Does NOT resolve tenant. Tenant resolution stays in tenants.middleware.TenantCon
 
 Does NOT trust client-supplied tenant. If a request includes tenant_id in the body or as a header, it's ignored. The warehouse is always resolved against request.tenant.
 
-Does NOT authenticate. That's handled by DRF authentication classes. This middleware runs after auth (Django middleware runs in a defined order; WarehouseContextMiddleware must be registered after TenantContextMiddleware and after AuthenticationMiddleware).
+Does NOT authenticate or enforce tenant membership. `TenantContextMiddleware` resolves the tenant first, `AccountAuthenticationMiddleware` authenticates bearer tokens and API keys once tenant context is available, and `TenantAccessMiddleware` enforces tenant membership. DRF also validates its configured authentication class. This middleware runs after those middleware and Django's `AuthenticationMiddleware`.
 
 Does NOT raise on missing warehouse context. If no warehouse reference is present, request.warehouse stays None and request.warehouse_scope stays empty. Subordinate views (LocationViewSet, etc.) declare WarehouseScopedPermission which handles request.warehouse is None by deferring to the URL kwarg resolution in the view itself.
 

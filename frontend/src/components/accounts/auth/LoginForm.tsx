@@ -9,15 +9,19 @@ interface LoginFormProps {
     onSubmit: (data: LoginPayload) => Promise<void>;
     isLoading?: boolean;
     serverError?: string | null;
-    tenantSlug: string;
+    tenantSlug?: string;
+    platform?: boolean;
 }
 
-export const LoginForm: React.FC<LoginFormProps> = ({ onSubmit, isLoading, serverError, tenantSlug }) => {
+export const LoginForm: React.FC<LoginFormProps> = ({ onSubmit, isLoading, serverError, tenantSlug, platform = false }) => {
     const [showPassword, setShowPassword] = useState(false);
     const { register, handleSubmit, formState: { errors } } = useForm<LoginPayload>();
 
     return (
-        <LoginLayout title="Welcome back" subtitle="Sign in to your workspace">
+        <LoginLayout
+            title={platform ? "Platform administration" : "Welcome back"}
+            subtitle={platform ? "Sign in to the platform console" : "Sign in to your workspace"}
+        >
             <form onSubmit={handleSubmit(onSubmit)} className="acc-auth-form">
                 {serverError && <div className="acc-auth-error-banner">{serverError}</div>}
 
@@ -37,9 +41,11 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSubmit, isLoading, serve
                 <div className="acc-form-group">
                     <div className="acc-label-row">
                         <label htmlFor="password">Password</label>
-                        <Link to={`/t/${tenantSlug}/accounts/forgot-password`} className="acc-link">
-                            Forgot password?
-                        </Link>
+                        {!platform && tenantSlug && (
+                            <Link to={`/t/${tenantSlug}/accounts/forgot-password`} className="acc-link">
+                                Forgot password?
+                            </Link>
+                        )}
                     </div>
                     <div className="acc-input-wrapper">
                         <input
@@ -74,10 +80,18 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSubmit, isLoading, serve
                 </button>
 
                 <p className="acc-auth-footer-text">
-                    Don't have an account?{" "}
-                    <Link to={`/t/${tenantSlug}/accounts/register`} className="acc-link">
-                        Create one
-                    </Link>
+                    {platform ? (
+                        <Link to="/accounts/login" className="acc-link">Tenant sign in</Link>
+                    ) : tenantSlug ? (
+                        <>
+                            Don't have an account?{" "}
+                            <Link to={`/t/${tenantSlug}/accounts/register`} className="acc-link">
+                                Create one
+                            </Link>
+                            <br />
+                            <Link to="/platform/login" className="acc-link">Platform administrator sign in</Link>
+                        </>
+                    ) : null}
                 </p>
             </form>
         </LoginLayout>

@@ -11,6 +11,7 @@ from apps.accounts.models.user import User
 from apps.accounts.services.auth.jwt import JWTService
 from apps.accounts.services.auth.mfa import MFAService
 from apps.accounts.services.auth.session import SessionService
+from apps.tenants.access.resolver import resolve_membership
 
 
 class AuthenticationService:
@@ -47,6 +48,13 @@ class AuthenticationService:
             user.record_failed_login(max_failures=LOGIN_ATTEMPT_MAX_FAILURES, lockout_duration_seconds=LOGIN_ATTEMPT_LOCKOUT_DURATION)
             AuthenticationService._record_attempt(email=cleaned_email, user=user, result=LoginAttemptResult.INVALID_CREDENTIALS, tenant=tenant, ip_address=ip_address, user_agent=user_agent, device_id=device_id, failure_reason="bad_password")
             raise InvalidCredentialsError(details={"failed_attempts": user.failed_login_count, "locked": user.is_locked})
+        AuthenticationService._require_tenant_membership(
+            user=user,
+            tenant=tenant,
+            ip_address=ip_address,
+            user_agent=user_agent,
+            device_id=device_id,
+        )
         if user.is_mfa_enabled:
             mfa_token = JWTService.issue_mfa_token(user=user, tenant=tenant)
             AuthenticationService._record_attempt(email=cleaned_email, user=user, result=LoginAttemptResult.SUCCESS, tenant=tenant, ip_address=ip_address, user_agent=user_agent, device_id=device_id, failure_reason="mfa_pending")
@@ -99,6 +107,21 @@ class AuthenticationService:
             raise TenantContextMissingError()
         if str(payload.get("tenant_id") or "") != str(tenant.id):
             raise InvalidCredentialsError()
+        AuthenticationService._reject_inactive(
+            user,
+            user.email,
+            tenant=tenant,
+            ip_address=ip_address,
+            user_agent=user_agent,
+            device_id=device_id,
+        )
+        AuthenticationService._require_tenant_membership(
+            user=user,
+            tenant=tenant,
+            ip_address=ip_address,
+            user_agent=user_agent,
+            device_id=device_id,
+        )
         if not MFAService.verify_code(user=user, tenant=tenant, code=code):
             user.record_failed_login(max_failures=LOGIN_ATTEMPT_MAX_FAILURES, lockout_duration_seconds=LOGIN_ATTEMPT_LOCKOUT_DURATION)
             AuthenticationService._record_attempt(email=user.email, user=user, result=LoginAttemptResult.INVALID_MFA, tenant=tenant, ip_address=ip_address, user_agent=user_agent, device_id=device_id, failure_reason="invalid_mfa")
@@ -148,6 +171,22 @@ class AuthenticationService:
         if not user.is_email_verified:
             AuthenticationService._record_attempt(email=email, user=user, result=LoginAttemptResult.UNVERIFIED, tenant=tenant, ip_address=ip_address, user_agent=user_agent, device_id=device_id, failure_reason="unverified")
             raise AccountUnverifiedError()
+
+    @staticmethod
+    def _require_tenant_membership(*, user, tenant, ip_address, user_agent, device_id):
+        if resolve_membership(user, tenant) is not None:
+            return
+        AuthenticationService._record_attempt(
+            email=user.email,
+            user=user,
+            result=LoginAttemptResult.INVALID_CREDENTIALS,
+            tenant=tenant,
+            ip_address=ip_address,
+            user_agent=user_agent,
+            device_id=device_id,
+            failure_reason="tenant_membership_required",
+        )
+        raise InvalidCredentialsError()
 
     @staticmethod
     @transaction.atomic

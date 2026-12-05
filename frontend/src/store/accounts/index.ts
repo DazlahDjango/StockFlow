@@ -34,7 +34,18 @@ export * from "./selectors/base.selectors";
 export type { RequestState, PaginatedState, EntityState } from "./selectors/base.selectors";
 
 // 4. Export Auth
-export { loginThunk, logoutThunk, verifyMfaThunk, setAuthData, clearAuthData, clearAuthError } from "./slices/auth.slice";
+export {
+    loginThunk,
+    logoutThunk,
+    platformLoginThunk,
+    platformLogoutThunk,
+    restoreAuthThunk,
+    verifyMfaThunk,
+    verifyPlatformMfaThunk,
+    setAuthData,
+    clearAuthData,
+    clearAuthError,
+} from "./slices/auth.slice";
 export * from "./selectors/auth.selectors";
 
 // 5. Export Users

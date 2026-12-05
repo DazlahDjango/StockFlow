@@ -81,6 +81,9 @@ class JWTService:
         user = User.objects.filter(pk=user_id).first()
         if user is None or not user.can_authenticate:
             raise TokenRevokedError()
+        from apps.tenants.access.resolver import resolve_membership
+        if resolve_membership(user, tenant) is None:
+            raise TokenRevokedError()
         old.blacklist()
         session.last_activity_at = timezone.now()
         session.save(update_fields=["last_activity_at", "updated_at"])

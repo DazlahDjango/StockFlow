@@ -1,5 +1,5 @@
 import React from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link } from "react-router-dom";
 import {
     LuBoxes,
     LuLayoutDashboard,
@@ -11,7 +11,8 @@ import {
     LuWarehouse,
     LuUserPlus
 } from "react-icons/lu";
-import { useActiveTenant } from "@/providers/tenant/TenantProvider";
+import { useActiveTenant } from "@/contexts/tenants";
+import { useTenantSlug } from "@/hooks/tenants";
 import { useCurrentUser } from "@/hooks/accounts/useCurrentUser";
 import { accountsPaths } from "@/constants/routes/accounts";
 import { warehousePaths } from "@/constants/routes/warehouse";
@@ -25,9 +26,7 @@ interface SidebarProps {
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
-    const { slug } = useParams<{ slug: string }>();
-    const tenantSlug = slug || "";
-
+    const tenantSlug = useTenantSlug() ?? "";
     const { isOwner, isAdmin } = useActiveTenant();
     const { user } = useCurrentUser();
 

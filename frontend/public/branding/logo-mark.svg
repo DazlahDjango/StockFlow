@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">StockFlow symbol</title><desc id="desc">A flowing S-shaped mark surrounding a gold package.</desc>
+  <rect x="24" y="24" width="464" height="464" rx="112" fill="#0B1220"/>
+  <path d="M112 177 251 99 399 183 258 263 112 177Z" fill="#C6A15B"/>
+  <path d="M112 177 258 263 258 411 112 326Z" fill="#A77F3F"/>
+  <path d="M258 263 399 183 399 331 258 411Z" fill="#D8B66F"/>
+  <path d="M183 137 322 216" fill="none" stroke="#F4E5C2" stroke-width="12" stroke-linecap="round"/>
+  <path d="M65 346c48 39 104 53 163 42 35-7 68-25 101-51" fill="none" stroke="#22D3EE" stroke-width="28" stroke-linecap="round"/>
+  <path d="M84 390c49 27 103 34 156 20" fill="none" stroke="#22D3EE" stroke-width="16" stroke-linecap="round" opacity=".85"/>
+  <path d="M403 113c-38-44-91-66-151-64-56 2-105 26-143 69" fill="none" stroke="#0B1220" stroke-width="34" stroke-linecap="round"/>
+</svg>

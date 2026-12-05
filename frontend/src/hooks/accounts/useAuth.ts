@@ -3,9 +3,14 @@ import { useAppDispatch, useAppSelector } from "@/store";
 import {
     loginThunk,
     logoutThunk,
+    platformLoginThunk,
+    platformLogoutThunk,
     verifyMfaThunk,
+    verifyPlatformMfaThunk,
     selectCurrentUser,
     selectIsAuthenticated,
+    selectAuthScope,
+    selectAuthTenantSlug,
     selectAuthError,
     selectIsMfaPending,
     clearAuthError
@@ -17,6 +22,8 @@ export const useAuth = () => {
 
     const user = useAppSelector(selectCurrentUser);
     const isAuthenticated = useAppSelector(selectIsAuthenticated);
+    const authScope = useAppSelector(selectAuthScope);
+    const tenantSlug = useAppSelector(selectAuthTenantSlug);
     const isMfaPending = useAppSelector(selectIsMfaPending);
     const error = useAppSelector(selectAuthError);
     const loading = useAppSelector((state) => state.accounts.auth.loading);
@@ -30,9 +37,24 @@ export const useAuth = () => {
         return dispatch(verifyMfaThunk({ tenantSlug, payload })).unwrap();
     }, [dispatch]);
 
-    const logout = useCallback((tenantSlug: string, allSessions = false) => {
-        return dispatch(logoutThunk({ tenantSlug, allSessions })).unwrap();
+    const platformLogin = useCallback((payload: LoginPayload) => {
+        return dispatch(platformLoginThunk({ payload })).unwrap();
     }, [dispatch]);
+
+    const verifyPlatformMfa = useCallback((payload: MfaVerifyPayload) => {
+        return dispatch(verifyPlatformMfaThunk({ payload })).unwrap();
+    }, [dispatch]);
+
+    const logout = useCallback((requestedTenantSlug?: string, allSessions = false) => {
+        if (authScope === "platform") {
+            return dispatch(platformLogoutThunk({ allSessions })).unwrap();
+        }
+        const activeTenantSlug = requestedTenantSlug ?? tenantSlug;
+        if (!activeTenantSlug) {
+            throw new Error("A tenant slug is required to log out of a tenant session.");
+        }
+        return dispatch(logoutThunk({ tenantSlug: activeTenantSlug, allSessions })).unwrap();
+    }, [authScope, dispatch, tenantSlug]);
 
     const clearError = useCallback(() => {
         dispatch(clearAuthError());
@@ -41,12 +63,16 @@ export const useAuth = () => {
     return {
         user,
         isAuthenticated,
+        authScope,
+        tenantSlug,
         isMfaPending,
         loading,
         submitting,
         error,
         login,
         verifyMfa,
+        platformLogin,
+        verifyPlatformMfa,
         logout,
         clearError,
     };

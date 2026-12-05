@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Outlet } from "react-router-dom";
 import { Sidebar, Topbar, Footer } from "@/components/global";
-import { useActiveTenant } from "@/providers/tenant/TenantProvider";
+import { useActiveTenant } from "@/contexts/tenants";
 
 export const MainLayout: React.FC = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);

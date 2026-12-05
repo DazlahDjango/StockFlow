@@ -17,8 +17,12 @@ import {
 import type { TenantPermission } from "@/types/tenants";
 
 export const useTenantSlug = (): string | null => {
-    const { slug } = useParams<{ slug: string }>();
-    return slug ?? null;
+    const { slug, tenantSlug, tenant_slug } = useParams<{
+        slug: string;
+        tenantSlug: string;
+        tenant_slug: string;
+    }>();
+    return slug ?? tenantSlug ?? tenant_slug ?? null;
 };
 
 export const useTenantBootstrap = (): void => {

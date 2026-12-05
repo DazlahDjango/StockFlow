@@ -1,4 +1,4 @@
-import { Location, LocationTreeResponse } from "../../types/warehouse";
+import type { Location, LocationTreeResponse } from "../../types/warehouse";
 
 export interface LocationTreeNode extends LocationTreeResponse {
     children: LocationTreeNode[];

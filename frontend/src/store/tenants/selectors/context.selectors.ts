@@ -1,4 +1,4 @@
-import type { RootState } from "../../store";
+import type { RootState } from "../../types";
 import type { TenantContextResponse, TenantPermission, TenantRole } from "../../../types/tenants";
 
 export const selectContextState = (state: RootState) => state.tenants.context;

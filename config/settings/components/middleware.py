@@ -21,8 +21,9 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
 
     # Custom middleware
-    "apps.accounts.middleware.AccountAuthenticationMiddleware",
     "apps.tenants.middleware.TenantContextMiddleware",
+    "apps.accounts.middleware.AccountAuthenticationMiddleware",
+    "apps.tenants.middleware.TenantAccessMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "apps.accounts.middleware.MFAGateMiddleware",
     "apps.accounts.middleware.SessionActivityMiddleware",

@@ -1,4 +1,4 @@
-import type { RootState } from "../../store";
+import type { RootState } from "../../types";
 import type { Tenant } from "../../../types/tenants";
 
 export const selectTenantState = (state: RootState) => state.tenants.tenant;

@@ -33,7 +33,11 @@ const attachAuthHeader = async (config: ExtendedConfig): Promise<void> => {
     if (isPublicPath(config.url || "")) {
         return;
     }
-    if (isAuthPath(config.url || "", AUTH_PATH_SUFFIXES.refresh)) {
+    if (
+        isAuthPath(config.url || "", AUTH_PATH_SUFFIXES.login) ||
+        isAuthPath(config.url || "", AUTH_PATH_SUFFIXES.mfaVerify) ||
+        isAuthPath(config.url || "", AUTH_PATH_SUFFIXES.refresh)
+    ) {
         config.headers.delete(HTTP_HEADERS.authorization);
         config.authSkipped = true;
         return;

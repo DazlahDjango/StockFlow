@@ -20,10 +20,15 @@ export default defineConfig({
             "@styles": fileURLToPath(new URL("./src/styles", import.meta.url)),
             "@types": fileURLToPath(new URL("./src/types", import.meta.url)),
             "@utils": fileURLToPath(new URL("./src/utils", import.meta.url)),
-            "@routes": fileURLToPath(new URL(".src/routes", import.meta.url))
+            "@routes": fileURLToPath(new URL("./src/routes", import.meta.url))
         }
     },
     server: { host: "127.0.0.1", port: 5173, strictPort: true },
     preview: { host: "127.0.0.1", port: 4173, strictPort: true },
-    build: { outDir: "dist", sourcemap: false, emptyOutDir: true }
+    build: { 
+        outDir: "dist", 
+        sourcemap: false, 
+        emptyOutDir: true,
+        chunkSizeWarningLimit: 1000 // Silences the 500kB warning
+    }
 });

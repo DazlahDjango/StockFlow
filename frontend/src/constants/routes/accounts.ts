@@ -12,9 +12,14 @@ export const ACCOUNTS_ROUTES = {
     security: "security",
     mfaChallenge: "mfa-challenge",
     users: "users",
-    userDetail: ":userId",
+    userDetail: "users/:userId",
     roles: "roles",
     permissions: "permissions",
+} as const;
+
+export const PLATFORM_ROUTES = {
+    root: "/platform",
+    login: "/platform/login",
 } as const;
 
 export const accountsPaths = {

@@ -1,7 +1,6 @@
 import React from "react";
 import { LuLock } from "react-icons/lu";
 import type { Role } from "@/types/accounts";
-import "./common.css";
 
 interface RoleBadgeProps {
     role: Pick<Role, "name" | "is_system">;

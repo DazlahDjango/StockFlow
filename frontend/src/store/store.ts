@@ -20,6 +20,11 @@ export const store = configureStore({
                 ignoredActions: [
                     "accounts/auth/login/rejected",
                     "accounts/auth/verifyMfa/rejected",
+                    "accounts/auth/platformLogin/rejected",
+                    "accounts/auth/verifyPlatformMfa/rejected",
+                    "accounts/auth/logout/rejected",
+                    "accounts/auth/platformLogout/rejected",
+                    "accounts/auth/restore/rejected",
                     "accounts/users/fetchList/rejected",
                     "accounts/users/fetchDetail/rejected",
                     "accounts/users/create/rejected",

@@ -1,13 +1,205 @@
+
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- =========================================
+         DOCUMENT CONFIGURATION
+    ========================================== -->
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>frontend</title>
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- =========================================
+         APPLICATION IDENTITY
+    ========================================== -->
+    <title>StockFlow | Inventory & Business Management</title>
+
+    <meta
+      name="application-name"
+      content="StockFlow"
+    />
+
+    <meta
+      name="description"
+      content="StockFlow is an inventory and business operations management platform designed to simplify stock control, warehouse operations, procurement, sales, and business reporting."
+    />
+
+    <meta
+      name="keywords"
+      content="StockFlow, inventory management, stock management, warehouse management, procurement, sales management, business operations"
+    />
+
+    <meta name="author" content="StockFlow" />
+
+    <meta name="robots" content="index, follow" />
+
+    <!-- =========================================
+         THEME & BROWSER APPEARANCE
+    ========================================== -->
+    <meta name="theme-color" content="#0B1220" />
+
+    <meta
+      name="color-scheme"
+      content="dark light"
+    />
+
+    <meta
+      name="msapplication-TileColor"
+      content="#0B1220"
+    />
+
+    <!-- =========================================
+         FAVICONS & APPLICATION ICONS
+    ========================================== -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/favicon.svg"
+    />
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/favicon-32x32.png"
+    />
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/favicon-16x16.png"
+    />
+
+    <link
+      rel="shortcut icon"
+      href="/favicon.ico"
+    />
+
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/apple-touch-icon.png"
+    />
+
+    <!-- =========================================
+         PWA CONFIGURATION
+    ========================================== -->
+    <link
+      rel="manifest"
+      href="/manifest.webmanifest"
+    />
+
+    <!-- =========================================
+         BRANDING
+    ========================================== -->
+    <link
+      rel="preload"
+      as="image"
+      href="/branding/logo-mark.svg"
+    />
+
+    <!-- =========================================
+         OPEN GRAPH / SOCIAL SHARING
+    ========================================== -->
+    <meta
+      property="og:type"
+      content="website"
+    />
+
+    <meta
+      property="og:site_name"
+      content="StockFlow"
+    />
+
+    <meta
+      property="og:title"
+      content="StockFlow | Inventory & Business Management"
+    />
+
+    <meta
+      property="og:description"
+      content="Manage inventory, warehouse operations, procurement, sales, and business performance with StockFlow."
+    />
+
+    <meta
+      property="og:image"
+      content="/social/og-image.png"
+    />
+
+    <meta
+      property="og:image:alt"
+      content="StockFlow inventory and business management platform"
+    />
+
+    <!-- =========================================
+         TWITTER CARD
+    ========================================== -->
+    <meta
+      name="twitter:card"
+      content="summary_large_image"
+    />
+
+    <meta
+      name="twitter:title"
+      content="StockFlow | Inventory & Business Management"
+    />
+
+    <meta
+      name="twitter:description"
+      content="A smarter way to manage inventory and business operations."
+    />
+
+    <meta
+      name="twitter:image"
+      content="/social/twitter-card.png"
+    />
+
+    <!-- =========================================
+         FONT CONNECTIONS
+    ========================================== -->
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
   </head>
+
   <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
+    <!-- =========================================
+         REACT APPLICATION ROOT
+    ========================================== -->
+    <div id="root"></div>
+
+    <!-- Displayed when JavaScript is disabled -->
+    <noscript>
+      <div>
+        StockFlow requires JavaScript to run.
+        Please enable JavaScript in your browser.
+      </div>
+    </noscript>
+
+    <!-- =========================================
+         VITE / REACT ENTRY POINT
+    ========================================== -->
+    <script
+      type="module"
+      src="/src/main.tsx"
+    ></script>
   </body>
 </html>

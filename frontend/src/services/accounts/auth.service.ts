@@ -25,9 +25,23 @@ class AuthService extends BaseService<never> {
         );
     }
 
+    async loginPlatform(payload: LoginPayload, options: RequestOptions = {}): Promise<LoginResponse> {
+        return this.request<LoginResponse>(
+            { url: ACCOUNTS_API.platform.login, method: "POST", data: payload },
+            { ...options, skipAuthRefresh: true },
+        );
+    }
+
     async verifyMfa(tenantSlug: string, payload: MfaVerifyPayload, options: RequestOptions = {}): Promise<MfaVerifyResponse> {
         return this.request<MfaVerifyResponse>(
             { url: ACCOUNTS_API.tenant.mfaVerify(tenantSlug), method: "POST", data: payload },
+            { ...options, skipAuthRefresh: true },
+        );
+    }
+
+    async verifyPlatformMfa(payload: MfaVerifyPayload, options: RequestOptions = {}): Promise<MfaVerifyResponse> {
+        return this.request<MfaVerifyResponse>(
+            { url: ACCOUNTS_API.platform.mfaVerify, method: "POST", data: payload },
             { ...options, skipAuthRefresh: true },
         );
     }
@@ -39,9 +53,23 @@ class AuthService extends BaseService<never> {
         );
     }
 
+    async refreshPlatform(payload: RefreshPayload, options: RequestOptions = {}): Promise<RefreshResponse> {
+        return this.request<RefreshResponse>(
+            { url: ACCOUNTS_API.platform.refresh, method: "POST", data: payload },
+            { ...options, skipAuthRefresh: true },
+        );
+    }
+
     async logout(tenantSlug: string, payload: LogoutPayload = {}, options: RequestOptions = {}): Promise<LogoutResponse> {
         return this.request<LogoutResponse>(
             { url: ACCOUNTS_API.tenant.logout(tenantSlug), method: "POST", data: payload },
+            options,
+        );
+    }
+
+    async logoutPlatform(payload: LogoutPayload = {}, options: RequestOptions = {}): Promise<LogoutResponse> {
+        return this.request<LogoutResponse>(
+            { url: ACCOUNTS_API.platform.logout, method: "POST", data: payload },
             options,
         );
     }

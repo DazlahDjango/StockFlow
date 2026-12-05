@@ -1,2 +1,2 @@
-export { TenantProvider, useActiveTenant, useOptionalTenant } from "./TenantContext";
+export { useActiveTenant, useOptionalTenant } from "./TenantContext";
 export type { TenantContextValue } from "./TenantContext";

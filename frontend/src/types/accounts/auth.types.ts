@@ -1,6 +1,8 @@
 import type { User } from "./user.types";
 import type { Session } from "./session.types";
 
+export type AuthScope = "tenant" | "platform";
+
 export interface LoginPayload {
     email: string;
     password: string;

@@ -1,4 +1,3 @@
-import React from "react";
 import { Navigate, type RouteObject } from "react-router-dom";
 import { ACCOUNTS_ROUTES } from "@/constants/routes/accounts";
 
@@ -25,17 +24,13 @@ import PermissionsPage from "@/pages/accounts/PermissionsPage";
  * Mount these inside your AuthLayout.
  */
 export const accountsPublicRoutes: RouteObject[] = [
-    // Fallback redirects for top-level /accounts routes (without tenant slug)
-    { path: "/accounts/login", element: <Navigate to="/t/default/accounts/login" replace /> },
-    { path: "/accounts/register", element: <Navigate to="/t/default/accounts/register" replace /> },
-
-    // Tenant-scoped public auth routes
-    { path: ACCOUNTS_ROUTES.LOGIN, element: <LoginPage /> },
-    { path: ACCOUNTS_ROUTES.REGISTER, element: <RegisterPage /> },
-    { path: ACCOUNTS_ROUTES.FORGOT_PASSWORD, element: <ForgotPasswordPage /> },
-    { path: ACCOUNTS_ROUTES.RESET_PASSWORD, element: <ResetPasswordPage /> },
-    { path: ACCOUNTS_ROUTES.VERIFY_EMAIL, element: <VerifyEmailPage /> },
-    { path: ACCOUNTS_ROUTES.ACCEPT_INVITATION, element: <AcceptInvitationPage /> },
+    { index: true, element: <Navigate to={ACCOUNTS_ROUTES.login} replace /> },
+    { path: ACCOUNTS_ROUTES.login, element: <LoginPage /> },
+    { path: ACCOUNTS_ROUTES.register, element: <RegisterPage /> },
+    { path: ACCOUNTS_ROUTES.forgotPassword, element: <ForgotPasswordPage /> },
+    { path: ACCOUNTS_ROUTES.resetPassword, element: <ResetPasswordPage /> },
+    { path: ACCOUNTS_ROUTES.verifyEmail, element: <VerifyEmailPage /> },
+    { path: ACCOUNTS_ROUTES.acceptInvitation, element: <AcceptInvitationPage /> },
 ];
 
 /**
@@ -43,15 +38,12 @@ export const accountsPublicRoutes: RouteObject[] = [
  * Mount these inside your DashboardLayout (wrapped in a ProtectedRoute guard).
  */
 export const accountsPrivateRoutes: RouteObject[] = [
-    // Self-Service Routes
-    { path: ACCOUNTS_ROUTES.PROFILE, element: <ProfilePage /> },
-    { path: ACCOUNTS_ROUTES.PREFERENCES, element: <PreferencesPage /> },
-    { path: ACCOUNTS_ROUTES.SECURITY, element: <SecurityPage /> },
-    { path: ACCOUNTS_ROUTES.MFA_CHALLENGE, element: <MfaChallengePage /> },
-
-    // Admin Routes (Users, Roles, Permissions)
-    { path: ACCOUNTS_ROUTES.USERS, element: <UsersPage /> },
-    { path: ACCOUNTS_ROUTES.USER_DETAIL, element: <UserDetailPage /> },
-    { path: ACCOUNTS_ROUTES.ROLES, element: <RolesPage /> },
-    { path: ACCOUNTS_ROUTES.PERMISSIONS, element: <PermissionsPage /> },
+    { path: ACCOUNTS_ROUTES.profile, element: <ProfilePage /> },
+    { path: ACCOUNTS_ROUTES.preferences, element: <PreferencesPage /> },
+    { path: ACCOUNTS_ROUTES.security, element: <SecurityPage /> },
+    { path: ACCOUNTS_ROUTES.mfaChallenge, element: <MfaChallengePage /> },
+    { path: ACCOUNTS_ROUTES.users, element: <UsersPage /> },
+    { path: ACCOUNTS_ROUTES.userDetail, element: <UserDetailPage /> },
+    { path: ACCOUNTS_ROUTES.roles, element: <RolesPage /> },
+    { path: ACCOUNTS_ROUTES.permissions, element: <PermissionsPage /> },
 ];

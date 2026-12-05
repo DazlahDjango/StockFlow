@@ -6,7 +6,7 @@ from apps.tenants.constants import MembershipStatus
 
 class MembershipQuerySet(models.QuerySet):
     def active(self):
-        return self.filter(status=MembershipStatus.ACTIVE, is_active=True)
+        return self.filter(status=MembershipStatus.ACTIVE, is_active=True, is_deleted=False)
 
     def invited(self):
         return self.filter(status=MembershipStatus.INVITED)

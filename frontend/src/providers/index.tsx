@@ -3,8 +3,6 @@ import StoreProvider from "./StoreProvider";
 import QueryProvider from "./QueryProvider";
 import ThemeProvider from "./ThemeProvider";
 import ErrorBoundaryProvider from "./ErrorBoundaryProvider";
-import { TenantProvider } from "./tenant/TenantProvider";
-import { AccountsProvider } from "./accounts/AccountsProvider";
 
 interface AppProvidersProps {
     children: ReactNode;
@@ -16,11 +14,7 @@ export const AppProviders: React.FC<AppProvidersProps> = ({ children }) => {
             <StoreProvider>
                 <QueryProvider>
                     <ThemeProvider>
-                        <TenantProvider>
-                            <AccountsProvider>
-                                {children}
-                            </AccountsProvider>
-                        </TenantProvider>
+                        {children}
                     </ThemeProvider>
                 </QueryProvider>
             </StoreProvider>

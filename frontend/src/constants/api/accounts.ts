@@ -13,6 +13,12 @@ export const ACCOUNTS_API = {
         passwordResetRequest: `${ACCOUNTS_PUBLIC_BASE}password/reset/`,
         passwordResetConfirm: `${ACCOUNTS_PUBLIC_BASE}password/reset/confirm/`,
     },
+    platform: {
+        login: `${ACCOUNTS_PUBLIC_BASE}login/`,
+        logout: `${ACCOUNTS_PUBLIC_BASE}logout/`,
+        refresh: `${ACCOUNTS_PUBLIC_BASE}refresh/`,
+        mfaVerify: `${ACCOUNTS_PUBLIC_BASE}mfa/verify/`,
+    },
     tenant: {
         login: (slug: string) => `${accountsTenantBase(slug)}auth/login/`,
         logout: (slug: string) => `${accountsTenantBase(slug)}auth/logout/`,
@@ -89,6 +95,8 @@ export const ACCOUNTS_STORAGE_KEYS = {
     accessToken: "stockflow.accounts.access_token",
     refreshToken: "stockflow.accounts.refresh_token",
     tenantSlug: "stockflow.accounts.tenant_slug",
+    authScope: "stockflow.accounts.auth_scope",
+    expiresIn: "stockflow.accounts.expires_in",
     mfaToken: "stockflow.accounts.mfa_token",
     sessionId: "stockflow.accounts.session_id",
     currentUser: "stockflow.accounts.current_user",

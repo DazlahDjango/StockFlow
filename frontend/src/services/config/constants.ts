@@ -34,6 +34,8 @@ export const HTTP_STATUS = {
 } as const;
 
 export const PUBLIC_PATH_PREFIXES = [
+    "/auth/login/",
+    "/auth/mfa/verify/",
     "/auth/register/",
     "/auth/email/verify/confirm/",
     "/auth/email/verify/resend/",

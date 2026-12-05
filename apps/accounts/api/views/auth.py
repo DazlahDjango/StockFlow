@@ -4,10 +4,12 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.accounts.access.platform import platform_actor_for
 from apps.accounts.api.serializers.auth import LoginSerializer, LogoutSerializer, MFALoginVerifySerializer, RefreshTokenSerializer
 from apps.accounts.api.serializers.session import SessionSerializer
 from apps.accounts.api.serializers.user import UserSerializer
 from apps.accounts.api.throttles import LoginIpThrottle, LoginThrottle, MFAVerifyThrottle
+from apps.accounts.authentication import bind_tenant_user
 from apps.accounts.exceptions import TenantContextMissingError
 from apps.accounts.services.audit.account_audit import AccountAuditService
 from apps.accounts.services.auth.authentication import AuthenticationService
@@ -21,7 +23,7 @@ class LoginView(APIView):
     authentication_classes = []
 
     @transaction.atomic
-    def post(self, request):
+    def post(self, request, *args, **kwargs):
         tenant = getattr(request, "tenant", None)
         if tenant is None:
             raise TenantContextMissingError()
@@ -40,7 +42,8 @@ class LoginView(APIView):
             AccountAuditService.login_failed(email=data["email"], reason="mfa_required_pending", tenant=tenant, request=request)
             return Response({"success": True, "data": {"mfa_required": True, "mfa_token": result["mfa_token"]}}, status=status.HTTP_200_OK)
         AccountAuditService.login_succeeded(actor=result["user"], tenant=tenant, session=result["session"], request=request)
-        return Response({"success": True, "data": {"mfa_required": False, "tokens": result["tokens"], "session": SessionSerializer(result["session"]).data, "user": UserSerializer(result["user"], context={"actor": result["user"]}).data}}, status=status.HTTP_200_OK)
+        bind_tenant_user(request, result["user"], tenant, session=result["session"])
+        return Response({"success": True, "data": {"mfa_required": False, "tokens": result["tokens"], "session": SessionSerializer(result["session"]).data, "user": UserSerializer(result["user"], context={"actor": request.actor}).data}}, status=status.HTTP_200_OK)
 
 
 class MFALoginVerifyView(APIView):
@@ -49,7 +52,7 @@ class MFALoginVerifyView(APIView):
     authentication_classes = []
 
     @transaction.atomic
-    def post(self, request):
+    def post(self, request, *args, **kwargs):
         tenant = getattr(request, "tenant", None)
         if tenant is None:
             raise TenantContextMissingError()
@@ -66,12 +69,13 @@ class MFALoginVerifyView(APIView):
         )
         AccountAuditService.mfa_verified(actor=result["user"], tenant=tenant, request=request)
         AccountAuditService.login_succeeded(actor=result["user"], tenant=tenant, session=result["session"], request=request)
-        return Response({"success": True, "data": {"tokens": result["tokens"], "session": SessionSerializer(result["session"]).data, "user": UserSerializer(result["user"], context={"actor": result["user"]}).data}}, status=status.HTTP_200_OK)
+        bind_tenant_user(request, result["user"], tenant, session=result["session"])
+        return Response({"success": True, "data": {"tokens": result["tokens"], "session": SessionSerializer(result["session"]).data, "user": UserSerializer(result["user"], context={"actor": request.actor}).data}}, status=status.HTTP_200_OK)
 
 
 class LogoutView(APIView):
     @transaction.atomic
-    def post(self, request):
+    def post(self, request, *args, **kwargs):
         tenant = getattr(request, "tenant", None)
         if tenant is None:
             raise TenantContextMissingError()
@@ -97,7 +101,7 @@ class RefreshTokenView(APIView):
     authentication_classes = []
 
     @transaction.atomic
-    def post(self, request):
+    def post(self, request, *args, **kwargs):
         tenant = getattr(request, "tenant", None)
         if tenant is None:
             raise TenantContextMissingError()
@@ -136,7 +140,7 @@ class PlatformLoginView(APIView):
             AccountAuditService.login_failed(email=data["email"], reason="mfa_required_pending", tenant=None, request=request)
             return Response({"success": True, "data": {"mfa_required": True, "mfa_token": result["mfa_token"]}}, status=status.HTTP_200_OK)
         AccountAuditService.login_succeeded(actor=result["user"], tenant=None, session=result["session"], request=request)
-        return Response({"success": True, "data": {"mfa_required": False, "tokens": result["tokens"], "session": SessionSerializer(result["session"]).data, "user": UserSerializer(result["user"], context={"actor": result["user"]}).data}}, status=status.HTTP_200_OK)
+        return Response({"success": True, "data": {"mfa_required": False, "tokens": result["tokens"], "session": SessionSerializer(result["session"]).data, "user": UserSerializer(result["user"], context={"actor": platform_actor_for(result["user"])}).data}}, status=status.HTTP_200_OK)
 
 
 class PlatformMFALoginVerifyView(APIView):
@@ -159,7 +163,7 @@ class PlatformMFALoginVerifyView(APIView):
         )
         AccountAuditService.mfa_verified(actor=result["user"], tenant=None, request=request)
         AccountAuditService.login_succeeded(actor=result["user"], tenant=None, session=result["session"], request=request)
-        return Response({"success": True, "data": {"tokens": result["tokens"], "session": SessionSerializer(result["session"]).data, "user": UserSerializer(result["user"], context={"actor": result["user"]}).data}}, status=status.HTTP_200_OK)
+        return Response({"success": True, "data": {"tokens": result["tokens"], "session": SessionSerializer(result["session"]).data, "user": UserSerializer(result["user"], context={"actor": platform_actor_for(result["user"])}).data}}, status=status.HTTP_200_OK)
 
 
 class PlatformLogoutView(APIView):
@@ -202,7 +206,7 @@ class PlatformRefreshView(APIView):
 
 class LockoutCheckView(APIView):
     @transaction.atomic
-    def post(self, request):
+    def post(self, request, *args, **kwargs):
         tenant = getattr(request, "tenant", None)
         if tenant is None:
             raise TenantContextMissingError()

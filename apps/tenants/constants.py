@@ -62,12 +62,11 @@ DOMAIN_HOSTNAME_MAX_LENGTH = 253
 DOMAIN_VERIFICATION_TOKEN_LENGTH = 32
 
 TENANT_EXEMPT_PATH_PREFIXES = (
-    "/api/v1/auth/",
-    "/api/v1/tenants/",
-    "/api/v1/schema/",
-    "/api/v1/docs/",
-    "/api/v1/health/",
-    "/api/v1/invitations/",
+    "/api/auth/",
+    "/api/tenants/",
+    "/api/schema/",
+    "/api/docs/",
+    "/api/health/",
     "/admin/",
 )
 

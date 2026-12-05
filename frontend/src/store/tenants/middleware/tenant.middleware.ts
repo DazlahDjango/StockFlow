@@ -1,6 +1,6 @@
 import { createAction, createListenerMiddleware } from "@reduxjs/toolkit";
 import type { TypedStartListening } from "@reduxjs/toolkit";
-import type { AppDispatch, RootState } from "../../store";
+import type { AppDispatch, RootState } from "../../types";
 import { clearContext, fetchTenantContext } from "../slices/context.slice";
 import { clearCurrentTenant, clearTenantError } from "../slices/tenant.slice";
 import { clearCurrentMember, clearMembershipError } from "../slices/membership.slice";
