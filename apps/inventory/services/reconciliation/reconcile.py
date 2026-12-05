@@ -39,7 +39,7 @@ class ReconciliationService:
         before = {"quantity_on_hand": str(balance.quantity_on_hand), "quantity_reserved": str(balance.quantity_reserved)}
         balance.quantity_on_hand = expected_on_hand
         balance.quantity_reserved = expected_reserved
-        balance.updated_by = getattr(actor, "user_id", None)
+        balance.updated_by_id = getattr(actor, "user_id", None)
         balance.save(update_fields=["quantity_on_hand", "quantity_reserved", "updated_by", "updated_at"])
         InventoryAudit.record_balance(balance=balance, actor=actor, tenant=balance.tenant, before=before, event_code="inventory.balance_repaired", metadata=metadata)
         return balance

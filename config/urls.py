@@ -13,6 +13,7 @@ urlpatterns = [
     path("api/t/<slug:tenant_slug>/accounts/", include(tenant_scoped_urlpatterns)),
     path("api/t/<slug:tenant_slug>/catalog/", include((tenant_catalog_urlpatterns, "catalog"), namespace="catalog")),
     path("api/t/<slug:tenant_slug>/warehouse/", include(("apps.warehouse.api.urls", "warehouse"), namespace="warehouse")),
+    path("api/t/<slug:tenant_slug>/inventory/", include(("apps.inventory.api.urls", "inventory"), namespace="inventory")),
     path("api/tenants/", include("apps.tenants.api.urls", namespace="tenants")),
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
     path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema"), name="docs"),

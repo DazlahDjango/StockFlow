@@ -1,0 +1,81 @@
+/* frontend/src/components/catalog/variants/variants.css */
+
+/* ==========================================================================
+   Variant Attributes Editor
+   ========================================================================== */
+.cat-variant-attributes-editor {
+    background-color: var(--sf-surface);
+    border: 1px solid var(--sf-border);
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.cat-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--sf-text);
+    margin: 0 0 16px 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--sf-border);
+}
+
+.cat-attributes-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+.cat-attribute-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cat-input-with-action {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Specifically target inputs inside the wrapper to leave room for the icon */
+.cat-input-with-action .cat-input {
+    padding-right: 36px;
+}
+
+.cat-input-action-icon {
+    position: absolute;
+    right: 12px;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   Variant Table Customizations
+   ========================================================================== */
+/* Assuming cat-table, cat-table-wrapper, etc. are inherited from categories.css. */
+/* We reduce the font size of the SKU in tables to keep them compact. */
+
+.cat-table .cat-sku-display {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+}
+
+.cat-table .cat-sku-code {
+    font-size: 13px;
+    color: var(--sf-text-secondary);
+}
+
+/* ==========================================================================
+   Utility Classes (If not already global)
+   ========================================================================== */
+.cat-p-4 {
+    padding: 16px;
+}
+
+.cat-text-center {
+    text-align: center;
+}

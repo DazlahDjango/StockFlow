@@ -50,10 +50,11 @@ def _build_actor_from_request(request):
 
 
 def resolve_warehouse_actor(request):
-    actor = ActorResolver.resolve(request)
+    actor = getattr(request, "warehouse_actor", None)
     if actor is not None:
         return actor
-    return _build_actor_from_request(request)
+    actor = _build_actor_from_request(request)
+    return actor if actor is not None else ActorResolver.resolve(request)
 
 
 def require_warehouse_actor(request):

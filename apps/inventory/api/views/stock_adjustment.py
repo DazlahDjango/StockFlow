@@ -33,26 +33,26 @@ class StockAdjustmentViewSet(IdempotencyKeyHeaderMixin, InventoryBaseViewSet):
         return super().get_permissions()
 
     def create(self, request, *args, **kwargs):
-        serializer = StockAdjustmentCreateSerializer(data=request.data)
+        serializer = StockAdjustmentCreateSerializer(data=request.data, context={"tenant": self.get_tenant_object()})
         serializer.is_valid(raise_exception=True)
         data = serializer.validated_data
         adjustment = AdjustmentService.create_adjustment(tenant=self.get_tenant_object(), warehouse=data["warehouse"], reason=data["reason"], lines=data["lines"], note=data.get("note", ""), actor=self.get_actor())
         return self.created(StockAdjustmentSerializer(adjustment).data)
 
     @action(detail=True, methods=["post"], url_path="approve")
-    def approve(self, request, pk=None):
+    def approve(self, request, pk=None, **kwargs):
         adjustment = self.get_object()
         result = AdjustmentService.approve_adjustment(adjustment=adjustment, actor=self.get_actor())
         return self.success(StockAdjustmentSerializer(result).data)
 
     @action(detail=True, methods=["post"], url_path="reject")
-    def reject(self, request, pk=None):
+    def reject(self, request, pk=None, **kwargs):
         adjustment = self.get_object()
         result = AdjustmentService.reject_adjustment(adjustment=adjustment, actor=self.get_actor())
         return self.success(StockAdjustmentSerializer(result).data)
 
     @action(detail=True, methods=["post"], url_path="post")
-    def post_adjustment(self, request, pk=None):
+    def post_adjustment(self, request, pk=None, **kwargs):
         adjustment = self.get_object()
         key = self.get_idempotency_key(request)
         result = AdjustmentService.post_adjustment(adjustment=adjustment, idempotency_key=key, actor=self.get_actor())

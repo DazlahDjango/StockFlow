@@ -40,7 +40,7 @@ class OperationKey:
             reference, created = MovementReference.objects.for_tenant(tenant).select_for_update().get_or_create(
                 tenant=tenant,
                 idempotency_key=idempotency_key,
-                defaults={"reference_type": reference_type, "reference_id": str(reference_id), "created_by": getattr(actor, "user_id", None)},
+                defaults={"reference_type": reference_type, "reference_id": str(reference_id), "created_by_id": getattr(actor, "user_id", None)},
             )
         except IntegrityError:
             reference = MovementReference.objects.for_tenant(tenant).select_for_update().filter(tenant=tenant, idempotency_key=idempotency_key).first()
@@ -56,7 +56,7 @@ class OperationKey:
     def finalize(cls, *, reference, result_summary, actor=None):
         reference.claimed_at = timezone.now()
         reference.result_summary = result_summary
-        reference.updated_by = getattr(actor, "user_id", None)
+        reference.updated_by_id = getattr(actor, "user_id", None)
         reference.save(update_fields=["claimed_at", "result_summary", "updated_by", "updated_at"])
         return reference
 
@@ -76,6 +76,6 @@ class OperationKey:
     def release(cls, *, reference, actor=None):
         reference.claimed_at = None
         reference.result_summary = None
-        reference.updated_by = getattr(actor, "user_id", None)
+        reference.updated_by_id = getattr(actor, "user_id", None)
         reference.save(update_fields=["claimed_at", "result_summary", "updated_by", "updated_at"])
         return reference

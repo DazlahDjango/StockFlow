@@ -65,7 +65,7 @@ class VarianceService:
             line.save(update_fields=["applied_movement", "updated_at"])
         locked.status = CountStatus.POSTED
         locked.posted_at = timezone.now()
-        locked.updated_by = getattr(actor, "user_id", None)
+        locked.updated_by_id = getattr(actor, "user_id", None)
         locked.save(update_fields=["status", "posted_at", "updated_by", "updated_at"])
         InventoryAudit.record_count(count=locked, actor=actor, tenant=locked.tenant, event_code="inventory.count_posted", metadata=metadata)
         return locked

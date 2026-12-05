@@ -3,6 +3,7 @@ from django.db import models
 
 from apps.common.models import TenantScopedModel
 from apps.inventory.constants import IDEMPOTENCY_KEY_MAX_LENGTH, MOVEMENT_NOTE_MAX_LENGTH, MOVEMENT_REFERENCE_MAX_LENGTH, QUANTITY_DECIMAL_PLACES, QUANTITY_MAX_DIGITS, MovementDirection, MovementType, ReferenceType
+from apps.inventory.exceptions import MovementImmutableError
 from apps.inventory.managers import StockMovementManager
 from apps.inventory.validators import validate_idempotency_key, validate_movement_note, validate_movement_reference, validate_movement_type_direction, validate_positive_quantity
 
@@ -49,9 +50,9 @@ class StockMovement(TenantScopedModel):
 
     def save(self, *args, **kwargs):
         if self.pk is not None:
-            raise ValidationError("Stock movements are immutable once persisted.")
+            raise MovementImmutableError()
         self.full_clean()
         return super().save(*args, **kwargs)
 
     def delete(self, *args, **kwargs):
-        raise ValidationError("Stock movements cannot be deleted.")
+        raise MovementImmutableError()

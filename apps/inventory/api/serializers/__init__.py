@@ -4,7 +4,7 @@ from apps.inventory.api.serializers.movement_reference import MovementReferenceS
 from apps.inventory.api.serializers.reconciliation import InvariantViolationSerializer, ReconciliationReportSerializer
 from apps.inventory.api.serializers.stock_adjustment import StockAdjustmentCreateSerializer, StockAdjustmentLineSerializer, StockAdjustmentLineWriteSerializer, StockAdjustmentSerializer
 from apps.inventory.api.serializers.stock_balance import StockBalanceAvailabilitySerializer, StockBalanceSerializer
-from apps.inventory.api.serializers.stock_count import StockCountCreateSerializer, StockCountEntrySerializer, StockCountLineSerializer, StockCountSerializer, StockCountSubmitSerializer, VarianceReportSerializer
+from apps.inventory.api.serializers.stock_count import StockCountCreateSerializer, StockCountEntrySerializer, StockCountLineSerializer, StockCountPostSerializer, StockCountSerializer, StockCountSubmitSerializer, VarianceReportSerializer
 from apps.inventory.api.serializers.stock_movement import StockMovementPostSerializer, StockMovementSerializer
 from apps.inventory.api.serializers.stock_movement_reason import StockMovementReasonSerializer, StockMovementReasonWriteSerializer
 from apps.inventory.api.serializers.stock_reservation import StockReservationCreateSerializer, StockReservationSerializer
@@ -32,6 +32,7 @@ __all__ = [
     "StockCountCreateSerializer",
     "StockCountEntrySerializer",
     "StockCountSubmitSerializer",
+    "StockCountPostSerializer",
     "VarianceReportSerializer",
     "MovementReferenceSerializer",
     "AvailabilityQuerySerializer",

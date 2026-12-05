@@ -34,27 +34,27 @@ class StockTransferViewSet(IdempotencyKeyHeaderMixin, InventoryBaseViewSet):
         return super().get_permissions()
 
     def create(self, request, *args, **kwargs):
-        serializer = StockTransferCreateSerializer(data=request.data)
+        serializer = StockTransferCreateSerializer(data=request.data, context={"tenant": self.get_tenant_object()})
         serializer.is_valid(raise_exception=True)
         data = serializer.validated_data
         transfer = TransferService.create_transfer(tenant=self.get_tenant_object(), source_warehouse=data["source_warehouse"], destination_warehouse=data["destination_warehouse"], lines=data["lines"], note=data.get("note", ""), actor=self.get_actor())
         return self.created(StockTransferSerializer(transfer).data)
 
     @action(detail=True, methods=["post"], url_path="approve")
-    def approve(self, request, pk=None):
+    def approve(self, request, pk=None, **kwargs):
         transfer = self.get_object()
         result = TransferService.approve_transfer(transfer=transfer, actor=self.get_actor())
         return self.success(StockTransferSerializer(result).data)
 
     @action(detail=True, methods=["post"], url_path="complete")
-    def complete(self, request, pk=None):
+    def complete(self, request, pk=None, **kwargs):
         transfer = self.get_object()
         key = self.get_idempotency_key(request)
         result = TransferService.complete_transfer(transfer=transfer, idempotency_key=key, actor=self.get_actor())
         return self.success(StockTransferSerializer(result).data)
 
     @action(detail=True, methods=["post"], url_path="cancel")
-    def cancel(self, request, pk=None):
+    def cancel(self, request, pk=None, **kwargs):
         transfer = self.get_object()
         result = TransferService.cancel_transfer(transfer=transfer, actor=self.get_actor())
         return self.success(StockTransferSerializer(result).data)

@@ -1,0 +1,41 @@
+/* frontend/src/components/catalog/unitsOfMeasure/unitsOfMeasure.css */
+
+/* ==========================================================================
+   Utility Layout Classes
+   ========================================================================== */
+.capitalize {
+    text-transform: capitalize;
+}
+
+.cat-form-row {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+/* ==========================================================================
+   Card Customizations for UoM
+   ========================================================================== */
+.cat-card-symbol {
+    font-size: 12px;
+    color: var(--sf-text-secondary);
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--sf-bg);
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--sf-border);
+}
+
+/* ==========================================================================
+   Table Specifics
+   ========================================================================== */
+/* Assuming cat-table, cat-table-wrapper, etc. are inherited from categories.css.
+   We only add specific overrides here if needed. */
+
+.cat-table td.capitalize {
+    color: var(--sf-text);
+    font-weight: 500;
+    font-size: 13px;
+}

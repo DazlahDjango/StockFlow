@@ -3,13 +3,13 @@ from django.db import models
 from apps.common.models import TenantScopedModel
 from apps.inventory.constants import QUANTITY_DECIMAL_PLACES, QUANTITY_MAX_DIGITS
 from apps.inventory.managers import InventoryManager
-from apps.inventory.validators import validate_non_negative_quantity, validate_positive_quantity
+from apps.inventory.validators import validate_non_negative_quantity, validate_nonzero_quantity
 
 
 class StockAdjustmentLine(TenantScopedModel):
     adjustment = models.ForeignKey("inventory.StockAdjustment", on_delete=models.CASCADE, related_name="lines")
     product = models.ForeignKey("catalog.Product", on_delete=models.PROTECT, related_name="+")
-    quantity = models.DecimalField(max_digits=QUANTITY_MAX_DIGITS, decimal_places=QUANTITY_DECIMAL_PLACES, validators=[validate_positive_quantity])
+    quantity = models.DecimalField(max_digits=QUANTITY_MAX_DIGITS, decimal_places=QUANTITY_DECIMAL_PLACES, validators=[validate_nonzero_quantity])
     book_quantity = models.DecimalField(max_digits=QUANTITY_MAX_DIGITS, decimal_places=QUANTITY_DECIMAL_PLACES, default=0, validators=[validate_non_negative_quantity])
     applied_movement = models.ForeignKey("inventory.StockMovement", null=True, blank=True, on_delete=models.PROTECT, related_name="+")
 
@@ -21,7 +21,7 @@ class StockAdjustmentLine(TenantScopedModel):
         verbose_name_plural = "Stock Adjustment Lines"
         constraints = [
             models.UniqueConstraint(fields=["tenant", "adjustment", "product"], name="uniq_adjustment_line_tenant_adjustment_product"),
-            models.CheckConstraint(condition=models.Q(quantity__gt=0), name="adjustment_line_quantity_positive"),
+            models.CheckConstraint(condition=~models.Q(quantity=0), name="adjustment_line_quantity_nonzero"),
         ]
         indexes = [
             models.Index(fields=["tenant", "adjustment"]),

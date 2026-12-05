@@ -1,0 +1,494 @@
+/* frontend/src/components/catalog/categories/categories.css */
+
+/* ==========================================================================
+   Category Tree & Node
+   ========================================================================== */
+.cat-tree-root {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    background-color: var(--sf-surface);
+    border: 1px solid var(--sf-border);
+    border-radius: 8px;
+    padding: 12px 0;
+    overflow-y: auto;
+    max-height: 600px;
+}
+
+.cat-tree-node-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.cat-tree-node {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+    min-height: 40px;
+}
+
+.cat-tree-node:hover {
+    background-color: var(--sf-surface-hover);
+}
+
+.cat-tree-node-active {
+    background-color: rgba(139, 92, 246, 0.1);
+    border-left: 3px solid var(--sf-primary);
+}
+
+.cat-tree-node-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    overflow: hidden;
+}
+
+.cat-tree-toggle {
+    background: transparent;
+    border: none;
+    color: var(--sf-text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    border-radius: 4px;
+    transition: background-color 0.15s ease;
+}
+
+.cat-tree-toggle:hover {
+    background-color: var(--sf-surface-elevated);
+    color: var(--sf-text);
+}
+
+.cat-tree-toggle-hidden {
+    visibility: hidden;
+}
+
+.cat-tree-icon {
+    display: flex;
+    align-items: center;
+}
+
+.cat-tree-label {
+    font-size: 14px;
+    color: var(--sf-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cat-tree-count {
+    font-size: 12px;
+    color: var(--sf-text-muted);
+}
+
+.cat-tree-actions {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.cat-tree-children {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+/* ==========================================================================
+   Breadcrumb
+   ========================================================================== */
+.cat-breadcrumb {
+    margin-bottom: 16px;
+}
+
+.cat-breadcrumb-list {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.cat-breadcrumb-item {
+    display: flex;
+    align-items: center;
+}
+
+.cat-breadcrumb-link {
+    background: transparent;
+    border: none;
+    color: var(--sf-primary);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    transition: background-color 0.15s ease;
+}
+
+.cat-breadcrumb-link:hover {
+    background-color: rgba(139, 92, 246, 0.1);
+}
+
+.cat-breadcrumb-current {
+    color: var(--sf-text);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 4px;
+}
+
+.cat-breadcrumb-separator {
+    color: var(--sf-text-muted);
+    display: flex;
+    align-items: center;
+    margin: 0 4px;
+}
+
+/* ==========================================================================
+   Card (Grid View)
+   ========================================================================== */
+.cat-grid-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    width: 100%;
+}
+
+.cat-card {
+    background-color: var(--sf-surface);
+    border: 1px solid var(--sf-border);
+    border-radius: 10px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.cat-card:hover {
+    border-color: #49375F;
+    transform: translateY(-2px);
+}
+
+.cat-card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+    position: relative;
+}
+
+.cat-card-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: var(--sf-surface-elevated);
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.cat-card-title-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+}
+
+.cat-card-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--sf-text);
+    margin: 0 0 2px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cat-card-slug {
+    font-size: 12px;
+    color: var(--sf-text-muted);
+    font-family: ui-monospace, SFMono-Regular, monospace;
+}
+
+.cat-card-body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.cat-card-depth {
+    font-size: 12px;
+    color: var(--sf-text-secondary);
+}
+
+.cat-card-footer {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--sf-border);
+    display: flex;
+    justify-content: flex-end;
+}
+
+.cat-btn-text {
+    background: transparent;
+    border: none;
+    color: var(--sf-primary);
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    transition: color 0.15s ease;
+}
+
+.cat-btn-text:hover {
+    color: var(--sf-primary-hover);
+}
+
+/* ==========================================================================
+   Table
+   ========================================================================== */
+.cat-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background-color: var(--sf-surface);
+    border: 1px solid var(--sf-border);
+    border-radius: 8px;
+}
+
+.cat-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.cat-table th {
+    background-color: var(--sf-surface-elevated);
+    color: var(--sf-text-muted);
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--sf-border);
+    white-space: nowrap;
+}
+
+.cat-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--sf-border);
+    color: var(--sf-text-secondary);
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.cat-table tbody tr:hover {
+    background-color: var(--sf-surface-hover);
+}
+
+.cat-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.cat-table-primary {
+    color: var(--sf-text);
+    font-weight: 500;
+}
+
+.cat-table-code {
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    font-size: 12px;
+    background-color: var(--sf-bg);
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--sf-border);
+}
+
+.cat-table-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.cat-text-right {
+    text-align: right;
+}
+
+/* ==========================================================================
+   Filters
+   ========================================================================== */
+.cat-filters-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    background-color: var(--sf-surface);
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--sf-border);
+}
+
+.cat-search-wrapper {
+    position: relative;
+    flex: 1;
+    min-width: 200px;
+}
+
+.cat-search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--sf-text-muted);
+}
+
+.cat-search-input {
+    padding-left: 36px;
+}
+
+.cat-select {
+    width: auto;
+    min-width: 150px;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2381758F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+    padding-right: 36px;
+}
+
+/* ==========================================================================
+   Forms
+   ========================================================================== */
+.cat-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.cat-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cat-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--sf-text);
+}
+
+.cat-textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.cat-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--sf-border);
+}
+
+.cat-form-error-banner {
+    background-color: rgba(251, 113, 133, 0.1);
+    color: var(--sf-danger);
+    border: 1px solid rgba(251, 113, 133, 0.3);
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.cat-spin {
+    animation: cat-spin-anim 1s linear infinite;
+}
+
+@keyframes cat-spin-anim {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ==========================================================================
+   Dropdown Menus (used in Tree and Card)
+   ========================================================================== */
+.cat-dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: var(--sf-surface-elevated);
+    border: 1px solid var(--sf-border);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    padding: 6px;
+    z-index: 10;
+    min-width: 140px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.cat-dropdown-right {
+    right: 0;
+    top: 100%;
+}
+
+.cat-dropdown-menu button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: none;
+    padding: 8px 12px;
+    color: var(--sf-text);
+    font-size: 13px;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    transition: background-color 0.15s ease;
+}
+
+.cat-dropdown-menu button:hover {
+    background-color: var(--sf-surface-hover);
+}
+
+.cat-icon-btn {
+    background: transparent;
+    border: none;
+    color: var(--sf-text-muted);
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+}
+
+.cat-icon-btn:hover {
+    background-color: var(--sf-surface-hover);
+    color: var(--sf-text);
+}

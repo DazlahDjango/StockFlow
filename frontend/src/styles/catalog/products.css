@@ -1,0 +1,228 @@
+/* frontend/src/components/catalog/products/products.css */
+
+/* ==========================================================================
+   Layout & Toggles
+   ========================================================================== */
+.cat-view-toggle {
+    display: flex;
+    align-items: center;
+    background-color: var(--sf-bg);
+    border: 1px solid var(--sf-border);
+    border-radius: 6px;
+    padding: 2px;
+    gap: 2px;
+}
+
+.cat-view-toggle .cat-icon-btn {
+    padding: 6px 8px;
+    border-radius: 4px;
+}
+
+.cat-bg-surface-hover {
+    background-color: var(--sf-surface-hover);
+    color: var(--sf-text);
+}
+
+.cat-search-bar-compact {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--sf-surface);
+    border: 1px solid var(--sf-border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    width: 240px;
+}
+
+.cat-search-bar-compact input {
+    background: transparent;
+    border: none;
+    color: var(--sf-text);
+    outline: none;
+    width: 100%;
+    font-size: 14px;
+}
+
+.cat-search-bar-compact input::placeholder {
+    color: var(--sf-text-muted);
+}
+
+/* ==========================================================================
+   Product Card Extensions
+   ========================================================================== */
+.cat-product-card {
+    min-height: 180px;
+}
+
+.cat-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.cat-card-price {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--sf-text);
+}
+
+.cat-card-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+/* ==========================================================================
+   Product Detail Page
+   ========================================================================== */
+.cat-product-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.cat-product-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--sf-border);
+}
+
+.cat-page-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--sf-text);
+    margin: 0 0 12px 0;
+}
+
+.cat-product-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.cat-product-header-side {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.cat-price-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.cat-price-large {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--sf-primary);
+}
+
+.cat-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 24px;
+}
+
+@media (max-width: 1024px) {
+    .cat-detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.cat-detail-section {
+    background-color: var(--sf-surface);
+    border: 1px solid var(--sf-border);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.cat-placeholder-box {
+    background-color: var(--sf-bg);
+    border: 1px dashed var(--sf-border);
+    border-radius: 6px;
+    padding: 32px;
+    text-align: center;
+    color: var(--sf-text-muted);
+    font-size: 14px;
+}
+
+.cat-detail-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cat-detail-list li {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: var(--sf-text-secondary);
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--sf-border);
+}
+
+.cat-detail-list li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.cat-detail-list strong {
+    color: var(--sf-text);
+}
+
+/* ==========================================================================
+   Form Sections (Create/Edit)
+   ========================================================================== */
+.cat-form-section {
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--sf-border);
+}
+
+.cat-form-section:last-of-type {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.cat-form-section-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--sf-text);
+    margin: 0 0 16px 0;
+}
+
+/* ==========================================================================
+   Status Actions Dropdown
+   ========================================================================== */
+.cat-dropdown-container {
+    position: relative;
+}
+
+.cat-dropdown-container .cat-dropdown-menu {
+    right: 0;
+    top: 100%;
+    margin-top: 4px;
+}
+
+/* ==========================================================================
+   Dialog Children (used in Archive Dialog)
+   ========================================================================== */
+.cat-dialog-children {
+    margin-bottom: 24px;
+    padding: 12px;
+    background-color: var(--sf-bg);
+    border: 1px solid var(--sf-border);
+    border-radius: 8px;
+}
+
+.cat-mt-4 {
+    margin-top: 16px;
+}

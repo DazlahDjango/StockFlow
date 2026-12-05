@@ -28,6 +28,14 @@ def validate_non_negative_quantity(value):
     validate_quantity_precision(value)
 
 
+def validate_nonzero_quantity(value):
+    if value is None:
+        raise ValidationError("Quantity is required.")
+    if value == 0:
+        raise ValidationError("Quantity must not be zero.")
+    validate_quantity_precision(value)
+
+
 def validate_quantity_precision(value):
     if value is None:
         raise ValidationError("Quantity is required.")

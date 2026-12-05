@@ -15,7 +15,7 @@ class StockLookupView(APIView):
     def get_exception_handler(self):
         return inventory_exception_handler
 
-    def get(self, request):
+    def get(self, request, *args, **kwargs):
         actor = ActorResolver.resolve(request)
         tenant = getattr(request, "tenant", None)
         product = request.query_params.get("product")
@@ -46,7 +46,7 @@ class MovementHistoryView(APIView):
     def get_exception_handler(self):
         return inventory_exception_handler
 
-    def get(self, request):
+    def get(self, request, *args, **kwargs):
         from rest_framework.response import Response
         tenant = getattr(request, "tenant", None)
         product = request.query_params.get("product")
@@ -66,7 +66,7 @@ class BalanceExplanationView(APIView):
     def get_exception_handler(self):
         return inventory_exception_handler
 
-    def get(self, request):
+    def get(self, request, *args, **kwargs):
         from rest_framework.response import Response
         tenant = getattr(request, "tenant", None)
         product = request.query_params.get("product")

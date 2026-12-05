@@ -63,7 +63,8 @@ DOMAIN_VERIFICATION_TOKEN_LENGTH = 32
 
 TENANT_EXEMPT_PATH_PREFIXES = (
     "/api/auth/",
-    "/api/tenants/",
+    "/api/tenants/tenants/",
+    "/api/tenants/invitations/",
     "/api/schema/",
     "/api/docs/",
     "/api/health/",

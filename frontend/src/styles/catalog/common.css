@@ -1,0 +1,362 @@
+/* frontend/src/components/catalog/common/common.css */
+
+/* ==========================================================================
+   Empty State
+   ========================================================================== */
+.cat-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+    text-align: center;
+    background-color: var(--sf-surface);
+    border: 1px dashed var(--sf-border);
+    border-radius: 12px;
+    width: 100%;
+}
+
+.cat-empty-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    background-color: var(--sf-surface-elevated);
+    border-radius: 50%;
+    margin-bottom: 20px;
+    color: var(--sf-primary);
+}
+
+.cat-empty-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--sf-text);
+    margin: 0 0 8px 0;
+}
+
+.cat-empty-description {
+    font-size: 14px;
+    color: var(--sf-text-secondary);
+    margin: 0 0 24px 0;
+    max-width: 400px;
+    line-height: 1.5;
+}
+
+.cat-empty-action {
+    display: flex;
+    gap: 12px;
+}
+
+/* ==========================================================================
+   Dialog (Confirm)
+   ========================================================================== */
+.cat-dialog-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(16, 11, 26, 0.8);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 16px;
+}
+
+.cat-dialog-content {
+    background-color: var(--sf-surface-elevated);
+    border: 1px solid var(--sf-border);
+    border-radius: 12px;
+    padding: 24px;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    position: relative;
+    animation: cat-dialog-scale-in 0.2s ease-out;
+}
+
+@keyframes cat-dialog-scale-in {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.cat-dialog-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: transparent;
+    border: none;
+    color: var(--sf-text-muted);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.cat-dialog-close:hover {
+    background-color: var(--sf-surface-hover);
+    color: var(--sf-text);
+}
+
+.cat-dialog-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background-color: rgba(251, 113, 133, 0.1);
+    color: var(--sf-danger);
+    border-radius: 50%;
+    margin-bottom: 16px;
+}
+
+.cat-dialog-icon-danger {
+    background-color: rgba(251, 113, 133, 0.15);
+}
+
+.cat-dialog-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--sf-text);
+    margin: 0 0 8px 0;
+}
+
+.cat-dialog-description {
+    font-size: 14px;
+    color: var(--sf-text-secondary);
+    margin: 0 0 24px 0;
+    line-height: 1.5;
+}
+
+.cat-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+/* ==========================================================================
+   Buttons (Base for common components to use)
+   ========================================================================== */
+.cat-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+}
+
+.cat-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.cat-btn:focus-visible {
+    outline: 2px solid var(--sf-primary);
+    outline-offset: 2px;
+}
+
+.cat-btn-primary {
+    background-color: var(--sf-primary);
+    color: #FFFFFF;
+}
+
+.cat-btn-primary:hover:not(:disabled) {
+    background-color: var(--sf-primary-hover);
+}
+
+.cat-btn-secondary {
+    background-color: var(--sf-surface);
+    border-color: var(--sf-border);
+    color: var(--sf-text);
+}
+
+.cat-btn-secondary:hover:not(:disabled) {
+    background-color: var(--sf-surface-hover);
+}
+
+.cat-btn-danger {
+    background-color: var(--sf-danger);
+    color: #FFFFFF;
+}
+
+.cat-btn-danger:hover:not(:disabled) {
+    opacity: 0.9;
+}
+
+/* ==========================================================================
+   Badges (Status, Product Type, Lifecycle)
+   ========================================================================== */
+.cat-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    /* Pill shape */
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.cat-badge-outline {
+    background-color: transparent;
+    border: 1px solid var(--sf-border);
+    color: var(--sf-text-secondary);
+}
+
+/* Status Variants */
+.cat-badge-draft {
+    background-color: rgba(129, 117, 143, 0.15);
+    color: var(--sf-text-muted);
+    border: 1px solid rgba(129, 117, 143, 0.3);
+}
+
+.cat-badge-active {
+    background-color: rgba(52, 211, 153, 0.15);
+    color: var(--sf-success);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+}
+
+.cat-badge-inactive {
+    background-color: rgba(251, 191, 36, 0.15);
+    color: var(--sf-warning);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+.cat-badge-archived {
+    background-color: rgba(251, 113, 133, 0.15);
+    color: var(--sf-danger);
+    border: 1px solid rgba(251, 113, 133, 0.3);
+}
+
+/* Lifecycle Badge */
+.cat-lifecycle-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: capitalize;
+}
+
+.cat-lifecycle-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+/* Text Colors for Lifecycle */
+.cat-text-info {
+    color: var(--sf-info);
+}
+
+.cat-text-success {
+    color: var(--sf-success);
+}
+
+.cat-text-warning {
+    color: var(--sf-warning);
+}
+
+.cat-text-danger {
+    color: var(--sf-danger);
+}
+
+.cat-text-muted {
+    color: var(--sf-text-muted);
+}
+
+/* ==========================================================================
+   SKU Display
+   ========================================================================== */
+.cat-sku-display {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--sf-surface);
+    border: 1px solid var(--sf-border);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.cat-sku-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    color: var(--sf-text-secondary);
+}
+
+.cat-sku-copy-btn {
+    background: transparent;
+    border: none;
+    color: var(--sf-text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.cat-sku-copy-btn:hover {
+    background-color: var(--sf-surface-hover);
+    color: var(--sf-text);
+}
+
+/* ==========================================================================
+   Price Display
+   ========================================================================== */
+.cat-price-display {
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    color: var(--sf-text);
+}
+
+/* ==========================================================================
+   Decimal Input
+   ========================================================================== */
+.cat-input {
+    width: 100%;
+    background-color: var(--sf-bg);
+    border: 1px solid var(--sf-border);
+    color: var(--sf-text);
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.cat-input::placeholder {
+    color: var(--sf-text-muted);
+}
+
+.cat-input:focus {
+    outline: none;
+    border-color: var(--sf-primary);
+    box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.2);
+}
+
+.cat-input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background-color: var(--sf-surface);
+}

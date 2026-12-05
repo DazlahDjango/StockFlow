@@ -1,0 +1,205 @@
+frontend/src/
+├── constants/
+│   ├── api/
+│   │   └── catalog.ts                    # All catalog API endpoint URLs
+│   └── routes/
+│       └── catalog.ts                    # Route path strings (/catalog/products, etc.)
+│
+├── types/
+│   └── catalog/
+│       ├── api.types.ts                  # ApiEnvelope, PaginatedResponse, ApiError
+│       ├── category.types.ts
+│       ├── unitOfMeasure.types.ts
+│       ├── product.types.ts
+│       ├── productAttribute.types.ts
+│       ├── productVariant.types.ts
+│       ├── productImage.types.ts
+│       ├── filters.types.ts              # Filter param shapes per resource
+│       ├── enums.ts                      # Mirrors backend TextChoices
+│       └── index.ts
+│
+├── utils/
+│   └── catalog/
+│       ├── index.ts
+│       ├── formatters.ts                 # Price, weight, dimension formatting
+│       ├── slug.ts                       # Slug preview generation
+│       ├── sku.ts                        # SKU normalization + display
+│       ├── decimals.ts                   # Decimal string handling (backend sends strings)
+│       ├── categoryTree.ts               # Build/flatten Category tree
+│       └── permissions.ts                # hasCatalogPolicy(actor, policy) helper
+│
+├── services/
+│   └── catalog/
+│       ├── base.service.ts               # Base class with envelope unwrapping (mirrors accounts)
+│       ├── errors.ts                     # CatalogApiError hierarchy
+│       ├── category.service.ts
+│       ├── unitOfMeasure.service.ts
+│       ├── product.service.ts
+│       ├── productAttribute.service.ts
+│       ├── productAttributeValue.service.ts
+│       ├── productVariant.service.ts
+│       ├── productImage.service.ts
+│       └── index.ts
+│
+├── store/
+│   └── catalog/
+│       ├── middleware/
+│       │   ├── index.ts
+│       │   ├── tenant.middleware.ts      # Clears catalog state on tenant switch
+│       │   └── error.middleware.ts       # Catalogs error mapping (409 → toast)
+│       │
+│       ├── selectors/
+│       │   ├── index.ts
+│       │   ├── base.selectors.ts         # PaginatedState<T>, EntityState<T> (reuse pattern)
+│       │   ├── category.selectors.ts
+│       │   ├── unitOfMeasure.selectors.ts
+│       │   ├── product.selectors.ts
+│       │   ├── productAttribute.selectors.ts
+│       │   ├── productVariant.selectors.ts
+│       │   └── productImage.selectors.ts
+│       │
+│       ├── slices/
+│       │   ├── category.slice.ts
+│       │   ├── unitOfMeasure.slice.ts
+│       │   ├── product.slice.ts
+│       │   ├── productAttribute.slice.ts
+│       │   ├── productVariant.slice.ts
+│       │   └── productImage.slice.ts
+│       │
+│       ├── types.ts                      # CatalogState interface
+│       └── index.ts                      # catalogReducer, thunks, selectors, middleware
+│
+├── hooks/
+│   └── catalog/
+│       ├── index.ts
+│       ├── useCategories.ts
+│       ├── useCategoryTree.ts            # Tree-specific hook (hierarchy nav)
+│       ├── useUnitOfMeasure.ts
+│       ├── useProducts.ts
+│       ├── useProductDetail.ts
+│       ├── useProductAttributes.ts
+│       ├── useProductVariants.ts
+│       └── useProductImages.ts
+│
+├── contexts/
+│   └── catalog/
+│       ├── index.ts
+│       └── CatalogContext.tsx            # Active category, filters, view mode (list/tree)
+│
+├── providers/
+│   └── catalog/
+│       └── CatalogProvider.tsx           # Bootstrap categories + UoMs on mount
+│
+├── components/
+│   └── catalog/
+│       ├── catalog.css                   # Module-wide styles (tokens import)
+│       │
+│       ├── common/
+│       │   ├── index.ts
+│       │   ├── common.css
+│       │   ├── CatalogEmptyState.tsx
+│       │   ├── CatalogConfirmDialog.tsx
+│       │   ├── CatalogStatusBadge.tsx    # draft/active/inactive/archived
+│       │   ├── ProductTypeBadge.tsx
+│       │   ├── LifecycleBadge.tsx
+│       │   ├── SkuDisplay.tsx
+│       │   ├── PriceDisplay.tsx
+│       │   └── DecimalInput.tsx          # String-based decimal input (COERCE_DECIMAL_TO_STRING=true)
+│       │
+│       ├── categories/
+│       │   ├── index.ts
+│       │   ├── categories.css
+│       │   ├── CategoryTree.tsx
+│       │   ├── CategoryTreeNode.tsx
+│       │   ├── CategoryBreadcrumb.tsx
+│       │   ├── CategoryCard.tsx
+│       │   ├── CategoryList.tsx
+│       │   ├── CategoryTable.tsx
+│       │   ├── CategoryFilters.tsx
+│       │   ├── CategoryCreateForm.tsx
+│       │   ├── CategoryEditForm.tsx
+│       │   ├── CategoryDeleteDialog.tsx
+│       │   └── CategoryArchiveDialog.tsx
+│       │
+│       ├── unitsOfMeasure/
+│       │   ├── index.ts
+│       │   ├── unitsOfMeasure.css
+│       │   ├── UnitOfMeasureList.tsx
+│       │   ├── UnitOfMeasureTable.tsx
+│       │   ├── UnitOfMeasureCard.tsx
+│       │   ├── UnitOfMeasureFilters.tsx
+│       │   ├── UnitOfMeasureCreateForm.tsx
+│       │   ├── UnitOfMeasureEditForm.tsx
+│       │   └── UnitOfMeasureDeleteDialog.tsx
+│       │
+│       ├── products/
+│       │   ├── index.ts
+│       │   ├── products.css
+│       │   ├── ProductList.tsx
+│       │   ├── ProductTable.tsx
+│       │   ├── ProductCard.tsx
+│       │   ├── ProductGrid.tsx
+│       │   ├── ProductFilters.tsx
+│       │   ├── ProductSearchBar.tsx
+│       │   ├── ProductDetail.tsx
+│       │   ├── ProductHeader.tsx
+│       │   ├── ProductCreateForm.tsx
+│       │   ├── ProductEditForm.tsx
+│       │   ├── ProductDeleteDialog.tsx
+│       │   ├── ProductPublishDialog.tsx
+│       │   ├── ProductDiscontinueDialog.tsx
+│       │   ├── ProductArchiveDialog.tsx
+│       │   └── ProductStatusActions.tsx  # Grouped activate/deactivate/archive/publish buttons
+│       │
+│       ├── attributes/
+│       │   ├── index.ts
+│       │   ├── attributes.css
+│       │   ├── ProductAttributeList.tsx
+│       │   ├── ProductAttributeTable.tsx
+│       │   ├── ProductAttributeFilters.tsx
+│       │   ├── ProductAttributeCreateForm.tsx
+│       │   ├── ProductAttributeEditForm.tsx
+│       │   ├── ProductAttributeDeleteDialog.tsx
+│       │   ├── AttributeValueEditor.tsx
+│       │   ├── AttributeValueList.tsx
+│       │   └── AttributeValueInput.tsx   # Renders correct input per value_type
+│       │
+│       ├── variants/
+│       │   ├── index.ts
+│       │   ├── variants.css
+│       │   ├── VariantList.tsx
+│       │   ├── VariantTable.tsx
+│       │   ├── VariantCard.tsx
+│       │   ├── VariantCreateForm.tsx
+│       │   ├── VariantEditForm.tsx
+│       │   ├── VariantDeleteDialog.tsx
+│       │   ├── VariantArchiveDialog.tsx
+│       │   └── VariantAttributesEditor.tsx
+│       │
+│       └── images/
+│           ├── index.ts
+│           ├── images.css
+│           ├── ProductImageGallery.tsx
+│           ├── ProductImageCard.tsx
+│           ├── ProductImageUploader.tsx
+│           ├── ProductImageCreateForm.tsx
+│           ├── ProductImageEditForm.tsx
+│           ├── ProductImageDeleteDialog.tsx
+│           └── PrimaryImageBadge.tsx
+│
+└── pages/
+    └── catalog/                          # "Smart" container pages wiring hooks to components
+        ├── CategoriesPage.tsx
+        ├── CategoryDetailPage.tsx
+        ├── UnitsOfMeasurePage.tsx
+        ├── ProductsPage.tsx
+        ├── ProductDetailPage.tsx
+        ├── ProductCreatePage.tsx
+        ├── ProductEditPage.tsx
+        ├── ProductAttributesPage.tsx
+        ├── ProductAttributeDetailPage.tsx
+        ├── ProductVariantsPage.tsx
+        └── ProductImagesPage.tsx
+
+└── routes/
+    └── catalog.routes.tsx                # Route definitions mapping paths to pages

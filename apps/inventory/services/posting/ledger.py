@@ -5,7 +5,7 @@ from django.utils import timezone
 
 from apps.inventory.access.assertions import InventoryAssertions
 from apps.inventory.constants import MovementDirection, MovementType, ReferenceType
-from apps.inventory.exceptions import BalanceConcurrencyError, IdempotencyConflictError, InventoryTenantMismatch, MovementTypeDirectionMismatchError, ReferenceAlreadyClaimedError
+from apps.inventory.exceptions import BalanceConcurrencyError, IdempotencyConflictError, InsufficientStockError, InventoryTenantMismatch, MovementTypeDirectionMismatchError, ReferenceAlreadyClaimedError
 from apps.inventory.models import MovementReference, StockBalance, StockMovement
 from apps.inventory.services.audit.inventory_audit import InventoryAudit
 from apps.inventory.validators import validate_idempotency_key, validate_movement_reference, validate_movement_type_direction, validate_positive_quantity
@@ -85,7 +85,7 @@ class LedgerService:
             reference, created = MovementReference.objects.for_tenant(request.tenant).select_for_update().get_or_create(
                 tenant=request.tenant,
                 idempotency_key=request.idempotency_key,
-                defaults={"reference_type": request.reference_type, "reference_id": request.reference_id, "created_by": getattr(request.actor, "user_id", None)},
+                defaults={"reference_type": request.reference_type, "reference_id": request.reference_id, "created_by_id": getattr(request.actor, "user_id", None)},
             )
         except IntegrityError:
             reference = MovementReference.objects.for_tenant(request.tenant).select_for_update().get(tenant=request.tenant, idempotency_key=request.idempotency_key)
@@ -100,7 +100,7 @@ class LedgerService:
             tenant=request.tenant,
             product=request.product,
             warehouse=request.warehouse,
-            defaults={"created_by": getattr(request.actor, "user_id", None)},
+            defaults={"created_by_id": getattr(request.actor, "user_id", None)},
         )
         if created:
             balance = StockBalance.objects.for_tenant(request.tenant).select_for_update().get(pk=balance.pk)
@@ -121,7 +121,7 @@ class LedgerService:
             note=request.note,
             occurred_at=occurred_at,
             idempotency_key=request.idempotency_key,
-            created_by=getattr(request.actor, "user_id", None),
+            created_by_id=getattr(request.actor, "user_id", None),
         )
         movement.full_clean()
         movement.save()
@@ -132,6 +132,8 @@ class LedgerService:
         if movement.direction == MovementDirection.IN:
             balance.quantity_on_hand = balance.quantity_on_hand + movement.quantity
         elif movement.direction == MovementDirection.OUT:
+            if balance.quantity_on_hand < movement.quantity:
+                raise InsufficientStockError(details={"on_hand": str(balance.quantity_on_hand), "requested": str(movement.quantity)})
             balance.quantity_on_hand = balance.quantity_on_hand - movement.quantity
         balance.last_movement = movement
         balance.updated_by = movement.created_by

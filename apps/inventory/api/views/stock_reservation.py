@@ -33,13 +33,13 @@ class StockReservationViewSet(InventoryBaseViewSet):
         return self.created(StockReservationSerializer(reservation).data)
 
     @action(detail=True, methods=["post"], url_path="release")
-    def release(self, request, pk=None):
+    def release(self, request, pk=None, **kwargs):
         reservation = self.get_object()
         result = ReservationService.release_reservation(reservation=reservation, actor=self.get_actor())
         return self.success(StockReservationSerializer(result).data)
 
     @action(detail=True, methods=["post"], url_path="expire")
-    def expire(self, request, pk=None):
+    def expire(self, request, pk=None, **kwargs):
         reservation = self.get_object()
         result = ReservationService.expire_reservation(reservation=reservation, actor=self.get_actor())
         return self.success(StockReservationSerializer(result).data)

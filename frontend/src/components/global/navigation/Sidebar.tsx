@@ -9,7 +9,10 @@ import {
     LuSettings,
     LuTruck,
     LuWarehouse,
-    LuUserPlus
+    LuUserPlus,
+    LuTags,
+    LuRuler,
+    LuSlidersHorizontal
 } from "react-icons/lu";
 import { useActiveTenant } from "@/contexts/tenants";
 import { useTenantSlug } from "@/hooks/tenants";
@@ -17,6 +20,7 @@ import { useCurrentUser } from "@/hooks/accounts/useCurrentUser";
 import { accountsPaths } from "@/constants/routes/accounts";
 import { warehousePaths } from "@/constants/routes/warehouse";
 import { tenantPaths } from "@/constants/routes/tenants";
+import { catalogPaths } from "@/constants/routes/catalog";
 import SidebarItem from "./SidebarItem";
 import SidebarGroup from "./SidebarGroup";
 
@@ -32,7 +36,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
 
     if (!user || !tenantSlug) return null;
 
-    // A user is an admin if they are a tenant owner, tenant admin, or platform staff
     const isPlatformStaff = user.is_staff;
 
     return (
@@ -56,7 +59,12 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                     </SidebarGroup>
 
                     <SidebarGroup label="Inventory">
-                        <SidebarItem label="Products" to={`/t/${tenantSlug}/catalog`} icon={LuPackage} />
+                        {/* Expanded Catalog Navigation */}
+                        <SidebarItem label="Products" to={catalogPaths.products(tenantSlug)} icon={LuPackage} />
+                        <SidebarItem label="Categories" to={catalogPaths.categories(tenantSlug)} icon={LuTags} />
+                        <SidebarItem label="Attributes" to={catalogPaths.productAttributes(tenantSlug)} icon={LuSlidersHorizontal} />
+                        <SidebarItem label="Units of Measure" to={catalogPaths.unitsOfMeasure(tenantSlug)} icon={LuRuler} />
+
                         <SidebarItem label="Warehouses" to={warehousePaths.warehouses(tenantSlug)} icon={LuWarehouse} />
                         <SidebarItem label="Suppliers" to={`/t/${tenantSlug}/suppliers`} icon={LuTruck} />
                     </SidebarGroup>

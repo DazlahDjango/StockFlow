@@ -16,9 +16,9 @@ class TransferService:
     @transaction.atomic
     def create_transfer(cls, *, tenant, source_warehouse, destination_warehouse, lines, note="", actor=None, metadata=None):
         InventoryAssertions.assert_warehouses_differ(source_warehouse, destination_warehouse)
-        transfer = StockTransfer.objects.for_tenant(tenant).create(tenant=tenant, source_warehouse=source_warehouse, destination_warehouse=destination_warehouse, status=TransferStatus.DRAFT, note=note, created_by=getattr(actor, "user_id", None))
+        transfer = StockTransfer.objects.for_tenant(tenant).create(tenant=tenant, source_warehouse=source_warehouse, destination_warehouse=destination_warehouse, status=TransferStatus.DRAFT, note=note, created_by_id=getattr(actor, "user_id", None))
         for line in lines:
-            StockTransferLine.objects.for_tenant(tenant).create(tenant=tenant, transfer=transfer, product=line["product"], quantity=line["quantity"], created_by=getattr(actor, "user_id", None))
+            StockTransferLine.objects.for_tenant(tenant).create(tenant=tenant, transfer=transfer, product=line["product"], quantity=line["quantity"], created_by_id=getattr(actor, "user_id", None))
         InventoryAudit.record_transfer(transfer=transfer, actor=actor, tenant=tenant, event_code="inventory.transfer_created", metadata=metadata)
         return transfer
 
@@ -30,7 +30,7 @@ class TransferService:
             raise TransferStateError(details={"status": transfer.status})
         before = transfer.status
         transfer.status = TransferStatus.APPROVED
-        transfer.updated_by = getattr(actor, "user_id", None)
+        transfer.updated_by_id = getattr(actor, "user_id", None)
         transfer.save(update_fields=["status", "updated_by", "updated_at"])
         InventoryAudit.record_transfer(transfer=transfer, actor=actor, tenant=transfer.tenant, event_code="inventory.transfer_approved", before={"status": before}, metadata=metadata)
         return transfer
@@ -49,7 +49,7 @@ class TransferService:
             LedgerService.post(MovementRequest(tenant=transfer.tenant, product=line.product, warehouse=transfer.destination_warehouse, movement_type=MovementType.TRANSFER_IN, quantity=line.quantity, reference_type=ReferenceType.TRANSFER, reference_id=str(transfer.pk), idempotency_key=f"{idempotency_key}:{index}:in", actor=actor, metadata={"audit_event": "inventory.transfer_in", **(metadata or {})}))
         transfer.status = TransferStatus.COMPLETED
         transfer.completed_at = timezone.now()
-        transfer.updated_by = getattr(actor, "user_id", None)
+        transfer.updated_by_id = getattr(actor, "user_id", None)
         transfer.save(update_fields=["status", "completed_at", "updated_by", "updated_at"])
         InventoryAudit.record_transfer(transfer=transfer, actor=actor, tenant=transfer.tenant, event_code="inventory.transfer_completed", metadata=metadata)
         return transfer
@@ -62,7 +62,7 @@ class TransferService:
             raise TransferStateError(details={"status": transfer.status})
         before = transfer.status
         transfer.status = TransferStatus.CANCELLED
-        transfer.updated_by = getattr(actor, "user_id", None)
+        transfer.updated_by_id = getattr(actor, "user_id", None)
         transfer.save(update_fields=["status", "updated_by", "updated_at"])
         InventoryAudit.record_transfer(transfer=transfer, actor=actor, tenant=transfer.tenant, event_code="inventory.transfer_cancelled", before={"status": before}, metadata=metadata)
         return transfer

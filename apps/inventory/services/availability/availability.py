@@ -3,7 +3,7 @@ from decimal import Decimal
 from django.db.models import Sum
 
 from apps.inventory.constants import ReservationStatus, TransferStatus
-from apps.inventory.models import StockBalance, StockReservation, StockTransfer, StockTransferLine
+from apps.inventory.models import StockBalance, StockTransfer, StockTransferLine
 
 __all__ = ["AvailabilityService", "AvailabilitySnapshot"]
 
@@ -25,12 +25,11 @@ class AvailabilityService:
     @classmethod
     def snapshot(cls, *, tenant, product, warehouse=None):
         balances = StockBalance.objects.for_tenant(tenant).active().for_product(product)
-        reservations = StockReservation.objects.for_tenant(tenant).active_reservations().for_product(product)
         if warehouse is not None:
             balances = balances.for_warehouse(warehouse)
-            reservations = reservations.filter(warehouse=warehouse)
-        on_hand = balances.aggregate(total=Sum("quantity_on_hand"))["total"] or Decimal("0")
-        reserved = reservations.aggregate(total=Sum("quantity"))["total"] or Decimal("0")
+        totals = balances.aggregate(on_hand=Sum("quantity_on_hand"), reserved=Sum("quantity_reserved"))
+        on_hand = totals["on_hand"] or Decimal("0")
+        reserved = totals["reserved"] or Decimal("0")
         available = on_hand - reserved
         if available < 0:
             available = Decimal("0")

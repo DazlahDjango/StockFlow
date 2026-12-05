@@ -9,11 +9,9 @@ import { useTenantSlug } from "@/hooks/tenants";
 import { tenantRoutes } from "./tenants.routes";
 import { accountsPrivateRoutes } from "./accounts.routes";
 import { warehouseRoutes } from "./warehouse.routes";
+import { catalogRoutes } from "./catalog.routes"; // <-- Imported here
 import { useCurrentUser } from "@/hooks/accounts/useCurrentUser";
 
-/**
- * Guard to ensure the user is authenticated before rendering private routes.
- */
 export const PrivateRouteGuard = () => {
     const { isAuthenticated, authScope, authInitialized, tenantSlug: authenticatedTenantSlug } = useCurrentUser();
     const tenantSlug = useTenantSlug();
@@ -65,8 +63,17 @@ export const privateAppRoutes: RouteObject[] = [
         children: [{ element: <TenantScopedLayout />, children: accountsPrivateRoutes }],
     },
     {
-        path: "/t/:tenant_slug",
+        // Fixed from :tenant_slug to :tenantSlug to match the hooks
+        path: "/t/:tenantSlug",
         element: <PrivateRouteGuard />,
-        children: [{ element: <TenantScopedLayout />, children: warehouseRoutes }],
+        children: [
+            {
+                element: <TenantScopedLayout />,
+                children: [
+                    ...warehouseRoutes, // <-- Mounted Warehouse
+                    ...catalogRoutes    // <-- Mounted Catalog
+                ]
+            }
+        ],
     },
 ];

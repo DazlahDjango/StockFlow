@@ -1,0 +1,55 @@
+.cat-page-container {
+    padding: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.cat-page-narrow {
+    max-width: 800px;
+}
+
+.cat-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cat-modal-wrapper {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(16, 11, 26, 0.8);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.cat-modal {
+    background-color: var(--sf-surface-elevated);
+    border: 1px solid var(--sf-border);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 24px;
+}
+
+.cat-modal-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--sf-text);
+    margin-bottom: 24px;
+}
+
+.cat-p-6 {
+    padding: 24px;
+}
+
+.cat-mb-6 {
+    margin-bottom: 24px;
+}

@@ -3,6 +3,7 @@ from rest_framework.exceptions import APIException, PermissionDenied, Validation
 from rest_framework.response import Response
 from rest_framework.views import exception_handler as drf_exception_handler
 
+from apps.accounts.exceptions import AccountError
 from apps.common.exceptions import ConflictError, ConcurrencyError, DomainError, InsufficientStock, InvalidStateTransition, PermissionDeniedError, ResourceNotFound, TenantContextMissing, TenantMismatch
 from apps.inventory.exceptions import AdjustmentAlreadyPostedError, AdjustmentNotFoundError, AdjustmentStateError, BalanceConcurrencyError, BalanceNotFoundError, CountAlreadyPostedError, CountNotFoundError, CountStateError, IdempotencyConflictError, InsufficientAvailableStockError, InsufficientStockError, InventoryPermissionDenied, InventoryTenantMismatch, MovementImmutableError, MovementReferenceError, MovementTypeDirectionMismatchError, ReasonInactiveError, ReasonMovementTypeMismatchError, ReasonNotFoundError, ReconciliationDriftError, ReferenceAlreadyClaimedError, ReferenceNotFoundError, ReservationExistsError, ReservationExpiredError, ReservationInactiveError, ReservationNotFoundError, TransferNotFoundError, TransferSameWarehouseError, TransferStateError
 
@@ -69,11 +70,13 @@ def _payload(exc, status_code, code):
 
 
 def inventory_exception_handler(exc, context):
+    if isinstance(exc, AccountError):
+        return Response(_payload(exc, exc.status_code, exc.code), status=exc.status_code)
     if isinstance(exc, DomainError):
         status_code, code = _status_and_code(exc)
         return Response(_payload(exc, status_code, code), status=status_code)
     if isinstance(exc, PermissionDenied):
-        return Response({"success": False, "error": {"code": getattr(exc, "code", "permission_denied"), "message": str(exc.detail), "details": {}}, "status_code": status.HTTP_403_FORBIDDEN}, status=status.HTTP_403_FORBIDDEN)
+        return Response({"success": False, "error": {"code": exc.get_codes(), "message": str(exc.detail), "details": {}}, "status_code": status.HTTP_403_FORBIDDEN}, status=status.HTTP_403_FORBIDDEN)
     if isinstance(exc, ValidationError):
         return Response({"success": False, "error": {"code": "validation_error", "message": "Validation failed.", "details": exc.detail}, "status_code": status.HTTP_400_BAD_REQUEST}, status=status.HTTP_400_BAD_REQUEST)
     return drf_exception_handler(exc, context)

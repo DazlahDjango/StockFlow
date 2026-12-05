@@ -20,7 +20,7 @@ class StockBalanceViewSet(InventoryReadOnlyViewSet):
     required_inventory_permissions = frozenset({"inventory.stock_balance.view"})
 
     @action(detail=False, methods=["get"], url_path="availability")
-    def availability(self, request):
+    def availability(self, request, *args, **kwargs):
         product = request.query_params.get("product")
         warehouse = request.query_params.get("warehouse")
         if product is None:

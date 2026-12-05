@@ -16,9 +16,9 @@ class AdjustmentService:
     @transaction.atomic
     def create_adjustment(cls, *, tenant, warehouse, reason, lines, note="", actor=None, metadata=None):
         InventoryAssertions.assert_reason_active(reason)
-        adjustment = StockAdjustment.objects.for_tenant(tenant).create(tenant=tenant, warehouse=warehouse, reason=reason, status=AdjustmentStatus.DRAFT, note=note, created_by=getattr(actor, "user_id", None))
+        adjustment = StockAdjustment.objects.for_tenant(tenant).create(tenant=tenant, warehouse=warehouse, reason=reason, status=AdjustmentStatus.DRAFT, note=note, created_by_id=getattr(actor, "user_id", None))
         for line in lines:
-            StockAdjustmentLine.objects.for_tenant(tenant).create(tenant=tenant, adjustment=adjustment, product=line["product"], quantity=line["quantity"], book_quantity=line.get("book_quantity", 0), created_by=getattr(actor, "user_id", None))
+            StockAdjustmentLine.objects.for_tenant(tenant).create(tenant=tenant, adjustment=adjustment, product=line["product"], quantity=line["quantity"], book_quantity=line.get("book_quantity", 0), created_by_id=getattr(actor, "user_id", None))
         InventoryAudit.record_adjustment(adjustment=adjustment, actor=actor, tenant=tenant, event_code="inventory.adjustment_created", metadata=metadata)
         return adjustment
 
@@ -30,7 +30,7 @@ class AdjustmentService:
             raise AdjustmentStateError(details={"status": adjustment.status})
         before = adjustment.status
         adjustment.status = AdjustmentStatus.APPROVED
-        adjustment.updated_by = getattr(actor, "user_id", None)
+        adjustment.updated_by_id = getattr(actor, "user_id", None)
         adjustment.save(update_fields=["status", "updated_by", "updated_at"])
         InventoryAudit.record_adjustment(adjustment=adjustment, actor=actor, tenant=adjustment.tenant, event_code="inventory.adjustment_approved", before={"status": before}, metadata=metadata)
         return adjustment
@@ -43,7 +43,7 @@ class AdjustmentService:
             raise AdjustmentStateError(details={"status": adjustment.status})
         before = adjustment.status
         adjustment.status = AdjustmentStatus.REJECTED
-        adjustment.updated_by = getattr(actor, "user_id", None)
+        adjustment.updated_by_id = getattr(actor, "user_id", None)
         adjustment.save(update_fields=["status", "updated_by", "updated_at"])
         InventoryAudit.record_adjustment(adjustment=adjustment, actor=actor, tenant=adjustment.tenant, event_code="inventory.adjustment_rejected", before={"status": before}, metadata=metadata)
         return adjustment
@@ -68,7 +68,7 @@ class AdjustmentService:
             line.save(update_fields=["applied_movement", "updated_at"])
         adjustment.status = AdjustmentStatus.POSTED
         adjustment.posted_at = timezone.now()
-        adjustment.updated_by = getattr(actor, "user_id", None)
+        adjustment.updated_by_id = getattr(actor, "user_id", None)
         adjustment.save(update_fields=["status", "posted_at", "updated_by", "updated_at"])
         InventoryAudit.record_adjustment(adjustment=adjustment, actor=actor, tenant=adjustment.tenant, event_code="inventory.adjustment_posted", metadata=metadata)
         return adjustment

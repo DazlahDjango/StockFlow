@@ -30,7 +30,7 @@ class BelongsToActiveTenant(InventoryBasePermission):
 
 class TenantScopedObjectMixin:
     def filter_by_tenant(self, queryset, request):
-        actor = self.resolve_actor(request)
+        actor = self.get_actor()
         if actor is None or not actor.is_authenticated:
             return queryset.none()
         return queryset.for_tenant(actor.tenant_id)
