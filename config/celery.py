@@ -13,9 +13,26 @@ from apps.inventory.celery import BEAT_SCHEDULE as INVENTORY_BEAT_SCHEDULE
 from apps.inventory.celery import TASK_ROUTES as INVENTORY_TASK_ROUTES
 from apps.catalog.celery import BEAT_SCHEDULE as CATALOG_BEAT_SCHEDULE
 from apps.catalog.celery import TASK_ROUTES as CATALOG_TASK_ROUTES
+from apps.procurement.celery import BEAT_SCHEDULE as PROCUREMENT_BEAT_SCHEDULE
+from apps.procurement.celery import TASK_ROUTES as PROCUREMENT_TASK_ROUTES
+from apps.suppliers.celery import BEAT_SCHEDULE as SUPPLIERS_BEAT_SCHEDULE
+from apps.suppliers.celery import TASK_ROUTES as SUPPLIERS_TASK_ROUTES
 
 existing_beat = getattr(app.conf, "beat_schedule", None) or {}
-app.conf.beat_schedule = {**existing_beat, **TENANTS_BEAT_SCHEDULE, **INVENTORY_BEAT_SCHEDULE, **CATALOG_BEAT_SCHEDULE}
+app.conf.beat_schedule = {
+    **existing_beat,
+    **TENANTS_BEAT_SCHEDULE,
+    **INVENTORY_BEAT_SCHEDULE,
+    **CATALOG_BEAT_SCHEDULE,
+    **PROCUREMENT_BEAT_SCHEDULE,
+    **SUPPLIERS_BEAT_SCHEDULE,
+}
 
 existing_routes = getattr(app.conf, "task_routes", None) or {}
-app.conf.task_routes = {**existing_routes, **INVENTORY_TASK_ROUTES, **CATALOG_TASK_ROUTES}
+app.conf.task_routes = {
+    **existing_routes,
+    **INVENTORY_TASK_ROUTES,
+    **CATALOG_TASK_ROUTES,
+    **PROCUREMENT_TASK_ROUTES,
+    **SUPPLIERS_TASK_ROUTES,
+}

@@ -1,3 +1,5 @@
+# apps/common/api/exception_handler.py
+
 from rest_framework import status
 from rest_framework.exceptions import APIException, ValidationError as DRFValidationError
 from rest_framework.response import Response

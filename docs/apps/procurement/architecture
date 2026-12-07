@@ -1,0 +1,211 @@
+apps/procurement/
+├── __init__.py
+├── apps.py
+├── admin.py
+├── constants.py
+├── exceptions.py
+├── signals.py
+├── validators.py
+├── urls.py
+│
+├── models/
+│   ├── __init__.py
+│   ├── purchase_order.py
+│   ├── purchase_order_line.py
+│   ├── purchase_request.py
+│   ├── purchase_request_line.py
+│   ├── approval.py
+│   ├── goods_receipt.py
+│   ├── goods_receipt_line.py
+│   ├── supplier_order_reference.py
+│   └── sequence.py
+│
+├── querysets/
+│   ├── __init__.py
+│   ├── base.py
+│   ├── purchase_order.py
+│   ├── purchase_order_line.py
+│   ├── purchase_request.py
+│   ├── purchase_request_line.py
+│   ├── approval.py
+│   ├── goods_receipt.py
+│   ├── goods_receipt_line.py
+│   └── sequence.py
+│
+├── managers/
+│   ├── __init__.py
+│   ├── base.py
+│   ├── purchase_order.py
+│   ├── purchase_order_line.py
+│   ├── purchase_request.py
+│   ├── purchase_request_line.py
+│   ├── approval.py
+│   ├── goods_receipt.py
+│   ├── goods_receipt_line.py
+│   └── sequence.py
+│
+├── services/
+│   ├── __init__.py
+│   ├── purchase_request/
+│   │   ├── __init__.py
+│   │   ├── create.py
+│   │   ├── update.py
+│   │   ├── submit.py
+│   │   ├── cancel.py
+│   │   └── query.py
+│   ├── purchase_order/
+│   │   ├── __init__.py
+│   │   ├── create.py
+│   │   ├── update.py
+│   │   ├── submit.py
+│   │   ├── approve.py
+│   │   ├── reject.py
+│   │   ├── cancel.py
+│   │   ├── close.py
+│   │   └── query.py
+│   ├── goods_receipt/
+│   │   ├── __init__.py
+│   │   ├── create.py
+│   │   ├── update.py
+│   │   ├── post.py
+│   │   ├── cancel.py
+│   │   ├── reverse.py
+│   │   └── query.py
+│   ├── approval/
+│   │   ├── __init__.py
+│   │   ├── workflow.py
+│   │   ├── transition.py
+│   │   └── policy.py
+│   ├── reconciliation/
+│   │   ├── __init__.py
+│   │   ├── outstanding.py
+│   │   ├── receipt_balance.py
+│   │   └── order_status.py
+│   ├── sequence/
+│   │   ├── __init__.py
+│   │   └── generator.py
+│   └── integration/
+│       ├── __init__.py
+│       ├── inventory_posting.py
+│       ├── catalog_lookup.py
+│       ├── warehouse_lookup.py
+│       └── supplier_lookup.py
+│
+├── access/
+│   ├── __init__.py
+│   ├── policies.py
+│   ├── assertions.py
+│   ├── actor.py
+│   └── registry.py
+│
+├── middleware/
+│   ├── __init__.py
+│   └── procurement_context.py
+│
+├── api/
+│   ├── __init__.py
+│   └── v1/
+│       ├── __init__.py
+│       ├── serializers/
+│       │   ├── __init__.py
+│       │   ├── purchase_request.py
+│       │   ├── purchase_request_line.py
+│       │   ├── purchase_order.py
+│       │   ├── purchase_order_line.py
+│       │   ├── approval.py
+│       │   ├── goods_receipt.py
+│       │   ├── goods_receipt_line.py
+│       │   └── sequence.py
+│       ├── permissions/
+│       │   ├── __init__.py
+│       │   ├── base.py
+│       │   ├── purchase_request.py
+│       │   ├── purchase_order.py
+│       │   ├── approval.py
+│       │   ├── goods_receipt.py
+│       │   └── ownership.py
+│       ├── views/
+│       │   ├── __init__.py
+│       │   ├── purchase_request.py
+│       │   ├── purchase_order.py
+│       │   ├── approval.py
+│       │   ├── goods_receipt.py
+│       │   └── sequence.py
+│       ├── filters/
+│       │   ├── __init__.py
+│       │   ├── purchase_request.py
+│       │   ├── purchase_order.py
+│       │   ├── approval.py
+│       │   └── goods_receipt.py
+│       ├── pagination.py
+│       ├── throttles.py
+│       └── urls.py
+│
+├── tasks/
+│   ├── __init__.py
+│   ├── outstanding_recalc.py
+│   ├── approval_reminders.py
+│   ├── receipt_reconciliation.py
+│   └── cleanup.py
+│
+├── consumers/
+│   ├── __init__.py
+│   ├── routing.py
+│   └── notifications.py
+│
+└── tests/
+    ├── __init__.py
+    ├── factories/
+    │   ├── __init__.py
+    │   ├── purchase_request.py
+    │   ├── purchase_order.py
+    │   ├── approval.py
+    │   ├── goods_receipt.py
+    │   └── sequence.py
+    ├── unit/
+    │   ├── __init__.py
+    │   ├── models/
+    │   │   ├── __init__.py
+    │   │   ├── test_purchase_order.py
+    │   │   ├── test_purchase_order_line.py
+    │   │   ├── test_purchase_request.py
+    │   │   ├── test_purchase_request_line.py
+    │   │   ├── test_approval.py
+    │   │   ├── test_goods_receipt.py
+    │   │   ├── test_goods_receipt_line.py
+    │   │   └── test_sequence.py
+    │   └── services/
+    │       ├── __init__.py
+    │       ├── test_purchase_request_services.py
+    │       ├── test_purchase_order_services.py
+    │       ├── test_goods_receipt_services.py
+    │       ├── test_approval_services.py
+    │       ├── test_reconciliation_services.py
+    │       └── test_sequence_services.py
+    ├── api/
+    │   ├── __init__.py
+    │   ├── test_purchase_request_api.py
+    │   ├── test_purchase_order_api.py
+    │   ├── test_approval_api.py
+    │   ├── test_goods_receipt_api.py
+    │   └── test_sequence_api.py
+    ├── integration/
+    │   ├── __init__.py
+    │   ├── test_inventory_posting.py
+    │   ├── test_catalog_lookup.py
+    │   ├── test_warehouse_lookup.py
+    │   └── test_supplier_lookup.py
+    ├── concurrency/
+    │   ├── __init__.py
+    │   ├── test_outstanding_quantity_locking.py
+    │   ├── test_receipt_reconciliation_locking.py
+    │   └── test_approval_transition_races.py
+    └── isolation/
+        ├── __init__.py
+        ├── test_cross_tenant_reads.py
+        ├── test_cross_tenant_writes.py
+        ├── test_tenant_context_fail_closed.py
+        ├── test_receipt_posting_isolation.py
+        ├── test_approval_isolation.py
+        └── test_end_to_end_workflows.py
+        

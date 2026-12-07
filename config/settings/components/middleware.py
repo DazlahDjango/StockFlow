@@ -1,4 +1,3 @@
-
 """
 Django middleware configuration.
 """
@@ -31,4 +30,6 @@ MIDDLEWARE = [
     "apps.accounts.middleware.LoginAttemptMiddleware",
     "apps.tenants.middleware.TenantCleanupMiddleware",
     "apps.inventory.middleware.WarehouseScopeMiddleware",
+    "apps.procurement.middleware.procurement_context.ProcurementContextMiddleware",
+    "apps.sales.middleware.SalesContextMiddleware",
 ]

@@ -1,0 +1,295 @@
+apps/sales/
+├── __init__.py
+├── apps.py
+├── admin.py
+├── constants.py
+├── exceptions.py
+├── signals.py
+├── validators.py
+├── urls.py
+│
+├── models/
+│   ├── __init__.py
+│   ├── sales_order.py
+│   ├── sales_order_line.py
+│   ├── sales_order_status.py
+│   ├── reservation.py
+│   ├── fulfilment.py
+│   ├── dispatch.py
+│   ├── cancellation.py
+│   ├── return_order.py
+│   ├── return_order_line.py
+│   ├── return_reason.py
+│   ├── customer.py
+│   ├── customer_contact.py
+│   ├── sales_policy.py
+│   ├── sales_sequence.py
+│   └── sales_note.py
+│
+├── querysets/
+│   ├── __init__.py
+│   ├── base.py
+│   ├── sales_order.py
+│   ├── sales_order_line.py
+│   ├── reservation.py
+│   ├── fulfilment.py
+│   ├── dispatch.py
+│   ├── cancellation.py
+│   ├── return_order.py
+│   ├── return_order_line.py
+│   ├── customer.py
+│   ├── customer_contact.py
+│   └── sales_policy.py
+│
+├── managers/
+│   ├── __init__.py
+│   ├── base.py
+│   ├── sales_order.py
+│   ├── sales_order_line.py
+│   ├── reservation.py
+│   ├── fulfilment.py
+│   ├── dispatch.py
+│   ├── cancellation.py
+│   ├── return_order.py
+│   ├── return_order_line.py
+│   ├── customer.py
+│   ├── customer_contact.py
+│   └── sales_policy.py
+│
+├── services/
+│   ├── __init__.py
+│   ├── order/
+│   │   ├── __init__.py
+│   │   ├── order_creation.py
+│   │   ├── order_line_management.py
+│   │   ├── order_confirmation.py
+│   │   ├── order_approval.py
+│   │   ├── order_cancellation.py
+│   │   ├── order_status_transition.py
+│   │   └── order_sequence.py
+│   ├── availability/
+│   │   ├── __init__.py
+│   │   ├── availability_checker.py
+│   │   ├── availability_query.py
+│   │   └── availability_policy.py
+│   ├── reservation/
+│   │   ├── __init__.py
+│   │   ├── reservation_creation.py
+│   │   ├── reservation_release.py
+│   │   ├── reservation_expiry.py
+│   │   └── reservation_policy.py
+│   ├── fulfilment/
+│   │   ├── __init__.py
+│   │   ├── picking.py
+│   │   ├── packing.py
+│   │   ├── dispatch.py
+│   │   ├── fulfilment_state.py
+│   │   └── fulfilment_reversal.py
+│   ├── return/
+│   │   ├── __init__.py
+│   │   ├── return_request.py
+│   │   ├── return_approval.py
+│   │   ├── return_receipt.py
+│   │   ├── return_reversal.py
+│   │   └── return_reason.py
+│   ├── customer/
+│   │   ├── __init__.py
+│   │   ├── customer_management.py
+│   │   ├── customer_contact.py
+│   │   └── customer_validation.py
+│   ├── sales_audit/
+│   │   ├── __init__.py
+│   │   └── sales_audit.py              # thin adapter over common audit
+│   └── integration/
+│       ├── __init__.py
+│       ├── inventory_issue.py          # calls inventory public service — no direct model writes
+│       ├── inventory_availability.py   # calls inventory query interface
+│       ├── catalog_lookup.py           # calls catalog public interface
+│       └── warehouse_scope.py          # warehouse-scoped access checks
+│
+├── access/
+│   ├── __init__.py
+│   ├── policies.py
+│   ├── assertions.py
+│   ├── actor.py
+│   ├── registry.py
+│   └── scoping.py
+│
+├── middleware/
+│   ├── __init__.py
+│   └── sales_context.py
+│
+├── api/
+│   ├── __init__.py
+│   └── v1/
+│       ├── __init__.py
+│       ├── serializers/
+│       │   ├── __init__.py
+│       │   ├── sales_order.py
+│       │   ├── sales_order_line.py
+│       │   ├── reservation.py
+│       │   ├── fulfilment.py
+│       │   ├── dispatch.py
+│       │   ├── cancellation.py
+│       │   ├── return_order.py
+│       │   ├── return_order_line.py
+│       │   ├── return_reason.py
+│       │   ├── customer.py
+│       │   ├── customer_contact.py
+│       │   ├── sales_policy.py
+│       │   └── sales_note.py
+│       ├── permissions/
+│       │   ├── __init__.py
+│       │   ├── base.py
+│       │   ├── role.py
+│       │   ├── tenant.py
+│       │   ├── order.py
+│       │   ├── reservation.py
+│       │   ├── fulfilment.py
+│       │   ├── dispatch.py
+│       │   ├── return_order.py
+│       │   └── ownership.py
+│       ├── views/
+│       │   ├── __init__.py
+│       │   ├── sales_order.py
+│       │   ├── sales_order_line.py
+│       │   ├── order_confirmation.py
+│       │   ├── order_approval.py
+│       │   ├── order_cancellation.py
+│       │   ├── reservation.py
+│       │   ├── availability.py
+│       │   ├── fulfilment.py
+│       │   ├── dispatch.py
+│       │   ├── return_order.py
+│       │   ├── return_reason.py
+│       │   ├── customer.py
+│       │   ├── customer_contact.py
+│       │   ├── sales_policy.py
+│       │   └── sales_note.py
+│       ├── filters/
+│       │   ├── __init__.py
+│       │   ├── sales_order.py
+│       │   ├── reservation.py
+│       │   ├── fulfilment.py
+│       │   ├── dispatch.py
+│       │   ├── return_order.py
+│       │   └── customer.py
+│       ├── pagination.py
+│       ├── throttles.py
+│       └── urls.py
+│
+├── selectors/
+│   ├── __init__.py
+│   ├── base.py
+│   ├── sales_order.py
+│   ├── reservation.py
+│   ├── fulfilment.py
+│   ├── dispatch.py
+│   ├── return_order.py
+│   ├── customer.py
+│   └── reporting_reads.py              # read-only projections for reporting app
+│
+├── tasks/
+│   ├── __init__.py
+│   ├── reservation_expiry.py           # tenant-explicit Celery task (§8.7)
+│   ├── order_fulfilment.py
+│   ├── order_notifications.py
+│   ├── return_processing.py
+│   └── cleanup.py
+│
+├── management/
+│   └── commands/
+│       ├── __init__.py
+│       ├── expire_reservations.py
+│       ├── reconcile_order_state.py
+│       └── sales_audit_retention.py
+│
+└── tests/
+    ├── __init__.py
+    ├── factories/
+    │   ├── __init__.py
+    │   ├── sales_order.py
+    │   ├── sales_order_line.py
+    │   ├── reservation.py
+    │   ├── fulfilment.py
+    │   ├── dispatch.py
+    │   ├── return_order.py
+    │   ├── customer.py
+    │   └── sales_policy.py
+    ├── unit/
+    │   ├── __init__.py
+    │   ├── test_sales_order_models.py
+    │   ├── test_sales_order_querysets.py
+    │   ├── test_reservation.py
+    │   ├── test_fulfilment.py
+    │   ├── test_dispatch.py
+    │   ├── test_return_order.py
+    │   ├── test_customer.py
+    │   └── test_sales_policy.py
+    ├── services/
+    │   ├── __init__.py
+    │   ├── test_order_creation.py
+    │   ├── test_order_confirmation.py
+    │   ├── test_order_approval.py
+    │   ├── test_order_cancellation.py
+    │   ├── test_availability.py
+    │   ├── test_reservation_creation.py
+    │   ├── test_reservation_expiry.py
+    │   ├── test_reservation_release.py
+    │   ├── test_fulfilment.py
+    │   ├── test_dispatch.py
+    │   ├── test_return_request.py
+    │   ├── test_return_approval.py
+    │   ├── test_return_receipt.py
+    │   ├── test_return_reversal.py
+    │   ├── test_customer_management.py
+    │   ├── test_inventory_integration.py
+    │   └── test_audit_integration.py
+    ├── api/
+    │   ├── __init__.py
+    │   ├── test_sales_order_views.py
+    │   ├── test_sales_order_line_views.py
+    │   ├── test_order_confirmation_views.py
+    │   ├── test_order_approval_views.py
+    │   ├── test_order_cancellation_views.py
+    │   ├── test_reservation_views.py
+    │   ├── test_availability_views.py
+    │   ├── test_fulfilment_views.py
+    │   ├── test_dispatch_views.py
+    │   ├── test_return_order_views.py
+    │   ├── test_customer_views.py
+    │   ├── test_customer_contact_views.py
+    │   ├── test_sales_policy_views.py
+    │   ├── test_sales_note_views.py
+    │   ├── test_permissions.py
+    │   └── test_throttles.py
+    ├── isolation/
+    │   ├── __init__.py
+    │   ├── test_sales_tenant_isolation.py
+    │   ├── test_reservation_isolation.py
+    │   ├── test_fulfilment_isolation.py
+    │   ├── test_dispatch_isolation.py
+    │   ├── test_return_order_isolation.py
+    │   ├── test_customer_isolation.py
+    │   ├── test_cross_tenant_reads.py
+    │   ├── test_cross_tenant_writes.py
+    │   ├── test_url_manipulation.py
+    │   ├── test_ignored_tenant_headers.py
+    │   └── test_background_task_isolation.py
+    ├── concurrency/
+    │   ├── __init__.py
+    │   ├── test_reservation_concurrency.py
+    │   ├── test_availability_concurrency.py
+    │   ├── test_dispatch_concurrency.py
+    │   └── test_return_concurrency.py
+    ├── integration/
+    │   ├── __init__.py
+    │   ├── test_purchase_to_sales_flow.py
+    │   ├── test_sales_to_dispatch_flow.py
+    │   ├── test_return_to_stock_flow.py
+    │   └── test_availability_to_issue_flow.py
+    └── tasks/
+        ├── __init__.py
+        ├── test_reservation_expiry_task.py
+        ├── test_order_fulfilment_task.py
+        └── test_cleanup_tasks.py

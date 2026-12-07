@@ -1,0 +1,198 @@
+apps/suppliers/
+├── __init__.py
+├── apps.py
+├── admin.py
+├── constants.py                  # statuses, enums, max lengths, error codes
+├── exceptions.py                 # domain-specific exceptions (SupplierBlocked, DuplicateSupplierCode, ...)
+├── signals.py                    # audit hooks, status-transition signals (minimal)
+├── validators.py                 # code format, phone, email, tax-id formats
+├── urls.py                       # app-level url include (v1)
+│
+├── models/
+│   ├── __init__.py
+│   ├── supplier.py               # Supplier (TenantScopedModel): identity, code, status, legal info
+│   ├── supplier_contact.py       # SupplierContact: name, email, phone, role, primary flag
+│   ├── supplier_address.py       # SupplierAddress: billing/shipping addresses, country/region
+│   ├── supplier_document.py      # SupplierDocument: contract/tax/cert files + metadata
+│   ├── supplier_category.py      # SupplierCategory: optional classification for procurement
+│   ├── supplier_bank_account.py  # SupplierBankAccount: payout info (tenant-scoped, restricted read)
+│   └── supplier_note.py          # SupplierNote: internal notes with actor + timestamp
+│
+├── querysets/
+│   ├── __init__.py
+│   ├── base.py                   # TenantScopedQuerySet helpers (for_tenant, active, archived, search)
+│   ├── supplier.py
+│   ├── supplier_contact.py
+│   ├── supplier_address.py
+│   ├── supplier_document.py
+│   ├── supplier_category.py
+│   ├── supplier_bank_account.py
+│   └── supplier_note.py
+│
+├── managers/
+│   ├── __init__.py
+│   ├── base.py
+│   ├── supplier.py
+│   ├── supplier_contact.py
+│   ├── supplier_address.py
+│   ├── supplier_document.py
+│   ├── supplier_category.py
+│   ├── supplier_bank_account.py
+│   └── supplier_note.py
+│
+├── services/
+│   ├── __init__.py
+│   ├── supplier/
+│   │   ├── __init__.py
+│   │   ├── create.py             # create_supplier (assert membership, normalize, dedupe)
+│   │   ├── update.py             # update_supplier (diff + audit before/after)
+│   │   ├── status.py             # activate/deactivate/block/archive lifecycle
+│   │   ├── archive.py            # soft-delete + reference integrity checks
+│   │   └── query.py              # public read interface for procurement/reporting
+│   ├── contact/
+│   │   ├── __init__.py
+│   │   ├── create.py
+│   │   ├── update.py
+│   │   ├── delete.py
+│   │   └── primary.py            # set primary contact (single-primary invariant)
+│   ├── address/
+│   │   ├── __init__.py
+│   │   ├── create.py
+│   │   ├── update.py
+│   │   └── delete.py
+│   ├── document/
+│   │   ├── __init__.py
+│   │   ├── upload.py             # storage upload + virus/metadata validation hook
+│   │   ├── replace.py
+│   │   ├── delete.py
+│   │   └── access.py             # signed URL / download authorization
+│   ├── category/
+│   │   ├── __init__.py
+│   │   ├── create.py
+│   │   ├── update.py
+│   │   ├── delete.py
+│   │   └── query.py
+│   ├── bank_account/
+│   │   ├── __init__.py
+│   │   ├── create.py
+│   │   ├── update.py
+│   │   ├── delete.py
+│   │   └── query.py              # masked read for finance roles
+│   ├── note/
+│   │   ├── __init__.py
+│   │   ├── create.py
+│   │   ├── update.py
+│   │   ├── delete.py
+│   │   └── query.py
+│   └── audit/
+│       ├── __init__.py
+│       └── supplier_audit.py     # thin adapter over common audit service
+│
+├── access/
+│   ├── __init__.py
+│   ├── policies.py               # high-level policy decisions (can_view_supplier, can_edit_bank_info, ...)
+│   ├── assertions.py             # tenant-access assertions used by services
+│   ├── actor.py                  # resolves actor (user vs system) for audit + authz
+│   └── registry.py               # action → required permission mapping
+│
+├── api/
+│   ├── __init__.py
+│   └── v1/
+│       ├── __init__.py
+│       ├── serializers/
+│       │   ├── __init__.py
+│       │   ├── supplier.py
+│       │   ├── supplier_contact.py
+│       │   ├── supplier_address.py
+│       │   ├── supplier_document.py
+│       │   ├── supplier_category.py
+│       │   ├── supplier_bank_account.py      # masked output serializer
+│       │   ├── supplier_note.py
+│       │   └── supplier_summary.py           # lightweight list/lookup serializer for procurement
+│       ├── permissions/
+│       │   ├── __init__.py
+│       │   ├── base.py
+│       │   ├── supplier.py
+│       │   └── bank_account.py               # extra-restricted finance-only
+│       ├── filters/
+│       │   ├── __init__.py
+│       │   ├── supplier.py
+│       │   ├── supplier_contact.py
+│       │   └── supplier_document.py
+│       ├── views/
+│       │   ├── __init__.py
+│       │   ├── supplier.py
+│       │   ├── supplier_contact.py
+│       │   ├── supplier_address.py
+│       │   ├── supplier_document.py
+│       │   ├── supplier_category.py
+│       │   ├── supplier_bank_account.py
+│       │   ├── supplier_note.py
+│       │   └── supplier_lookup.py            # read-only lookup for procurement & sales
+│       ├── pagination.py
+│       ├── throttles.py
+│       └── urls.py
+│
+├── tasks/
+│   ├── __init__.py
+│   ├── document_scan.py          # async virus/metadata scan
+│   ├── document_cleanup.py       # orphan storage cleanup
+│   ├── supplier_archive_cleanup.py
+│   └── audit_retention.py        # supplier audit retention policy
+│
+├── storage/
+│   ├── __init__.py
+│   ├── paths.py                  # tenant-scoped storage path builders (suppliers/{tenant}/...)
+│   └── validators.py             # file-type/size/MIME guards
+│
+├── tests/
+│   ├── __init__.py
+│   ├── conftest.py
+│   ├── factories.py
+│   ├── unit/
+│   │   ├── __init__.py
+│   │   ├── test_supplier_model.py
+│   │   ├── test_supplier_contact_model.py
+│   │   ├── test_supplier_document_model.py
+│   │   ├── test_supplier_address_model.py
+│   │   ├── test_supplier_bank_account_model.py
+│   │   ├── test_supplier_category_model.py
+│   │   └── test_supplier_note_model.py
+│   ├── services/
+│   │   ├── __init__.py
+│   │   ├── test_supplier_services.py
+│   │   ├── test_contact_services.py
+│   │   ├── test_address_services.py
+│   │   ├── test_document_services.py
+│   │   ├── test_bank_account_services.py
+│   │   ├── test_category_services.py
+│   │   └── test_note_services.py
+│   ├── api/
+│   │   ├── __init__.py
+│   │   ├── test_supplier_endpoints.py
+│   │   ├── test_contact_endpoints.py
+│   │   ├── test_address_endpoints.py
+│   │   ├── test_document_endpoints.py
+│   │   ├── test_bank_account_endpoints.py
+│   │   ├── test_category_endpoints.py
+│   │   ├── test_note_endpoints.py
+│   │   └── test_lookup_endpoints.py
+│   ├── isolation/                # release-blocking per §8.6
+│   │   ├── __init__.py
+│   │   ├── test_cross_tenant_supplier_reads.py
+│   │   ├── test_cross_tenant_supplier_writes.py
+│   │   ├── test_cross_tenant_documents.py
+│   │   ├── test_cross_tenant_bank_info.py
+│   │   ├── test_ignored_tenant_headers.py
+│   │   └── test_lookup_isolation.py
+│   └── integration/
+│       ├── __init__.py
+│       ├── test_procurement_supplier_reference.py
+│       └── test_audit_events.py
+│
+└── management/
+    ├── __init__.py
+    └── commands/
+        ├── __init__.py
+        ├── import_suppliers.py    # CSV/JSON bulk import (tenant-scoped, dry-run)
+        └── export_suppliers.py    # tenant-scoped export with permission gate

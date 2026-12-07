@@ -1,6 +1,6 @@
 import factory
 from factory.django import DjangoModelFactory
-
+from django.utils import timezone
 from apps.catalog.tests.factories import ProductFactory
 from apps.inventory.constants import AdjustmentStatus, CountStatus, MovementDirection, MovementType, ReferenceType, ReservationStatus, TransferStatus
 from apps.inventory.models import MovementReference, StockAdjustment, StockAdjustmentLine, StockBalance, StockCount, StockCountLine, StockMovement, StockMovementReason, StockReservation, StockTransfer, StockTransferLine
@@ -30,7 +30,7 @@ class StockMovementFactory(DjangoModelFactory):
     quantity = 10
     reference_type = ReferenceType.GOODS_RECEIPT
     reference_id = factory.Sequence(lambda n: f"REF-{n}")
-    occurred_at = factory.Faker("date_time_this_year", tzinfo=None)
+    occurred_at = factory.LazyFunction(timezone.now)
     idempotency_key = factory.Sequence(lambda n: f"inventory-idem-key-{n:010d}")
 
 class StockBalanceFactory(DjangoModelFactory):
@@ -102,7 +102,7 @@ class StockCountFactory(DjangoModelFactory):
     tenant = factory.SubFactory(TenantFactory)
     warehouse = factory.SubFactory(WarehouseFactory)
     status = CountStatus.OPEN
-    opened_at = factory.Faker("date_time_this_year", tzinfo=None)
+    opened_at = factory.LazyFunction(timezone.now)
 
 class StockCountLineFactory(DjangoModelFactory):
     class Meta:
