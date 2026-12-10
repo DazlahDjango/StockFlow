@@ -32,6 +32,13 @@ from apps.sales.services.customer import (
     CustomerContactService,
     CustomerValidationService,
 )
+from apps.sales.services.sales_returns import (
+    ReturnRequestService,
+    ReturnApprovalService,
+    ReturnReceiptService,
+    ReturnReversalService,
+    ReturnReasonService,
+)
 from apps.sales.services.integration import (
     InventoryIssueIntegration,
     InventoryAvailabilityIntegration,
@@ -63,6 +70,11 @@ __all__ = [
     "CustomerManagementService",
     "CustomerContactService",
     "CustomerValidationService",
+    "ReturnRequestService",
+    "ReturnApprovalService",
+    "ReturnReceiptService",
+    "ReturnReversalService",
+    "ReturnReasonService",
     "InventoryIssueIntegration",
     "InventoryAvailabilityIntegration",
     "CatalogLookupIntegration",

@@ -1,6 +1,6 @@
 # apps/sales/api/views/fulfilment.py
 
-from rest_framework import status, viewsets
+from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.response import Response
 
@@ -18,6 +18,7 @@ from apps.sales.api.serializers.fulfilment import (
     FulfilmentPickSerializer,
 )
 from apps.sales.api.throttles import SalesReadThrottle, SalesWriteThrottle
+from apps.sales.api.views.base import SalesBaseViewSet
 from apps.sales.selectors.fulfilment import FulfilmentSelector
 from apps.sales.services.fulfilment.fulfilment_reversal import FulfilmentReversalService
 from apps.sales.services.fulfilment.fulfilment_state import FulfilmentStateService
@@ -27,7 +28,7 @@ from apps.sales.services.fulfilment.picking import PickingService
 __all__ = ["FulfilmentViewSet"]
 
 
-class FulfilmentViewSet(viewsets.GenericViewSet):
+class FulfilmentViewSet(SalesBaseViewSet):
     pagination_class = SalesPagination
     filterset_class = FulfilmentFilter
 

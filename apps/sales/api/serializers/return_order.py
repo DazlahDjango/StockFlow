@@ -84,9 +84,9 @@ class ReturnOrderDetailSerializer(TenantScopedSerializerMixin, serializers.Model
 
 
 class ReturnOrderCreateSerializer(ActorContextMixin, serializers.Serializer):
-    order_id = serializers.UUIDField()
-    dispatch_id = serializers.UUIDField(required=False, allow_null=True)
-    warehouse_id = serializers.UUIDField(required=False, allow_null=True)
+    order_id = serializers.IntegerField()
+    dispatch_id = serializers.IntegerField(required=False, allow_null=True)
+    warehouse_id = serializers.IntegerField(required=False, allow_null=True)
     reason = serializers.ChoiceField(choices=ReturnReason.choices)
     reason_details = serializers.CharField(required=False, allow_blank=True, max_length=500)
     notes = serializers.CharField(required=False, allow_blank=True, max_length=2000)

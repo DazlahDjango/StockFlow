@@ -7,6 +7,10 @@ __all__ = ["ReceiptService"]
 
 class ReceiptService:
     @classmethod
+    def post(cls, request):
+        return LedgerService.post(request)
+
+    @classmethod
     def post_receipt(cls, *, tenant, product, warehouse, quantity, reference_id, reason=None, note="", occurred_at=None, idempotency_key, actor=None, metadata=None):
         request = MovementRequest(
             tenant=tenant,

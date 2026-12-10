@@ -1,6 +1,6 @@
 # apps/sales/api/views/order_cancellation.py
 
-from rest_framework import status, viewsets
+from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.response import Response
 
@@ -13,6 +13,7 @@ from apps.sales.api.serializers.cancellation import (
 )
 from apps.sales.api.serializers.sales_order import SalesOrderDetailSerializer
 from apps.sales.api.throttles import SalesSensitiveThrottle
+from apps.sales.api.views.base import SalesBaseViewSet
 from apps.sales.models import Cancellation
 from apps.sales.selectors.sales_order import SalesOrderSelector
 from apps.sales.services.order.order_cancellation import OrderCancellationService
@@ -20,7 +21,7 @@ from apps.sales.services.order.order_cancellation import OrderCancellationServic
 __all__ = ["OrderCancellationViewSet"]
 
 
-class OrderCancellationViewSet(viewsets.GenericViewSet):
+class OrderCancellationViewSet(SalesBaseViewSet):
     def get_permissions(self):
         return [CanCancelOrders()]
 

@@ -1,6 +1,7 @@
 # apps/sales/access/assertions.py
 
 from apps.accounts.access.assertions import Assertions as AccountAssertions
+from apps.accounts.exceptions import PermissionDeniedError
 from apps.sales.access.policies import SalesPolicyCode
 from apps.sales.exceptions import SalesPermissionDenied
 
@@ -9,8 +10,15 @@ __all__ = ["SalesAssertions"]
 
 class SalesAssertions:
     @staticmethod
+    def _assert_same_tenant(actor, tenant_id):
+        try:
+            AccountAssertions.assert_same_tenant(actor, tenant_id)
+        except PermissionDeniedError as exc:
+            raise SalesPermissionDenied(str(exc)) from exc
+
+    @staticmethod
     def assert_tenant(actor, tenant_id):
-        AccountAssertions.assert_same_tenant(actor, tenant_id)
+        SalesAssertions._assert_same_tenant(actor, tenant_id)
         return actor
 
     @staticmethod
@@ -21,14 +29,14 @@ class SalesAssertions:
     def assert_order_in_tenant(actor, order):
         if order is None:
             raise SalesPermissionDenied("Sales order is required.")
-        AccountAssertions.assert_same_tenant(actor, order.tenant_id)
+        SalesAssertions._assert_same_tenant(actor, order.tenant_id)
         return actor
 
     @staticmethod
     def assert_order_line_in_tenant(actor, line):
         if line is None:
             raise SalesPermissionDenied("Sales order line is required.")
-        AccountAssertions.assert_same_tenant(actor, line.tenant_id)
+        SalesAssertions._assert_same_tenant(actor, line.tenant_id)
         return actor
 
     @staticmethod
@@ -42,56 +50,56 @@ class SalesAssertions:
     def assert_reservation_in_tenant(actor, reservation):
         if reservation is None:
             raise SalesPermissionDenied("Reservation is required.")
-        AccountAssertions.assert_same_tenant(actor, reservation.tenant_id)
+        SalesAssertions._assert_same_tenant(actor, reservation.tenant_id)
         return actor
 
     @staticmethod
     def assert_fulfilment_in_tenant(actor, fulfilment):
         if fulfilment is None:
             raise SalesPermissionDenied("Fulfilment is required.")
-        AccountAssertions.assert_same_tenant(actor, fulfilment.tenant_id)
+        SalesAssertions._assert_same_tenant(actor, fulfilment.tenant_id)
         return actor
 
     @staticmethod
     def assert_dispatch_in_tenant(actor, dispatch):
         if dispatch is None:
             raise SalesPermissionDenied("Dispatch is required.")
-        AccountAssertions.assert_same_tenant(actor, dispatch.tenant_id)
+        SalesAssertions._assert_same_tenant(actor, dispatch.tenant_id)
         return actor
 
     @staticmethod
     def assert_cancellation_in_tenant(actor, cancellation):
         if cancellation is None:
             raise SalesPermissionDenied("Cancellation is required.")
-        AccountAssertions.assert_same_tenant(actor, cancellation.tenant_id)
+        SalesAssertions._assert_same_tenant(actor, cancellation.tenant_id)
         return actor
 
     @staticmethod
     def assert_return_in_tenant(actor, return_order):
         if return_order is None:
             raise SalesPermissionDenied("Return is required.")
-        AccountAssertions.assert_same_tenant(actor, return_order.tenant_id)
+        SalesAssertions._assert_same_tenant(actor, return_order.tenant_id)
         return actor
 
     @staticmethod
     def assert_return_line_in_tenant(actor, return_line):
         if return_line is None:
             raise SalesPermissionDenied("Return line is required.")
-        AccountAssertions.assert_same_tenant(actor, return_line.tenant_id)
+        SalesAssertions._assert_same_tenant(actor, return_line.tenant_id)
         return actor
 
     @staticmethod
     def assert_customer_in_tenant(actor, customer):
         if customer is None:
             raise SalesPermissionDenied("Customer is required.")
-        AccountAssertions.assert_same_tenant(actor, customer.tenant_id)
+        SalesAssertions._assert_same_tenant(actor, customer.tenant_id)
         return actor
 
     @staticmethod
     def assert_contact_in_tenant(actor, contact):
         if contact is None:
             raise SalesPermissionDenied("Customer contact is required.")
-        AccountAssertions.assert_same_tenant(actor, contact.tenant_id)
+        SalesAssertions._assert_same_tenant(actor, contact.tenant_id)
         return actor
 
     @staticmethod
@@ -105,21 +113,21 @@ class SalesAssertions:
     def assert_note_in_tenant(actor, note):
         if note is None:
             raise SalesPermissionDenied("Sales note is required.")
-        AccountAssertions.assert_same_tenant(actor, note.tenant_id)
+        SalesAssertions._assert_same_tenant(actor, note.tenant_id)
         return actor
 
     @staticmethod
     def assert_policy_record_in_tenant(actor, policy):
         if policy is None:
             raise SalesPermissionDenied("Sales policy is required.")
-        AccountAssertions.assert_same_tenant(actor, policy.tenant_id)
+        SalesAssertions._assert_same_tenant(actor, policy.tenant_id)
         return actor
 
     @staticmethod
     def assert_warehouse_in_tenant(actor, warehouse):
         if warehouse is None:
             raise SalesPermissionDenied("Warehouse is required.")
-        AccountAssertions.assert_same_tenant(actor, warehouse.tenant_id)
+        SalesAssertions._assert_same_tenant(actor, warehouse.tenant_id)
         return actor
 
     @staticmethod
@@ -188,6 +196,12 @@ class SalesAssertions:
         from apps.sales.constants import ReturnStatus
         if return_order.status not in {ReturnStatus.REQUESTED, ReturnStatus.PENDING_APPROVAL}:
             raise SalesPermissionDenied("Return is not awaiting approval.")
+
+    @staticmethod
+    def assert_return_requestable(order_status):
+        from apps.sales.constants import SalesOrderStatus
+        if order_status not in {SalesOrderStatus.PARTIALLY_DISPATCHED, SalesOrderStatus.DISPATCHED, SalesOrderStatus.COMPLETED, SalesOrderStatus.RETURNED, SalesOrderStatus.PARTIALLY_RETURNED}:
+            raise SalesPermissionDenied("Sales order is not eligible for a return.")
 
     @staticmethod
     def assert_customer_active(customer):

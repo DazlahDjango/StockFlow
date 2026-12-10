@@ -15,6 +15,7 @@ from apps.sales.constants import (
     SalesOrderStatus,
 )
 from apps.sales.exceptions import (
+    CatalogIntegrationError,
     CustomerBlacklisted,
     CustomerNotActive,
     SalesValidationError,
@@ -22,6 +23,7 @@ from apps.sales.exceptions import (
 )
 from apps.sales.models import Customer, SalesOrder, SalesOrderLine
 from apps.sales.services.order.order_sequence import OrderSequenceService
+from apps.sales.services.integration.catalog_lookup import CatalogLookupIntegration
 from apps.sales.services.sales_audit.sales_audit import SalesAudit
 from apps.sales.validators import (
     validate_order_line_count,
@@ -40,7 +42,7 @@ class OrderCreationService:
     def _resolve_customer(*, actor, customer_id):
         if customer_id is None:
             return None
-        customer = Customer.objects.for_tenant(actor.tenant_id).active().filter(pk=customer_id).first()
+        customer = Customer.objects.for_tenant(actor.tenant_id).filter(pk=customer_id).first()
         if customer is None:
             return None
         SalesAssertions.assert_customer_in_tenant(actor, customer)
@@ -81,6 +83,42 @@ class OrderCreationService:
             tax_rate = validate_tax_rate(raw.get("tax_rate"), allow_zero=True)
             if order_discount_type and order_discount_type != "none" and raw.get("discount_percent") is not None:
                 SalesAssertions.assert_discount_override_allowed(actor, discount_percent)
+            raw_warehouse = raw.get("warehouse")
+            warehouse = OrderCreationService._resolve_warehouse(
+                actor=actor,
+                warehouse_id=getattr(raw_warehouse, "pk", raw_warehouse),
+            )
+            product_id = getattr(raw.get("product"), "pk", raw.get("product"))
+            product_variant_id = getattr(raw.get("product_variant"), "pk", raw.get("product_variant"))
+            unit_of_measure_id = getattr(raw.get("unit_of_measure"), "pk", raw.get("unit_of_measure"))
+            product = CatalogLookupIntegration.resolve_product(
+                tenant_id=actor.tenant_id,
+                product_id=product_id,
+            )
+            if product_id is not None and product is None:
+                raise CatalogIntegrationError("Product not found.", details={"product_id": str(product_id)})
+            product_variant = CatalogLookupIntegration.resolve_variant(
+                tenant_id=actor.tenant_id,
+                variant_id=product_variant_id,
+            )
+            if product_variant_id is not None and (
+                product_variant is None
+                or product is None
+                or product_variant.product_id != product.pk
+            ):
+                raise CatalogIntegrationError(
+                    "Product variant does not belong to the selected product.",
+                    details={"product_variant_id": str(product_variant_id)},
+                )
+            unit_of_measure = CatalogLookupIntegration.resolve_uom(
+                tenant_id=actor.tenant_id,
+                uom_id=unit_of_measure_id,
+            )
+            if unit_of_measure_id is not None and unit_of_measure is None:
+                raise CatalogIntegrationError(
+                    "Unit of measure not found.",
+                    details={"unit_of_measure_id": str(unit_of_measure_id)},
+                )
             subtotal = (quantity * unit_price).quantize(Decimal("0.01"))
             discount_amount = (subtotal * (discount_percent / Decimal("100"))).quantize(Decimal("0.01")) if discount_percent else Decimal("0.00")
             taxable = subtotal - discount_amount
@@ -89,11 +127,11 @@ class OrderCreationService:
             lines_payload.append({
                 "position": index,
                 "sku": sku,
-                "product": raw.get("product"),
-                "product_variant": raw.get("product_variant"),
+                "product": product,
+                "product_variant": product_variant,
                 "product_name": raw.get("product_name", ""),
-                "unit_of_measure": raw.get("unit_of_measure"),
-                "warehouse": raw.get("warehouse"),
+                "unit_of_measure": unit_of_measure,
+                "warehouse": warehouse,
                 "quantity_ordered": quantity,
                 "unit_price": unit_price,
                 "discount_type": raw.get("discount_type") or "none",

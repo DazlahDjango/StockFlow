@@ -115,6 +115,8 @@ def validate_supplier_payload(*, tenant, payload, instance=None, require_code=Tr
     data["name"] = name
     if data.get("legal_name"):
         data["legal_name"] = str(data["legal_name"]).strip()
+    else:
+        data["legal_name"] = name
     slug = data.get("slug") or normalize_slug(name)
     data["slug"] = ensure_supplier_slug_available(tenant=tenant, slug=slug, exclude_id=getattr(instance, "pk", None))
     code = data.get("code") or (getattr(instance, "code", None) if instance is not None else None)

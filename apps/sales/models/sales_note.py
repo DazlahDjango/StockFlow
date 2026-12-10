@@ -8,7 +8,7 @@ from apps.sales.constants import (
     SalesNoteType,
     SalesNoteVisibility,
 )
-from apps.sales.managers.sales_policy import SalesPolicyManager
+from apps.sales.managers.sales_note import SalesNoteManager
 
 
 class SalesNote(TenantScopedModel):
@@ -21,7 +21,7 @@ class SalesNote(TenantScopedModel):
     pinned = models.BooleanField(default=False, db_index=True)
     metadata = models.JSONField(default=dict, blank=True)
 
-    objects = SalesPolicyManager()
+    objects = SalesNoteManager()
 
     class Meta:
         db_table = "sales_note"

@@ -235,7 +235,7 @@ class CustomerManagementService:
             raise CustomerNotFound("Customer is required.")
         if customer.orders.active().exists():
             raise SalesValidationError("Cannot delete a customer with existing orders.")
-        customer.soft_delete(by=actor.user_id)
+        customer.soft_delete(by=actor.user)
         SalesAudit.record_customer(customer=customer, actor=actor.user_id, event_code="sales.customer_updated", metadata={"action": "soft_deleted"}, request=request)
         return customer
 

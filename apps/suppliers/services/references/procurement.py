@@ -21,7 +21,7 @@ def list_suppliers_for_procurement(*, tenant, filter_status=None):
     qs = Supplier.objects.for_tenant(tenant).purchasable()
     if filter_status is not None:
         qs = qs.filter(status=filter_status)
-    return qs.ordered()
+    return qs
 
 
 def assert_supplier_usable_for_procurement(*, tenant, supplier_id):

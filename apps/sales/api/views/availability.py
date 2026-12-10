@@ -1,11 +1,12 @@
 # apps/sales/api/views/availability.py
 
-from rest_framework import status, viewsets
+from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.response import Response
 
 from apps.sales.api.permissions.order import CanViewOrders
 from apps.sales.api.throttles import SalesReadThrottle
+from apps.sales.api.views.base import SalesBaseViewSet
 from apps.sales.services.availability.availability_checker import AvailabilityChecker
 from apps.sales.services.availability.availability_query import AvailabilityQueryService
 from apps.sales.services.integration.inventory_availability import InventoryAvailabilityIntegration
@@ -13,7 +14,7 @@ from apps.sales.services.integration.inventory_availability import InventoryAvai
 __all__ = ["AvailabilityViewSet"]
 
 
-class AvailabilityViewSet(viewsets.GenericViewSet):
+class AvailabilityViewSet(SalesBaseViewSet):
     def get_permissions(self):
         return [CanViewOrders()]
 

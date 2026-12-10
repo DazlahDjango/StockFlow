@@ -1,6 +1,6 @@
 # apps/sales/api/views/sales_order_line.py
 
-from rest_framework import status, viewsets
+from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.response import Response
 
@@ -15,6 +15,7 @@ from apps.sales.api.serializers.sales_order_line import (
     SalesOrderLineUpdateSerializer,
 )
 from apps.sales.api.throttles import SalesReadThrottle, SalesWriteThrottle
+from apps.sales.api.views.base import SalesBaseViewSet
 from apps.sales.exceptions import OrderLineNotFound
 from apps.sales.models import SalesOrderLine
 from apps.sales.selectors.sales_order import SalesOrderSelector
@@ -23,7 +24,7 @@ from apps.sales.services.order.order_line_management import OrderLineManagementS
 __all__ = ["SalesOrderLineViewSet"]
 
 
-class SalesOrderLineViewSet(viewsets.GenericViewSet):
+class SalesOrderLineViewSet(SalesBaseViewSet):
     pagination_class = SalesPagination
     filterset_class = SalesOrderLineFilter
     lookup_field = "pk"

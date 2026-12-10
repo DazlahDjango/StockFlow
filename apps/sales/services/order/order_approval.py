@@ -66,7 +66,6 @@ class OrderApprovalService:
         return order
 
     @staticmethod
-    @transaction.atomic
     def reject(*, actor, order, request=None, reason=""):
         SalesAssertions.assert_policy(actor, SalesPolicyCode.ORDER_REJECT)
         SalesAssertions.assert_order_in_tenant(actor, order)
@@ -76,16 +75,17 @@ class OrderApprovalService:
             raise SalesValidationError("Only orders pending approval can be rejected.")
         if not reason:
             raise SalesValidationError("A rejection reason is required.")
-        order.approval_status = ApprovalStatus.REJECTED
-        order.save(update_fields=["approval_status", "updated_at"])
-        OrderStatusTransitionService.transition_to_draft(order=order, actor=actor, request=request)
-        SalesAudit.record_order(
-            order=order,
-            actor=actor.user_id,
-            event_code=SalesEventType.ORDER_REJECTED,
-            metadata={"approval_action": ApprovalAction.REJECT, "reason": reason},
-            request=request,
-        )
+        with transaction.atomic():
+            order.approval_status = ApprovalStatus.REJECTED
+            order.save(update_fields=["approval_status", "updated_at"])
+            OrderStatusTransitionService.transition_to_draft(order=order, actor=actor, request=request)
+            SalesAudit.record_order(
+                order=order,
+                actor=actor.user_id,
+                event_code=SalesEventType.ORDER_REJECTED,
+                metadata={"approval_action": ApprovalAction.REJECT, "reason": reason},
+                request=request,
+            )
         raise OrderApprovalRejected("Order approval was rejected.", details={"order_id": str(order.pk)})
 
     @staticmethod

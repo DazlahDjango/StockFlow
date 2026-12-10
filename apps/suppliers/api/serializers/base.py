@@ -6,7 +6,7 @@ __all__ = ["SupplierBaseSerializer", "SupplierSoftDeleteSerializer", "SupplierTi
 
 
 class SupplierBaseSerializer(serializers.ModelSerializer):
-    id = serializers.UUIDField(read_only=True)
+    id = serializers.IntegerField(read_only=True)
     tenant_id = serializers.UUIDField(read_only=True)
     created_by_id = serializers.UUIDField(read_only=True)
     updated_by_id = serializers.UUIDField(read_only=True)

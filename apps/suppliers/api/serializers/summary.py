@@ -6,7 +6,7 @@ __all__ = ["SupplierSummarySerializer"]
 
 
 class SupplierSummarySerializer(serializers.Serializer):
-    id = serializers.UUIDField(read_only=True)
+    id = serializers.IntegerField(read_only=True)
     code = serializers.CharField(read_only=True)
     name = serializers.CharField(read_only=True)
     legal_name = serializers.CharField(read_only=True)

@@ -57,6 +57,7 @@ class SalesActorResolver:
     @staticmethod
     def attach(request, *, actor):
         setattr(request, SalesActorResolver.SALES_ACTOR_KEY, actor)
+        request.sales_actor = actor
         return actor
 
     @staticmethod

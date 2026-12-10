@@ -92,7 +92,7 @@ class ReservationCreationService:
                 product=product,
                 warehouse=warehouse,
                 quantity=requested,
-                reference_type=InventoryReferenceType.SALES_RESERVATION,
+                reference_type=InventoryReferenceType.SALES_ORDER,
                 reference_id=str(reservation.pk),
                 expires_at=expires_at,
                 actor=actor,
@@ -110,6 +110,15 @@ class ReservationCreationService:
         line.status = "reserved" if line.quantity_reserved >= line.quantity_ordered else "partially_reserved"
         line.updated_by_id = actor.user_id
         line.save(update_fields=["quantity_reserved", "status", "updated_by", "updated_at"])
+        statuses = list(order.lines.active().values_list("status", flat=True))
+        if statuses and all(status == "reserved" for status in statuses):
+            order.status = SalesOrderStatus.RESERVED
+            order.updated_by_id = actor.user_id
+            order.save(update_fields=["status", "updated_by", "updated_at"])
+        elif any(status in {"reserved", "partially_reserved"} for status in statuses):
+            order.status = SalesOrderStatus.PARTIALLY_RESERVED
+            order.updated_by_id = actor.user_id
+            order.save(update_fields=["status", "updated_by", "updated_at"])
 
         SalesAudit.record_reservation(reservation=reservation, actor=actor.user_id, event_code=SalesEventType.RESERVATION_CREATED, request=request)
         return reservation

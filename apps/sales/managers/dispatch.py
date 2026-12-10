@@ -1,11 +1,11 @@
 # apps/sales/managers/dispatch.py
 
 from django.db import models
-
+from .base import SoftDeleteSalesManager
 from apps.sales.querysets.dispatch import DispatchQuerySet
 
 
-class DispatchManager(models.Manager.from_queryset(DispatchQuerySet)):
+class DispatchManager(SoftDeleteSalesManager.from_queryset(DispatchQuerySet)):
     def for_tenant(self, tenant):
         return self.get_queryset().for_tenant(tenant)
 

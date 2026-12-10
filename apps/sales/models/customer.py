@@ -15,6 +15,12 @@ from apps.sales.constants import (
     PaymentTerms,
 )
 from apps.sales.managers.customer import CustomerManager
+from apps.sales.managers.base import SalesManager
+from apps.sales.querysets.customer import CustomerQuerySet
+
+
+class CustomerAllObjectsManager(SalesManager.from_queryset(CustomerQuerySet)):
+    pass
 
 
 class Customer(TenantScopedModel):
@@ -47,6 +53,7 @@ class Customer(TenantScopedModel):
     last_order_at = models.DateTimeField(null=True, blank=True)
 
     objects = CustomerManager()
+    all_objects = CustomerAllObjectsManager()
 
     class Meta:
         db_table = "sales_customer"

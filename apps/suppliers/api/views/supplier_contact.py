@@ -41,7 +41,9 @@ class SupplierContactViewSet(SupplierNestedViewSet):
     def list(self, request, supplier_id=None):
         supplier = self.get_parent_supplier()
         contacts = self.service_call(list_contacts, supplier=supplier)
-        return self.paginated(type("P", (), {"object_list": contacts, "number": 1, "paginator": type("X", (), {"count": len(contacts), "per_page": len(contacts) or 1, "num_pages": 1})()})(), serializer_class=SupplierContactListSerializer)
+        page = int(request.query_params.get("page", 1) or 1)
+        page_size = int(request.query_params.get("page_size", 25) or 25)
+        return self.paginated_list(contacts, serializer_class=SupplierContactListSerializer, page=page, page_size=page_size)
 
     def retrieve(self, request, supplier_id=None, contact_id=None):
         contact = self.service_call(get_contact, contact_id=contact_id)

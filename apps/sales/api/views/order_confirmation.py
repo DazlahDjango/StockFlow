@@ -1,10 +1,11 @@
 # apps/sales/api/views/order_confirmation.py
 
-from rest_framework import status, viewsets
+from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.response import Response
 
 from apps.sales.api.permissions.order import CanEditOrders, CanViewOrders
+from apps.sales.api.views.base import SalesBaseViewSet
 from apps.sales.api.serializers.sales_order import SalesOrderDetailSerializer
 from apps.sales.api.throttles import SalesWriteThrottle
 from apps.sales.selectors.sales_order import SalesOrderSelector
@@ -13,7 +14,7 @@ from apps.sales.services.order.order_confirmation import OrderConfirmationServic
 __all__ = ["OrderConfirmationViewSet"]
 
 
-class OrderConfirmationViewSet(viewsets.GenericViewSet):
+class OrderConfirmationViewSet(SalesBaseViewSet):
     def get_permissions(self):
         if self.action in {"readiness"}:
             return [CanViewOrders()]

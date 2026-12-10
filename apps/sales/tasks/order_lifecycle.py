@@ -15,7 +15,9 @@ from apps.tenants.models import Tenant
 
 @shared_task(bind=True, name="apps.sales.tasks.order_lifecycle.expire_due_orders", max_retries=3, default_retry_delay=120)
 def expire_due_orders(self, tenant_id=None, batch_size=500):
-    tenants = Tenant.objects.filter(is_active=True) if tenant_id is None else Tenant.objects.filter(pk=tenant_id)
+    tenants = Tenant.objects.active().filter(is_deleted=False)
+    if tenant_id is not None:
+        tenants = tenants.filter(pk=tenant_id)
     now = timezone.now()
     totals = {"tenants": 0, "expired": 0}
     for tenant in tenants:
@@ -48,7 +50,9 @@ def expire_due_orders(self, tenant_id=None, batch_size=500):
 
 @shared_task(bind=True, name="apps.sales.tasks.order_lifecycle.reconcile_order_state", max_retries=2, default_retry_delay=300)
 def reconcile_order_state(self, tenant_id=None, batch_size=500):
-    tenants = Tenant.objects.filter(is_active=True) if tenant_id is None else Tenant.objects.filter(pk=tenant_id)
+    tenants = Tenant.objects.active().filter(is_deleted=False)
+    if tenant_id is not None:
+        tenants = tenants.filter(pk=tenant_id)
     discrepancies = []
     for tenant in tenants:
         try:

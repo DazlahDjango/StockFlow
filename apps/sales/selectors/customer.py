@@ -35,7 +35,13 @@ class CustomerSelector:
     @staticmethod
     def get_customer(*, actor, customer_id):
         SalesAssertions.assert_policy(actor, SalesPolicyCode.CUSTOMER_VIEW)
-        customer = CustomerSelector._qs(actor).with_full_detail().filter(pk=customer_id).first()
+        SalesSelector.assert_tenant(actor)
+        customer = (
+            Customer.objects.for_tenant(actor.tenant_id)
+            .filter(pk=customer_id, is_deleted=False)
+            .with_full_detail()
+            .first()
+        )
         if customer is None:
             raise CustomerNotFound("Customer not found.")
         SalesAssertions.assert_customer_in_tenant(actor, customer)

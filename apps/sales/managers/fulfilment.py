@@ -1,11 +1,11 @@
 # apps/sales/managers/fulfilment.py
 
 from django.db import models
-
+from .base import SoftDeleteSalesManager
 from apps.sales.querysets.fulfilment import FulfilmentQuerySet
 
 
-class FulfilmentManager(models.Manager.from_queryset(FulfilmentQuerySet)):
+class FulfilmentManager(SoftDeleteSalesManager.from_queryset(FulfilmentQuerySet)):
     def for_tenant(self, tenant):
         return self.get_queryset().for_tenant(tenant)
 

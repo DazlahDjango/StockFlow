@@ -1,11 +1,11 @@
 # apps/sales/managers/cancellation.py
 
 from django.db import models
-
+from .base import SoftDeleteSalesManager
 from apps.sales.querysets.cancellation import CancellationQuerySet
 
 
-class CancellationManager(models.Manager.from_queryset(CancellationQuerySet)):
+class CancellationManager(SoftDeleteSalesManager.from_queryset(CancellationQuerySet)):
     def for_tenant(self, tenant):
         return self.get_queryset().for_tenant(tenant)
 

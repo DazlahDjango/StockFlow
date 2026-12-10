@@ -63,6 +63,7 @@ from apps.suppliers.api.serializers.setting import (
 )
 from apps.suppliers.api.serializers.summary import SupplierSummarySerializer
 from apps.suppliers.api.serializers.supplier import (
+    SupplierBlockSerializer,
     SupplierBulkUpdateSerializer,
     SupplierCapabilitySerializer,
     SupplierCategoryLinkSerializer,
@@ -119,6 +120,7 @@ __all__ = [
     "SupplierSettingUpdateSerializer",
     "SupplierSummarySerializer",
     "SupplierBulkUpdateSerializer",
+    "SupplierBlockSerializer",
     "SupplierCapabilitySerializer",
     "SupplierCategoryLinkSerializer",
     "SupplierCreateSerializer",

@@ -183,7 +183,17 @@ class SalesOrderQuerySet(SalesQuerySet):
         return self.order_by(F("expected_dispatch_at").asc(nulls_last=True))
 
     def ordered_by_priority(self):
-        return self.order_by("priority", "-created_at")
+            from django.db.models import Case, IntegerField, When
+
+            priority_rank = Case(
+                When(priority="urgent", then=0),
+                When(priority="high", then=1),
+                When(priority="normal", then=2),
+                When(priority="low", then=3),
+                default=4,
+                output_field=IntegerField(),
+            )
+            return self.annotate(_priority_rank=priority_rank).order_by("_priority_rank", "-created_at")
 
     def reconciliation_required(self):
         return self.filter(Q(status=SalesOrderStatus.RESERVED, total_fulfilled_quantity__gt=0) | Q(status=SalesOrderStatus.DISPATCHED, total_dispatched_quantity=0))

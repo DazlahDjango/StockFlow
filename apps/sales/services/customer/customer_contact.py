@@ -170,6 +170,6 @@ class CustomerContactService:
         SalesAssertions.assert_contact_in_tenant(actor, contact)
         if contact is None:
             raise CustomerContactNotFound("Customer contact is required.")
-        contact.soft_delete(by=actor.user_id)
+        contact.soft_delete(by=actor.user)
         SalesAudit.record_customer_contact(contact=contact, actor=actor.user_id, event_code="sales.customer_updated", metadata={"action": "contact_deleted"}, request=request)
         return contact

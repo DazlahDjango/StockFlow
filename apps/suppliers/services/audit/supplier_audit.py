@@ -29,6 +29,7 @@ _FALLBACK_ACTIONS = {
     SupplierAuditAction.ADDRESS_UPDATED: AuditAction.UPDATE,
     SupplierAuditAction.ADDRESS_DELETED: AuditAction.SOFT_DELETE,
     SupplierAuditAction.DOCUMENT_UPLOADED: AuditAction.CREATE,
+    SupplierAuditAction.DOCUMENT_UPDATED: AuditAction.UPDATE,
     SupplierAuditAction.DOCUMENT_REPLACED: AuditAction.UPDATE,
     SupplierAuditAction.DOCUMENT_APPROVED: AuditAction.UPDATE,
     SupplierAuditAction.DOCUMENT_REJECTED: AuditAction.UPDATE,
@@ -76,17 +77,19 @@ class SupplierAudit:
 
     @classmethod
     def record(cls, *, event_code, actor=None, tenant=None, target_type=None, target_id=None, before=None, after=None, metadata=None, request=None):
-        return record_audit(
-            action=cls._resolve_action(event_code),
-            actor=actor,
-            tenant=tenant,
-            target_type=target_type,
-            target_id=target_id,
-            before=before,
-            after=after,
-            metadata=cls._base_metadata(event_code, metadata),
-            request=request,
-        )
+        kwargs = {
+            "action": cls._resolve_action(event_code),
+            "actor": actor,
+            "tenant": tenant,
+            "before": before,
+            "after": after,
+            "metadata": cls._base_metadata(event_code, metadata),
+            "request": request,
+        }
+        if target_type and target_id:
+            kwargs["target_type"] = target_type
+            kwargs["target_id"] = target_id
+        return record_audit(**kwargs)
 
     @classmethod
     def record_supplier(cls, *, supplier, actor=None, tenant=None, event_code, before=None, metadata=None, request=None):

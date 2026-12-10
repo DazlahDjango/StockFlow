@@ -17,6 +17,7 @@ class SalesOrderLine(TenantScopedModel):
     position = models.PositiveIntegerField(default=0)
     product = models.ForeignKey("catalog.Product", null=True, blank=True, on_delete=models.PROTECT, related_name="sales_order_lines", db_index=True)
     product_variant = models.ForeignKey("catalog.ProductVariant", null=True, blank=True, on_delete=models.PROTECT, related_name="+")
+    stock_movement = models.ForeignKey("inventory.StockMovement", null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
     sku = models.CharField(max_length=SALES_SKU_MAX_LENGTH, db_index=True)
     product_name = models.CharField(max_length=255, blank=True, default="")
     unit_of_measure = models.ForeignKey("catalog.UnitOfMeasure", null=True, blank=True, on_delete=models.PROTECT, related_name="+")

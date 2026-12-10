@@ -169,3 +169,32 @@ def restore_document(*, context, document, request=None, metadata=None):
         request=request or context.request,
     )
     return document
+
+@transaction.atomic
+def update_document_metadata(*, context, document, payload, request=None, metadata=None):
+    from apps.suppliers.exceptions import SupplierDocumentNotFoundError
+    from apps.suppliers.services.document.validate import validate_document_payload
+    from apps.suppliers.services.permissions import assert_can_update_supplier, assert_supplier_mutable
+
+    assert_can_update_supplier(context)
+    if document is None:
+        raise SupplierDocumentNotFoundError(details={"reason": "document_missing"})
+    assert_supplier_mutable(document.supplier)
+    before = build_supplier_snapshot(document)
+    data = validate_document_payload(tenant=context.tenant, supplier=document.supplier, payload=payload, instance=document)
+    editable = {"title", "description", "document_type", "expires_at", "metadata"}
+    for field in editable:
+        if field in data:
+            setattr(document, field, data[field])
+    document.updated_by = getattr(context.actor, "user", None)
+    document.save(update_fields=[f for f in editable if hasattr(document, f)] + ["updated_by", "updated_at"])
+    SupplierAudit.record_document(
+        document=document,
+        actor=getattr(context.actor, "user", None),
+        tenant=context.tenant,
+        event_code=SupplierAuditAction.DOCUMENT_UPDATED,
+        before=before,
+        metadata=metadata,
+        request=request or context.request,
+    )
+    return document

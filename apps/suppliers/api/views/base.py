@@ -1,24 +1,26 @@
-# apps/suppliers/api/views/base.py
-
 from rest_framework import status
-from rest_framework.decorators import action
 from rest_framework.response import Response
-from rest_framework.viewsets import GenericViewSet, ViewSet
+from rest_framework.viewsets import GenericViewSet
 
 from apps.suppliers.api.pagination import SupplierPageNumberPagination
-from apps.suppliers.services.context import get_context, require_context
 from apps.suppliers.services.pagination import build_page_payload
+from apps.suppliers.services.permissions import assert_context
+from apps.suppliers.services.context import require_context
 
 __all__ = ["SupplierBaseViewSet", "SupplierNestedViewSet"]
 
 
 class SupplierBaseViewSet(GenericViewSet):
     pagination_class = SupplierPageNumberPagination
-    context_service = staticmethod(require_context)
+
+    def dispatch(self, request, *args, **kwargs):
+        kwargs.pop("tenant_slug", None)
+        if "supplier_supplier_id" in kwargs:
+            kwargs["supplier_id"] = kwargs.pop("supplier_supplier_id")
+        return super().dispatch(request, *args, **kwargs)
 
     def get_service_context(self):
-        request = self.request
-        return self.context_service(request=request)
+        return require_context(request=self.request)
 
     def service_call(self, fn, *args, **kwargs):
         context = self.get_service_context()
@@ -41,6 +43,27 @@ class SupplierBaseViewSet(GenericViewSet):
             payload.update(extra)
         return Response(payload)
 
+    def paginated_list(self, data, *, serializer_class=None, page=1, page_size=25, extra=None):
+        items = list(data)
+        total = len(items)
+        page = max(int(page or 1), 1)
+        page_size = max(int(page_size or 25), 1)
+        start = (page - 1) * page_size
+        end = start + page_size
+        slice_ = items[start:end]
+        payload = {
+            "count": total,
+            "page": page,
+            "page_size": page_size,
+            "pages": (total + page_size - 1) // page_size if page_size else 0,
+            "results": slice_,
+        }
+        if serializer_class is not None:
+            payload["results"] = serializer_class(slice_, many=True, context=self.get_serializer_context()).data
+        if extra:
+            payload.update(extra)
+        return Response(payload)
+
     def get_serializer_context(self):
         return {"request": self.request, "view": self, "format": self.format_kwarg, "tenant": getattr(self.request, "tenant", None)}
 
@@ -50,7 +73,8 @@ class SupplierNestedViewSet(SupplierBaseViewSet):
 
     def get_parent(self):
         from apps.suppliers.services.supplier import get_supplier
-        return self.service_call(get_supplier, supplier_id=self.kwargs.get(self.parent_lookup_url_kwarg))
+        supplier_id = self.kwargs.get(self.parent_lookup_url_kwarg) or self.kwargs.get("pk")
+        return self.service_call(get_supplier, supplier_id=supplier_id)
 
     def get_parent_supplier(self):
         return self.get_parent()

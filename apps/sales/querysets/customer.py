@@ -11,11 +11,8 @@ class CustomerQuerySet(SalesQuerySet):
     def with_contacts(self):
         return self.prefetch_related("contacts")
 
-    def with_addresses(self):
-        return self.prefetch_related("addresses")
-
     def with_full_detail(self):
-        return self.with_tenant().with_contacts().with_addresses().with_actor()
+        return self.with_tenant().with_contacts().with_actor()
 
     def by_number(self, number):
         if not number:

@@ -27,6 +27,7 @@ from apps.suppliers.services.document import (
     restore_document,
     upload_document,
     verify_document,
+    update_document_metadata,
 )
 
 __all__ = ["SupplierDocumentViewSet"]
@@ -48,8 +49,10 @@ class SupplierDocumentViewSet(SupplierNestedViewSet):
     def list(self, request, supplier_id=None):
         supplier = self.get_parent_supplier()
         documents = self.service_call(list_documents, supplier=supplier)
-        return self.success(SupplierDocumentListSerializer(documents, many=True, context=self.get_serializer_context()).data)
-
+        page = int(request.query_params.get("page", 1) or 1)
+        page_size = int(request.query_params.get("page_size", 25) or 25)
+        return self.paginated_list(documents, serializer_class=SupplierDocumentListSerializer, page=page, page_size=page_size)
+        
     def retrieve(self, request, supplier_id=None, document_id=None):
         document = self.service_call(get_document, document_id=document_id)
         return self.success(SupplierDocumentDetailSerializer(document, context=self.get_serializer_context()).data)
@@ -67,19 +70,15 @@ class SupplierDocumentViewSet(SupplierNestedViewSet):
         document = self.service_call(get_document, document_id=document_id)
         serializer = SupplierDocumentUpdateSerializer(data=request.data, partial=False)
         serializer.is_valid(raise_exception=True)
-        from apps.suppliers.services.audit.supplier_audit import SupplierAudit
-        from apps.suppliers.constants import SupplierAuditAction
-        from apps.suppliers.services.helpers import build_supplier_snapshot
-        before = build_supplier_snapshot(document)
-        for field, value in serializer.validated_data.items():
-            if hasattr(document, field):
-                setattr(document, field, value)
-        document.save()
-        SupplierAudit.record_document(document=document, actor=None, tenant=document.tenant, event_code=SupplierAuditAction.DOCUMENT_UPDATED if hasattr(SupplierAuditAction, "DOCUMENT_UPDATED") else SupplierAuditAction.UPDATED, before=before)
+        document = self.service_call(update_document_metadata, document=document, payload=serializer.validated_data)
         return self.success(SupplierDocumentDetailSerializer(document, context=self.get_serializer_context()).data)
 
     def partial_update(self, request, supplier_id=None, document_id=None):
-        return self.update(request, supplier_id=supplier_id, document_id=document_id)
+        document = self.service_call(get_document, document_id=document_id)
+        serializer = SupplierDocumentUpdateSerializer(data=request.data, partial=True)
+        serializer.is_valid(raise_exception=True)
+        document = self.service_call(update_document_metadata, document=document, payload=serializer.validated_data)
+        return self.success(SupplierDocumentDetailSerializer(document, context=self.get_serializer_context()).data)
 
     def destroy(self, request, supplier_id=None, document_id=None):
         document = self.service_call(get_document, document_id=document_id)

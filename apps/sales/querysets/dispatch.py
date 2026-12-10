@@ -16,11 +16,8 @@ class DispatchQuerySet(SalesQuerySet):
     def with_customer(self):
         return self.select_related("customer")
 
-    def with_lines(self):
-        return self.prefetch_related("lines")
-
     def with_full_detail(self):
-        return self.with_tenant().with_order().with_fulfilment().with_customer().with_lines().with_actor()
+        return self.with_tenant().with_order().with_fulfilment().with_customer().with_actor()
 
     def by_order(self, order):
         if order is None:

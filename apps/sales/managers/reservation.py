@@ -1,11 +1,11 @@
 # apps/sales/managers/reservation.py
 
 from django.db import models
-
+from .base import SoftDeleteSalesManager
 from apps.sales.querysets.reservation import ReservationQuerySet
 
 
-class ReservationManager(models.Manager.from_queryset(ReservationQuerySet)):
+class ReservationManager(SoftDeleteSalesManager.from_queryset(ReservationQuerySet)):
     def for_tenant(self, tenant):
         return self.get_queryset().for_tenant(tenant)
 

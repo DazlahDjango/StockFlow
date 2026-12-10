@@ -1,11 +1,11 @@
 # apps/sales/managers/return_order.py
 
 from django.db import models
-
+from .base import SoftDeleteSalesManager
 from apps.sales.querysets.return_order import ReturnOrderQuerySet
 
 
-class ReturnOrderManager(models.Manager.from_queryset(ReturnOrderQuerySet)):
+class ReturnOrderManager(SoftDeleteSalesManager.from_queryset(ReturnOrderQuerySet)):
     def for_tenant(self, tenant):
         return self.get_queryset().for_tenant(tenant)
 

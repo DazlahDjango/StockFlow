@@ -31,6 +31,7 @@ from apps.suppliers.services.document.write import (
     replace_document,
     restore_document,
     upload_document,
+    update_document_metadata,
 )
 
 __all__ = [
@@ -56,4 +57,5 @@ __all__ = [
     "replace_document",
     "restore_document",
     "upload_document",
+    "update_document_metadata",
 ]

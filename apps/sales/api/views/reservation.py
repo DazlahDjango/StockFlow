@@ -1,6 +1,6 @@
 # apps/sales/api/views/reservation.py
 
-from rest_framework import status, viewsets
+from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.response import Response
 
@@ -18,6 +18,7 @@ from apps.sales.api.serializers.reservation import (
     ReservationReleaseSerializer,
 )
 from apps.sales.api.throttles import SalesReadThrottle, SalesWriteThrottle
+from apps.sales.api.views.base import SalesBaseViewSet
 from apps.sales.selectors.reservation import ReservationSelector
 from apps.sales.services.reservation.reservation_creation import ReservationCreationService
 from apps.sales.services.reservation.reservation_release import ReservationReleaseService
@@ -25,7 +26,7 @@ from apps.sales.services.reservation.reservation_release import ReservationRelea
 __all__ = ["ReservationViewSet"]
 
 
-class ReservationViewSet(viewsets.GenericViewSet):
+class ReservationViewSet(SalesBaseViewSet):
     pagination_class = SalesPagination
     filterset_class = ReservationFilter
 

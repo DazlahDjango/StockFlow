@@ -54,15 +54,16 @@ def list_suppliers(*, context, filter_set=None, page=None, page_size=None, inclu
 
 def search_suppliers(*, context, term, limit=25):
     assert_can_view_supplier(context)
-    qs = _base_queryset(context).search_suppliers(term).active_status()[: max(int(limit or 25), 1)]
+    qs = _base_queryset(context).search_suppliers(term)[: max(int(limit or 25), 1)]
     return list(qs)
 
 
 def lookup_suppliers(*, context, term=None, limit=25):
     assert_can_view_supplier(context)
-    qs = Supplier.objects.for_tenant(context.tenant).lookup()
+    qs = Supplier.objects.for_tenant(context.tenant).for_lookup()
     if term:
-        qs = qs.filter(name__icontains=term) | qs.filter(code__icontains=term)
+        from django.db.models import Q
+        qs = qs.filter(Q(name__icontains=term) | Q(code__icontains=term))
     return list(qs[: max(int(limit or 25), 1)])
 
 

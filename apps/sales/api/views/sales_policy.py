@@ -1,6 +1,6 @@
 # apps/sales/api/views/sales_policy.py
 
-from rest_framework import status, viewsets
+from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.response import Response
 
@@ -13,13 +13,14 @@ from apps.sales.api.serializers.sales_policy import (
     SalesPolicyUpdateSerializer,
 )
 from apps.sales.api.throttles import SalesReadThrottle, SalesWriteThrottle
+from apps.sales.api.views.base import SalesBaseViewSet
 from apps.sales.exceptions import SalesPolicyNotFound
 from apps.sales.models import SalesPolicy
 
 __all__ = ["SalesPolicyViewSet"]
 
 
-class SalesPolicyViewSet(viewsets.GenericViewSet):
+class SalesPolicyViewSet(SalesBaseViewSet):
     pagination_class = SalesPagination
     filterset_class = SalesPolicyFilter
 
@@ -37,7 +38,7 @@ class SalesPolicyViewSet(viewsets.GenericViewSet):
         return getattr(self.request, "sales_actor", None)
 
     def list(self, request, *args, **kwargs):
-        qs = SalesPolicy.objects.for_tenant(self._actor().tenant_id).active().ordered_by_key()
+        qs = SalesPolicy.objects.for_tenant(self._actor().tenant_id).ordered_by_key()
         page = self.paginate_queryset(qs)
         serializer = SalesPolicyListSerializer(page if page is not None else qs, many=True, context={"request": request})
         if page is not None:
@@ -45,13 +46,13 @@ class SalesPolicyViewSet(viewsets.GenericViewSet):
         return Response(serializer.data)
 
     def retrieve(self, request, pk=None):
-        policy = SalesPolicy.objects.for_tenant(self._actor().tenant_id).active().filter(pk=pk).first()
+        policy = SalesPolicy.objects.for_tenant(self._actor().tenant_id).filter(pk=pk).first()
         if policy is None:
             raise SalesPolicyNotFound("Sales policy not found.")
         return Response(SalesPolicyDetailSerializer(policy, context={"request": request}).data)
 
     def partial_update(self, request, pk=None):
-        policy = SalesPolicy.objects.for_tenant(self._actor().tenant_id).active().filter(pk=pk).first()
+        policy = SalesPolicy.objects.for_tenant(self._actor().tenant_id).filter(pk=pk).first()
         if policy is None:
             raise SalesPolicyNotFound("Sales policy not found.")
         serializer = SalesPolicyUpdateSerializer(policy, data={"key": policy.key, **request.data}, context={"request": request}, partial=True)

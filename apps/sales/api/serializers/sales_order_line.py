@@ -94,11 +94,11 @@ class SalesOrderLineDetailSerializer(TenantScopedSerializerMixin, serializers.Mo
 
 class SalesOrderLineCreateSerializer(serializers.Serializer):
     sku = serializers.CharField(max_length=128)
-    product_id = serializers.UUIDField(required=False, allow_null=True)
-    product_variant_id = serializers.UUIDField(required=False, allow_null=True)
+    product_id = serializers.IntegerField(required=False, allow_null=True)
+    product_variant_id = serializers.IntegerField(required=False, allow_null=True)
     product_name = serializers.CharField(required=False, allow_blank=True, max_length=255)
-    unit_of_measure_id = serializers.UUIDField(required=False, allow_null=True)
-    warehouse_id = serializers.UUIDField(required=False, allow_null=True)
+    unit_of_measure_id = serializers.IntegerField(required=False, allow_null=True)
+    warehouse_id = serializers.IntegerField(required=False, allow_null=True)
     quantity = serializers.DecimalField(max_digits=18, decimal_places=3)
     unit_price = serializers.DecimalField(max_digits=18, decimal_places=4)
     discount_type = serializers.ChoiceField(choices=DiscountType.choices, required=False, default=DiscountType.NONE)
@@ -120,7 +120,7 @@ class SalesOrderLineUpdateSerializer(serializers.Serializer):
 
 
 class SalesOrderLineReorderSerializer(serializers.Serializer):
-    line_ids = serializers.ListField(child=serializers.UUIDField(), allow_empty=False)
+    line_ids = serializers.ListField(child=serializers.IntegerField(), allow_empty=False)
 
     def validate_line_ids(self, value):
         if len(value) != len(set(value)):

@@ -115,10 +115,12 @@ class SupplierAssertions:
         if supplier is None:
             raise SupplierPermissionDenied("Supplier is required.")
         from apps.suppliers.constants import SupplierStatus
+        from apps.suppliers.exceptions import SupplierArchivedError, SupplierDeletedError, SupplierPermissionDenied as _Denied
         if supplier.status == SupplierStatus.ARCHIVED:
-            raise SupplierPermissionDenied("Supplier is archived and cannot be modified.")
+            raise SupplierArchivedError(details={"supplier_id": str(supplier.pk)})
         if supplier.is_deleted:
-            raise SupplierPermissionDenied("Supplier is deleted and cannot be modified.")
+            raise SupplierDeletedError(details={"supplier_id": str(supplier.pk)})
+        return True
 
     @staticmethod
     def assert_supplier_active(supplier):

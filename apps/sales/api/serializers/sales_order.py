@@ -140,8 +140,8 @@ class SalesOrderDetailSerializer(TenantScopedSerializerMixin, serializers.ModelS
 
 
 class SalesOrderCreateSerializer(ActorContextMixin, TenantScopedSerializerMixin, serializers.Serializer):
-    customer_id = serializers.UUIDField(required=False, allow_null=True)
-    warehouse_id = serializers.UUIDField(required=False, allow_null=True)
+    customer_id = serializers.IntegerField(required=False, allow_null=True)
+    warehouse_id = serializers.IntegerField(required=False, allow_null=True)
     external_reference = serializers.CharField(required=False, allow_blank=True, max_length=128)
     currency = serializers.CharField(required=False, allow_blank=False, max_length=3, default="USD")
     priority = serializers.ChoiceField(choices=SalesOrderPriority.choices, required=False, default=SalesOrderPriority.NORMAL)
@@ -215,8 +215,8 @@ class SalesOrderCreateSerializer(ActorContextMixin, TenantScopedSerializerMixin,
 
 class SalesOrderUpdateSerializer(ActorContextMixin, serializers.Serializer):
     external_reference = serializers.CharField(required=False, allow_blank=True, max_length=128)
-    customer_id = serializers.UUIDField(required=False, allow_null=True)
-    warehouse_id = serializers.UUIDField(required=False, allow_null=True)
+    customer_id = serializers.IntegerField(required=False, allow_null=True)
+    warehouse_id = serializers.IntegerField(required=False, allow_null=True)
     priority = serializers.ChoiceField(choices=SalesOrderPriority.choices, required=False)
     payment_terms = serializers.ChoiceField(choices=PaymentTerms.choices, required=False)
     shipping_method = serializers.ChoiceField(choices=ShippingMethod.choices, required=False)

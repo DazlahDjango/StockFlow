@@ -67,8 +67,8 @@ class ReservationDetailSerializer(TenantScopedSerializerMixin, serializers.Model
 
 
 class ReservationCreateSerializer(ActorContextMixin, serializers.Serializer):
-    order_id = serializers.UUIDField()
-    line_id = serializers.UUIDField(required=False, allow_null=True)
+    order_id = serializers.IntegerField()
+    line_id = serializers.IntegerField(required=False, allow_null=True)
     quantity = serializers.DecimalField(max_digits=18, decimal_places=3, required=False)
     expires_at = serializers.DateTimeField(required=False, allow_null=True)
 

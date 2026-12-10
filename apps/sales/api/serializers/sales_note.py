@@ -55,8 +55,8 @@ class SalesNoteDetailSerializer(TenantScopedSerializerMixin, serializers.ModelSe
 
 
 class SalesNoteCreateSerializer(ActorContextMixin, serializers.Serializer):
-    order_id = serializers.UUIDField(required=False, allow_null=True)
-    customer_id = serializers.UUIDField(required=False, allow_null=True)
+    order_id = serializers.IntegerField(required=False, allow_null=True)
+    customer_id = serializers.IntegerField(required=False, allow_null=True)
     note_type = serializers.ChoiceField(choices=SalesNoteType.choices, required=False, default=SalesNoteType.INTERNAL)
     visibility = serializers.ChoiceField(choices=SalesNoteVisibility.choices, required=False, default=SalesNoteVisibility.TEAM)
     title = serializers.CharField(required=False, allow_blank=True, max_length=255)

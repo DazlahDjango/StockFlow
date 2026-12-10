@@ -56,7 +56,7 @@ class OrderConfirmationService:
             return
         checker = AvailabilityChecker(actor=actor)
         for line in order.lines.active().ordered_by_position():
-            result = checker.check_line_availability(line)
+            result = checker.check_line(line)
             if not result["available"] and result["shortfall"] > 0:
                 allow_backorder = bool(_resolve_policy_value(actor, SalesConfigKey.ALLOW_BACKORDER, default=False))
                 if not allow_backorder:

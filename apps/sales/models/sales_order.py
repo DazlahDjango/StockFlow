@@ -19,6 +19,11 @@ from apps.sales.constants import (
     TaxMode,
 )
 from apps.sales.managers.sales_order import SalesOrderManager
+from apps.sales.querysets.sales_order import SalesOrderQuerySet
+
+
+class SalesOrderAllObjectsManager(models.Manager.from_queryset(SalesOrderQuerySet)):
+    pass
 
 
 class SalesOrder(TenantScopedModel):
@@ -76,6 +81,7 @@ class SalesOrder(TenantScopedModel):
     assigned_to = models.ForeignKey("accounts.User", null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
 
     objects = SalesOrderManager()
+    all_objects = SalesOrderAllObjectsManager()
 
     class Meta:
         db_table = "sales_order"

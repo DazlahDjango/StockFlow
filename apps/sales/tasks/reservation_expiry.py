@@ -9,7 +9,9 @@ from apps.tenants.models import Tenant
 
 @shared_task(bind=True, name="apps.sales.tasks.reservation_expiry.expire_due_reservations", max_retries=3, default_retry_delay=60)
 def expire_due_reservations(self, tenant_id=None):
-    tenants = Tenant.objects.filter(is_active=True) if tenant_id is None else Tenant.objects.filter(pk=tenant_id)
+    tenants = Tenant.objects.active().filter(is_deleted=False)
+    if tenant_id is not None:
+        tenants = tenants.filter(pk=tenant_id)
     totals = {"tenants": 0, "expired": 0}
     for tenant in tenants:
         try:

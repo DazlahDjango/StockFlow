@@ -1,9 +1,9 @@
 # apps/sales/api/views/order_approval.py
 
-from rest_framework import viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
 
+from apps.sales.api.views.base import SalesBaseViewSet
 from apps.sales.api.permissions.order import (
     CanApproveOrders,
     CanRejectOrders,
@@ -21,7 +21,7 @@ from apps.sales.services.order.order_approval import OrderApprovalService
 __all__ = ["OrderApprovalViewSet"]
 
 
-class OrderApprovalViewSet(viewsets.GenericViewSet):
+class OrderApprovalViewSet(SalesBaseViewSet):
     def get_permissions(self):
         if self.action in {"pending"}:
             return [CanViewOrders()]

@@ -62,6 +62,7 @@ from apps.suppliers.constants import (
     SUPPLIER_TIMEZONE_MAX_LENGTH,
     SUPPLIER_VAT_NUMBER_MAX_LENGTH,
     SUPPLIER_WEBSITE_MAX_LENGTH,
+    ISO_4217_CURRENCIES,
 )
 
 EMAIL_VALIDATOR = EmailValidator()
@@ -191,6 +192,8 @@ def validate_supplier_currency(value):
     text = _clean_text(value, SUPPLIER_CURRENCY_MAX_LENGTH, field="currency").upper()
     if not CURRENCY_PATTERN.match(text):
         raise ValidationError("Currency must be a 3-letter ISO 4217 code.")
+    if text not in ISO_4217_CURRENCIES:
+        raise ValidationError(f"'{text}' is not a recognized ISO 4217 currency code.")
     return text
 
 
@@ -379,21 +382,21 @@ def validate_bank_branch(value):
 
 
 def validate_bank_swift(value):
-    text = _clean_text(value, SUPPLIER_BANK_SWIFT_MAX_LENGTH, field="swift").upper()
+    text = _clean_text(value, SUPPLIER_BANK_SWIFT_MAX_LENGTH, field="swift", allow_empty=True).upper()
     if text and not SWIFT_PATTERN.match(text):
         raise ValidationError("SWIFT/BIC code is invalid.")
     return text
 
 
 def validate_bank_iban(value):
-    text = _clean_text(value, SUPPLIER_BANK_IBAN_MAX_LENGTH, field="iban").replace(" ", "").upper()
+    text = _clean_text(value, SUPPLIER_BANK_IBAN_MAX_LENGTH, field="iban", allow_empty=True).replace(" ", "").upper()
     if text and not IBAN_PATTERN.match(text):
         raise ValidationError("IBAN is invalid.")
     return text
 
 
 def validate_bank_routing(value):
-    text = _clean_text(value, SUPPLIER_BANK_ROUTING_MAX_LENGTH, field="routing").upper()
+    text = _clean_text(value, SUPPLIER_BANK_ROUTING_MAX_LENGTH, field="routing", allow_empty=True).upper()
     if text and not ROUTING_PATTERN.match(text):
         raise ValidationError("Bank routing number contains invalid characters.")
     return text

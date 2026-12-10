@@ -52,8 +52,10 @@ class SupplierBankAccountViewSet(SupplierNestedViewSet):
     def list(self, request, supplier_id=None):
         supplier = self.get_parent_supplier()
         accounts = self.service_call(list_bank_accounts, supplier=supplier)
-        return self.success(SupplierBankAccountListSerializer(accounts, many=True, context=self.get_serializer_context()).data)
-
+        page = int(request.query_params.get("page", 1) or 1)
+        page_size = int(request.query_params.get("page_size", 25) or 25)
+        return self.paginated_list(accounts, serializer_class=SupplierBankAccountListSerializer, page=page, page_size=page_size)
+        
     def retrieve(self, request, supplier_id=None, account_id=None):
         account = self.service_call(get_bank_account, account_id=account_id)
         return self.success(SupplierBankAccountDetailSerializer(account, context=self.get_serializer_context()).data)

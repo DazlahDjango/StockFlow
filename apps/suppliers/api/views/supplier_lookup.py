@@ -17,6 +17,7 @@ __all__ = ["SupplierLookupViewSet"]
 
 class SupplierLookupViewSet(SupplierBaseViewSet):
     permission_classes = (IsSupplierTenantMember, CanViewSuppliers)
+    lookup_url_kwarg = "supplier_id"
 
     @action(detail=False, methods=["get"], url_path="lookup")
     def lookup(self, request):

@@ -173,8 +173,8 @@ def validate_unit_price(value, *, allow_zero=False):
         raise ValidationError("Unit price cannot be negative.")
     if not allow_zero and price == 0:
         raise ValidationError("Unit price must be greater than zero.")
-    exponent = price.as_tuple().exponent
-    if isinstance(exponent, int) and exponent < -SALES_MONEY_DECIMAL_PLACES:
+    precision = Decimal(1).scaleb(-SALES_MONEY_DECIMAL_PLACES)
+    if price != price.quantize(precision):
         raise ValidationError(f"Unit price supports at most {SALES_MONEY_DECIMAL_PLACES} decimal places.")
     return price
 

@@ -1,6 +1,6 @@
 # apps/sales/api/views/customer_contact.py
 
-from rest_framework import status, viewsets
+from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.response import Response
 
@@ -14,6 +14,7 @@ from apps.sales.api.serializers.customer_contact import (
     CustomerContactUpdateSerializer,
 )
 from apps.sales.api.throttles import SalesReadThrottle, SalesWriteThrottle
+from apps.sales.api.views.base import SalesBaseViewSet
 from apps.sales.exceptions import CustomerContactNotFound
 from apps.sales.models import CustomerContact
 from apps.sales.selectors.customer import CustomerSelector
@@ -22,7 +23,7 @@ from apps.sales.services.customer.customer_contact import CustomerContactService
 __all__ = ["CustomerContactViewSet"]
 
 
-class CustomerContactViewSet(viewsets.GenericViewSet):
+class CustomerContactViewSet(SalesBaseViewSet):
     pagination_class = SalesPagination
     filterset_class = CustomerContactFilter
 

@@ -179,7 +179,7 @@ class OrderLineManagementService:
         remaining = order.lines.active().exclude(pk=line.pk).count()
         if remaining == 0:
             raise SalesValidationError("An order must retain at least one line.")
-        line.soft_delete(by=actor.user_id)
+        line.soft_delete(by=actor.user)
         OrderLineManagementService._recompute_order_totals(order)
         SalesAudit.record_order_line(line=line, actor=actor.user_id, event_code="sales.order_updated", request=request)
         return line

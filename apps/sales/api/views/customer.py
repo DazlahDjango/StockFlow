@@ -1,6 +1,6 @@
 # apps/sales/api/views/customer.py
 
-from rest_framework import status, viewsets
+from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.response import Response
 
@@ -23,13 +23,14 @@ from apps.sales.api.serializers.customer import (
     CustomerUpdateSerializer,
 )
 from apps.sales.api.throttles import SalesReadThrottle, SalesSensitiveThrottle, SalesWriteThrottle
+from apps.sales.api.views.base import SalesBaseViewSet
 from apps.sales.selectors.customer import CustomerSelector
 from apps.sales.services.customer.customer_management import CustomerManagementService
 
 __all__ = ["CustomerViewSet"]
 
 
-class CustomerViewSet(viewsets.GenericViewSet):
+class CustomerViewSet(SalesBaseViewSet):
     pagination_class = SalesPagination
     filterset_class = CustomerFilter
 

@@ -1,11 +1,12 @@
 # apps/sales/api/views/sales_note.py
 
-from rest_framework import status, viewsets
+from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.response import Response
 
 from apps.sales.api.filters.sales_note import SalesNoteFilter
 from apps.sales.api.pagination import SalesPagination
+from apps.sales.api.views.base import SalesBaseViewSet
 from apps.sales.api.permissions.note import (
     CanCreateNotes,
     CanDeleteNotes,
@@ -26,7 +27,7 @@ from apps.sales.models import SalesNote
 __all__ = ["SalesNoteViewSet"]
 
 
-class SalesNoteViewSet(viewsets.GenericViewSet):
+class SalesNoteViewSet(SalesBaseViewSet):
     pagination_class = SalesPagination
     filterset_class = SalesNoteFilter
 
@@ -102,7 +103,7 @@ class SalesNoteViewSet(viewsets.GenericViewSet):
         from apps.sales.services.sales_audit.sales_audit import SalesAudit
         SalesAssertions.assert_policy(self._actor(), SalesPolicyCode.NOTE_DELETE)
         SalesAssertions.assert_note_in_tenant(self._actor(), note)
-        note.soft_delete(by=self._actor().user_id)
+        note.soft_delete(by=self._actor().user)
         SalesAudit.record_note(note=note, actor=self._actor().user_id, event_code="sales.note_deleted", request=request)
         return Response(status=status.HTTP_204_NO_CONTENT)
 

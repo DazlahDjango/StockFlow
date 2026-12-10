@@ -13,14 +13,11 @@ class FulfilmentQuerySet(SalesQuerySet):
     def with_warehouse(self):
         return self.select_related("warehouse")
 
-    def with_lines(self):
-        return self.prefetch_related("lines")
-
     def with_dispatch(self):
         return self.select_related("dispatch")
 
     def with_full_detail(self):
-        return self.with_tenant().with_order().with_warehouse().with_lines().with_dispatch().with_actor()
+        return self.with_tenant().with_order().with_warehouse().with_dispatch().with_actor()
 
     def by_order(self, order):
         if order is None:

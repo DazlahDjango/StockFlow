@@ -41,8 +41,10 @@ class SupplierAddressViewSet(SupplierNestedViewSet):
     def list(self, request, supplier_id=None):
         supplier = self.get_parent_supplier()
         addresses = self.service_call(list_addresses, supplier=supplier)
-        return self.success(SupplierAddressListSerializer(addresses, many=True, context=self.get_serializer_context()).data)
-
+        page = int(request.query_params.get("page", 1) or 1)
+        page_size = int(request.query_params.get("page_size", 25) or 25)
+        return self.paginated_list(addresses, serializer_class=SupplierAddressListSerializer, page=page, page_size=page_size)
+        
     def retrieve(self, request, supplier_id=None, address_id=None):
         address = self.service_call(get_address, address_id=address_id)
         return self.success(SupplierAddressDetailSerializer(address, context=self.get_serializer_context()).data)

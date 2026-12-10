@@ -1,6 +1,6 @@
 # apps/sales/api/views/dispatch.py
 
-from rest_framework import status, viewsets
+from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.response import Response
 
@@ -20,6 +20,7 @@ from apps.sales.api.serializers.dispatch import (
     DispatchListSerializer,
 )
 from apps.sales.api.throttles import SalesReadThrottle, SalesWriteThrottle
+from apps.sales.api.views.base import SalesBaseViewSet
 from apps.sales.selectors.dispatch import DispatchSelector
 from apps.sales.selectors.fulfilment import FulfilmentSelector
 from apps.sales.services.fulfilment.dispatch import DispatchService
@@ -27,7 +28,7 @@ from apps.sales.services.fulfilment.dispatch import DispatchService
 __all__ = ["DispatchViewSet"]
 
 
-class DispatchViewSet(viewsets.GenericViewSet):
+class DispatchViewSet(SalesBaseViewSet):
     pagination_class = SalesPagination
     filterset_class = DispatchFilter
 

@@ -1,5 +1,7 @@
 # apps/sales/selectors/sales_order.py
 
+from django.core.exceptions import ValidationError
+
 from apps.sales.access.assertions import SalesAssertions
 from apps.sales.access.policies import SalesPolicyCode
 from apps.sales.access.scoping import SalesScoping
@@ -48,7 +50,12 @@ class SalesOrderSelector:
     def get_order(*, actor, order_id):
         SalesAssertions.assert_policy(actor, SalesPolicyCode.ORDER_VIEW)
         qs = SalesOrderSelector._qs(actor)
-        order = qs.with_full_detail().filter(pk=order_id).first()
+        try:
+            order_id = SalesOrder._meta.pk.to_python(order_id)
+        except (TypeError, ValueError, ValidationError):
+            order = None
+        else:
+            order = qs.with_full_detail().filter(pk=order_id).first()
         if order is None:
             raise OrderNotFound("Sales order not found.")
         SalesAssertions.assert_order_in_tenant(actor, order)

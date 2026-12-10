@@ -67,6 +67,10 @@ class SalesAudit:
 
     @classmethod
     def record(cls, *, event_code, actor=None, tenant=None, target_type=None, target_id=None, before=None, after=None, metadata=None, request=None):
+        if actor is not None and not hasattr(actor, "_meta") and not hasattr(actor, "user"):
+            from apps.accounts.models import User
+
+            actor = User.objects.get(pk=actor)
         return record_audit(
             action=cls._resolve_action(event_code),
             actor=actor,

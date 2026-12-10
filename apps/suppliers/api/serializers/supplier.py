@@ -35,6 +35,7 @@ from apps.suppliers.validators import (
 
 __all__ = [
     "SupplierBulkUpdateSerializer",
+    "SupplierBlockSerializer",
     "SupplierCapabilitySerializer",
     "SupplierCategoryLinkSerializer",
     "SupplierCreateSerializer",
@@ -101,6 +102,10 @@ class SupplierStatusUpdateSerializer(serializers.Serializer):
     reason = serializers.CharField(required=False, allow_blank=True, default="")
 
 
+class SupplierBlockSerializer(serializers.Serializer):
+    reason = serializers.CharField(required=False, allow_blank=True, default="")
+
+
 class SupplierTagSerializer(serializers.Serializer):
     tag = serializers.CharField()
 
@@ -143,8 +148,8 @@ class SupplierListSerializer(SupplierTimestampedSerializer):
 
 
 class SupplierDetailSerializer(SupplierSoftDeleteSerializer):
-    primary_contact_id = serializers.UUIDField(read_only=True)
-    primary_bank_account_id = serializers.UUIDField(read_only=True)
+    primary_contact_id = serializers.IntegerField(read_only=True)
+    primary_bank_account_id = serializers.IntegerField(read_only=True)
     category_ids = serializers.SerializerMethodField()
 
     class Meta:

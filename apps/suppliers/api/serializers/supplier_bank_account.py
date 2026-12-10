@@ -93,7 +93,11 @@ class SupplierBankAccountDetailSerializer(SupplierSoftDeleteSerializer):
             "deleted_at",
             "deleted_by_id",
         )
-        read_only_fields = fields
+        read_only_fields = tuple(
+            field
+            for field in fields
+            if field not in {"account_number", "iban", "swift", "routing"}
+        )
         extra_kwargs = {
             "account_number": {"write_only": True},
             "iban": {"write_only": True},

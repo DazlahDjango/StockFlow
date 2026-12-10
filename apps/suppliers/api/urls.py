@@ -8,7 +8,6 @@ from apps.suppliers.api.views import (
     SupplierContactViewSet,
     SupplierDocumentViewSet,
     SupplierImportExportViewSet,
-    SupplierLifecycleViewSet,
     SupplierLookupViewSet,
     SupplierNoteViewSet,
     SupplierQuotaViewSet,

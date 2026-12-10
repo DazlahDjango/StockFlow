@@ -100,7 +100,7 @@ class CustomerCreateSerializer(ActorContextMixin, serializers.Serializer):
     tax_identifier = serializers.CharField(required=False, allow_blank=True, max_length=64)
     registration_number = serializers.CharField(required=False, allow_blank=True, max_length=64)
     sales_rep_id = serializers.UUIDField(required=False, allow_null=True)
-    parent_customer_id = serializers.UUIDField(required=False, allow_null=True)
+    parent_customer_id = serializers.IntegerField(required=False, allow_null=True)
     external_reference = serializers.CharField(required=False, allow_blank=True, max_length=128)
     notes = serializers.CharField(required=False, allow_blank=True)
     tags = serializers.ListField(child=serializers.CharField(max_length=64), required=False)

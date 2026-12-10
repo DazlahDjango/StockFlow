@@ -1,11 +1,11 @@
 # apps/sales/managers/customer_contact.py
 
 from django.db import models
-
+from .base import SoftDeleteSalesManager
 from apps.sales.querysets.customer_contact import CustomerContactQuerySet
 
 
-class CustomerContactManager(models.Manager.from_queryset(CustomerContactQuerySet)):
+class CustomerContactManager(SoftDeleteSalesManager.from_queryset(CustomerContactQuerySet)):
     def for_tenant(self, tenant):
         return self.get_queryset().for_tenant(tenant)
 

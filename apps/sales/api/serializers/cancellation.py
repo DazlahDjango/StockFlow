@@ -63,7 +63,7 @@ class CancellationDetailSerializer(TenantScopedSerializerMixin, serializers.Mode
 
 
 class CancellationRequestSerializer(serializers.Serializer):
-    order_id = serializers.UUIDField()
+    order_id = serializers.IntegerField()
     reason = serializers.ChoiceField(choices=CancellationReason.choices)
     reason_details = serializers.CharField(required=False, allow_blank=True, max_length=500)
 

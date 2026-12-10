@@ -71,7 +71,7 @@ class DispatchDetailSerializer(TenantScopedSerializerMixin, serializers.ModelSer
 
 
 class DispatchCreateSerializer(serializers.Serializer):
-    fulfilment_id = serializers.UUIDField()
+    fulfilment_id = serializers.IntegerField()
     carrier = serializers.CharField(required=False, allow_blank=True, max_length=128)
     tracking_number = serializers.CharField(required=False, allow_blank=True, max_length=128)
     expected_delivery_at = serializers.DateTimeField(required=False, allow_null=True)

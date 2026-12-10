@@ -48,8 +48,10 @@ class SupplierNoteViewSet(SupplierNestedViewSet):
     def list(self, request, supplier_id=None):
         supplier = self.get_parent_supplier()
         notes = self.service_call(list_notes, supplier=supplier)
-        return self.success(SupplierNoteListSerializer(notes, many=True, context=self.get_serializer_context()).data)
-
+        page = int(request.query_params.get("page", 1) or 1)
+        page_size = int(request.query_params.get("page_size", 25) or 25)
+        return self.paginated_list(notes, serializer_class=SupplierNoteListSerializer, page=page, page_size=page_size)
+        
     def retrieve(self, request, supplier_id=None, note_id=None):
         note = self.service_call(get_note, note_id=note_id)
         return self.success(SupplierNoteDetailSerializer(note, context=self.get_serializer_context()).data)

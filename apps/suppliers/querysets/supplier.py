@@ -29,8 +29,8 @@ class SupplierQuerySet(SupplierScopedQuerySet):
         return self.filter(status__in=list(SUPPLIER_INACTIVE_STATUSES))
 
     def purchasable(self):
-        return self.filter(status__in=list(SUPPLIER_PURCHASABLE_STATUSES), is_deleted=False)
-
+        return self.filter(status__in=list(SUPPLIER_PURCHASABLE_STATUSES), is_blocked_for_procurement=False, is_deleted=False)
+        
     def terminal(self):
         return self.filter(status__in=list(SUPPLIER_TERMINAL_STATUSES))
 

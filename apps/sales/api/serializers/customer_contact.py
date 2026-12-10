@@ -67,7 +67,7 @@ class CustomerContactDetailSerializer(TenantScopedSerializerMixin, serializers.M
 
 
 class CustomerContactCreateSerializer(ActorContextMixin, serializers.Serializer):
-    customer_id = serializers.UUIDField()
+    customer_id = serializers.IntegerField()
     contact_type = serializers.ChoiceField(choices=ContactType.choices, required=False, default=ContactType.GENERAL)
     first_name = serializers.CharField(max_length=128)
     last_name = serializers.CharField(required=False, allow_blank=True, max_length=128)

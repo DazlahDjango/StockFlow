@@ -16,13 +16,22 @@ class AvailabilityChecker:
         self.actor = actor
 
     def check_product(self, *, product_id, requested_quantity, warehouse_id=None, allow_backorder=None):
+        permitted_backorder = AvailabilityPolicyService.allow_backorder(self.actor) if allow_backorder is None else bool(allow_backorder)
         if product_id is None:
-            return {"available": False, "available_quantity": Decimal("0"), "requested": Decimal(str(requested_quantity or 0)), "shortfall": Decimal(str(requested_quantity or 0))}
+            requested = Decimal(str(requested_quantity or 0))
+            return {
+                "product_id": None,
+                "warehouse_id": warehouse_id,
+                "requested": requested,
+                "available_quantity": Decimal("0"),
+                "shortfall": requested,
+                "available": requested == 0 or permitted_backorder,
+                "backorder_permitted": permitted_backorder,
+            }
         snapshot = AvailabilityQueryService.get_product_availability(actor=self.actor, product_id=product_id, warehouse_id=warehouse_id)
         available = snapshot["available_quantity"]
         requested = Decimal(str(requested_quantity or 0))
         shortfall = max(requested - available, Decimal("0"))
-        permitted_backorder = AvailabilityPolicyService.allow_backorder(self.actor) if allow_backorder is None else bool(allow_backorder)
         available_flag = shortfall == 0 or permitted_backorder
         return {
             "product_id": product_id,

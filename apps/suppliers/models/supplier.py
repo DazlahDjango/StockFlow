@@ -82,6 +82,7 @@ class Supplier(TenantScopedModel):
     description = models.TextField(max_length=SUPPLIER_DESCRIPTION_MAX_LENGTH, blank=True, default="")
     notes = models.TextField(max_length=SUPPLIER_NOTES_MAX_LENGTH, blank=True, default="")
     tags = models.JSONField(default=list, blank=True)
+    categories = models.ManyToManyField("suppliers.SupplierCategory", related_name="suppliers", blank=True)
     capabilities = models.JSONField(default=list, blank=True)
     custom_fields = models.JSONField(default=dict, blank=True)
     credit_limit = models.DecimalField(max_digits=18, decimal_places=2, null=True, blank=True, validators=[MinValueValidator(0)])

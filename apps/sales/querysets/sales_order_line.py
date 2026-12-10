@@ -19,14 +19,11 @@ class SalesOrderLineQuerySet(SalesQuerySet):
     def with_reservations(self):
         return self.prefetch_related("reservations")
 
-    def with_fulfilments(self):
-        return self.prefetch_related("fulfilments")
-
     def with_returns(self):
         return self.prefetch_related("return_lines")
 
     def with_full_detail(self):
-        return self.with_tenant().with_order().with_product().with_warehouse().with_reservations().with_fulfilments().with_returns().with_actor()
+        return self.with_tenant().with_order().with_product().with_warehouse().with_reservations().with_returns().with_actor()
 
     def by_order(self, order):
         if order is None:

@@ -28,16 +28,12 @@ class OrderSequenceService:
         prefix = _SEQUENCE_DEFAULTS.get(key)
         if prefix is None:
             raise ConfigurationInvalid(f"Unknown sequence key '{key}'.")
-        sequence, _ = SalesSequence.all_objects.get_or_create(
-            tenant=tenant,
+        tenant_id = getattr(tenant, "pk", tenant)
+        sequence, _ = SalesSequence.objects.get_or_create(
+            tenant_id=tenant_id,
             key=key,
             defaults={"prefix": prefix, "current_value": 0, "padding": 6},
         )
-        if sequence.is_deleted:
-            sequence.is_deleted = False
-            sequence.deleted_at = None
-            sequence.deleted_by = None
-            sequence.save(update_fields=["is_deleted", "deleted_at", "deleted_by", "updated_at"])
         return sequence
 
     @staticmethod
@@ -69,7 +65,8 @@ class OrderSequenceService:
     @staticmethod
     @transaction.atomic
     def reset_sequence(*, tenant, key):
-        sequence = SalesSequence.objects.select_for_update().filter(tenant=tenant, key=key).first()
+        tenant_id = getattr(tenant, "pk", tenant)
+        sequence = SalesSequence.objects.select_for_update().filter(tenant_id=tenant_id, key=key).first()
         if sequence is None:
             raise SalesSequenceNotFound(f"Sequence '{key}' does not exist.")
         sequence.current_value = 0
@@ -79,7 +76,8 @@ class OrderSequenceService:
     @staticmethod
     @transaction.atomic
     def peek_number(*, tenant, key):
-        sequence = SalesSequence.objects.filter(tenant=tenant, key=key).first()
+        tenant_id = getattr(tenant, "pk", tenant)
+        sequence = SalesSequence.objects.filter(tenant_id=tenant_id, key=key).first()
         if sequence is None:
             return None
         return (sequence.current_value or 0) + 1

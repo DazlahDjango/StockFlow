@@ -3,7 +3,7 @@
 from django.db import models
 
 from apps.common.models.timestamped import TimeStampedModel
-from apps.sales.managers.sales_policy import SalesPolicyManager
+from apps.sales.managers.base import SalesManager
 
 
 class SalesSequence(TimeStampedModel):
@@ -15,7 +15,7 @@ class SalesSequence(TimeStampedModel):
     reset_policy = models.CharField(max_length=16, default="never")
     last_reset_at = models.DateTimeField(null=True, blank=True)
 
-    objects = SalesPolicyManager()
+    objects = SalesManager()
 
     class Meta:
         db_table = "sales_sequence"

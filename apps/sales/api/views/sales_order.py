@@ -1,6 +1,6 @@
 # apps/sales/api/views/sales_order.py
 
-from rest_framework import status, viewsets
+from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.response import Response
 
@@ -24,10 +24,11 @@ from apps.sales.api.serializers.sales_order import (
     SalesOrderUpdateSerializer,
 )
 from apps.sales.api.throttles import (
+    SalesExportThrottle,
     SalesReadThrottle,
-    SalesSensitiveThrottle,
     SalesWriteThrottle,
 )
+from apps.sales.api.views.base import SalesBaseViewSet
 from apps.sales.selectors.sales_order import SalesOrderSelector
 from apps.sales.services.order.order_cancellation import OrderCancellationService
 from apps.sales.services.order.order_creation import OrderCreationService
@@ -36,7 +37,7 @@ from apps.sales.services.order.order_status_transition import OrderStatusTransit
 __all__ = ["SalesOrderViewSet"]
 
 
-class SalesOrderViewSet(viewsets.GenericViewSet):
+class SalesOrderViewSet(SalesBaseViewSet):
     pagination_class = SalesPagination
     filter_backends = ()
     filterset_class = SalesOrderFilter
@@ -69,7 +70,7 @@ class SalesOrderViewSet(viewsets.GenericViewSet):
         if self.action in {"list", "retrieve", "pending_availability"}:
             return [SalesReadThrottle()]
         if self.action in {"export"}:
-            return [SalesSensitiveThrottle()]
+            return [SalesExportThrottle()]
         return [SalesWriteThrottle()]
 
     def get_queryset(self):
@@ -127,7 +128,12 @@ class SalesOrderViewSet(viewsets.GenericViewSet):
     def confirm(self, request, pk=None):
         from apps.sales.services.order.order_confirmation import OrderConfirmationService
         order = SalesOrderSelector.get_order(actor=self._actor(), order_id=pk)
-        order = OrderConfirmationService.confirm(actor=self._actor(), order=order, request=request)
+        order = OrderConfirmationService.confirm(
+            actor=self._actor(),
+            order=order,
+            request=request,
+            skip_availability=bool(request.data.get("skip_availability", False)),
+        )
         return Response(SalesOrderDetailSerializer(order, context={"request": request}).data)
 
     @action(detail=True, methods=["post"], url_path="hold")

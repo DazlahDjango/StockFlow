@@ -1,11 +1,11 @@
 # apps/sales/managers/sales_order.py
 
 from django.db import models
-
+from .base import SoftDeleteSalesManager
 from apps.sales.querysets.sales_order import SalesOrderQuerySet
 
 
-class SalesOrderManager(models.Manager.from_queryset(SalesOrderQuerySet)):
+class SalesOrderManager(SoftDeleteSalesManager.from_queryset(SalesOrderQuerySet)):
     def for_tenant(self, tenant):
         return self.get_queryset().for_tenant(tenant)
 

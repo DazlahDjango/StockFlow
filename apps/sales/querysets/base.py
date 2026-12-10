@@ -52,3 +52,6 @@ class SalesQuerySet(models.QuerySet):
 
     def with_actor(self):
         return self.select_related("created_by", "updated_by")
+
+    def newest_first(self):
+        return self.order_by("-created_at")
