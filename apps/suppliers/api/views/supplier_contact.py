@@ -11,6 +11,7 @@ from apps.suppliers.api.serializers import (
     SupplierContactUpdateSerializer,
 )
 from apps.suppliers.api.views.base import SupplierNestedViewSet
+from apps.suppliers.models import SupplierContact
 from apps.suppliers.services.contact import (
     create_contact,
     delete_contact,
@@ -26,6 +27,7 @@ __all__ = ["SupplierContactViewSet"]
 
 
 class SupplierContactViewSet(SupplierNestedViewSet):
+    queryset = SupplierContact.objects.none()
     permission_classes = (IsSupplierTenantMember, CanViewSupplier)
     filter_backends = (SupplierContactFilter,)
     filter_class = SupplierContactFilter

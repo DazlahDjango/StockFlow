@@ -28,6 +28,8 @@ __all__ = ["SalesNoteViewSet"]
 
 
 class SalesNoteViewSet(SalesBaseViewSet):
+    queryset = SalesNote.objects.none()
+    serializer_class = SalesNoteDetailSerializer
     pagination_class = SalesPagination
     filterset_class = SalesNoteFilter
 
@@ -51,8 +53,11 @@ class SalesNoteViewSet(SalesBaseViewSet):
         return getattr(self.request, "sales_actor", None)
 
     def _qs(self):
-        qs = SalesNote.objects.for_tenant(self._actor().tenant_id).active()
-        return SalesScoping.note_queryset(qs, self._actor())
+        actor = self._actor()
+        if actor is None or not getattr(actor, "tenant_id", None):
+            return SalesNote.objects.none()
+        qs = SalesNote.objects.for_tenant(actor.tenant_id).active()
+        return SalesScoping.note_queryset(qs, actor)
 
     def list(self, request, *args, **kwargs):
         qs = self._qs()

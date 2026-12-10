@@ -18,6 +18,7 @@ from apps.suppliers.api.serializers import (
     SupplierBankAccountUpdateSerializer,
 )
 from apps.suppliers.api.views.base import SupplierNestedViewSet
+from apps.suppliers.models import SupplierBankAccount
 from apps.suppliers.services.bank_account import (
     create_bank_account,
     delete_bank_account,
@@ -35,6 +36,7 @@ __all__ = ["SupplierBankAccountViewSet"]
 
 
 class SupplierBankAccountViewSet(SupplierNestedViewSet):
+    queryset = SupplierBankAccount.objects.none()
     permission_classes = (IsSupplierTenantMember, CanViewSupplier)
     filter_backends = (SupplierBankAccountFilter,)
     filter_class = SupplierBankAccountFilter

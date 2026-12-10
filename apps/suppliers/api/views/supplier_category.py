@@ -12,6 +12,7 @@ from apps.suppliers.api.serializers import (
     SupplierCategoryUpdateSerializer,
 )
 from apps.suppliers.api.views.base import SupplierBaseViewSet
+from apps.suppliers.models import SupplierCategory
 from apps.suppliers.services.category import (
     create_category,
     delete_category,
@@ -27,6 +28,7 @@ __all__ = ["SupplierCategoryViewSet"]
 
 
 class SupplierCategoryViewSet(SupplierBaseViewSet):
+    queryset = SupplierCategory.objects.none()
     permission_classes = (IsSupplierTenantMember, CanManageSupplierCategories)
     filter_backends = (SupplierCategoryFilter,)
     filter_class = SupplierCategoryFilter

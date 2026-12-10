@@ -21,6 +21,7 @@ __all__ = ["ProductImageViewSet"]
 
 
 class ProductImageViewSet(CatalogBaseViewSet):
+    queryset = ProductImage.objects.none()
     catalog_required_policies = ()
     catalog_write_scope = "cat--write"
 

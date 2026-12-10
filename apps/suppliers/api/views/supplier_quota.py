@@ -8,6 +8,7 @@ from apps.suppliers.api.serializers import (
     SupplierQuotaUpdateSerializer,
 )
 from apps.suppliers.api.views.base import SupplierBaseViewSet
+from apps.suppliers.models import SupplierQuota
 from apps.suppliers.services.quota import (
     decrement_usage,
     ensure_default_quotas,
@@ -25,6 +26,7 @@ __all__ = ["SupplierQuotaViewSet"]
 
 
 class SupplierQuotaViewSet(SupplierBaseViewSet):
+    queryset = SupplierQuota.objects.none()
     permission_classes = (IsSupplierTenantMember, CanManageSupplierQuotas)
     lookup_url_kwarg = "key"
 

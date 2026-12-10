@@ -19,6 +19,7 @@ from apps.sales.api.serializers.reservation import (
 )
 from apps.sales.api.throttles import SalesReadThrottle, SalesWriteThrottle
 from apps.sales.api.views.base import SalesBaseViewSet
+from apps.sales.models import Reservation
 from apps.sales.selectors.reservation import ReservationSelector
 from apps.sales.services.reservation.reservation_creation import ReservationCreationService
 from apps.sales.services.reservation.reservation_release import ReservationReleaseService
@@ -27,6 +28,8 @@ __all__ = ["ReservationViewSet"]
 
 
 class ReservationViewSet(SalesBaseViewSet):
+    queryset = Reservation.objects.none()
+    serializer_class = ReservationDetailSerializer
     pagination_class = SalesPagination
     filterset_class = ReservationFilter
 

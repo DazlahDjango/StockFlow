@@ -22,6 +22,9 @@ __all__ = ["OrderCancellationViewSet"]
 
 
 class OrderCancellationViewSet(SalesBaseViewSet):
+    queryset = Cancellation.objects.none()
+    serializer_class = CancellationDetailSerializer
+
     def get_permissions(self):
         return [CanCancelOrders()]
 

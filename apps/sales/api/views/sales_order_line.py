@@ -25,6 +25,8 @@ __all__ = ["SalesOrderLineViewSet"]
 
 
 class SalesOrderLineViewSet(SalesBaseViewSet):
+    queryset = SalesOrderLine.objects.none()
+    serializer_class = SalesOrderLineDetailSerializer
     pagination_class = SalesPagination
     filterset_class = SalesOrderLineFilter
     lookup_field = "pk"

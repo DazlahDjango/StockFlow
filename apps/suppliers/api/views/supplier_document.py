@@ -14,6 +14,7 @@ from apps.suppliers.api.serializers import (
     SupplierDocumentUpdateSerializer,
 )
 from apps.suppliers.api.views.base import SupplierNestedViewSet
+from apps.suppliers.models import SupplierDocument
 from apps.suppliers.services.document import (
     approve_document,
     build_document_download_url,
@@ -34,6 +35,7 @@ __all__ = ["SupplierDocumentViewSet"]
 
 
 class SupplierDocumentViewSet(SupplierNestedViewSet):
+    queryset = SupplierDocument.objects.none()
     permission_classes = (IsSupplierTenantMember, CanViewSupplier)
     filter_backends = (SupplierDocumentFilter,)
     filter_class = SupplierDocumentFilter

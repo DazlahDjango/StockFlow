@@ -24,6 +24,7 @@ __all__ = ["CategoryViewSet"]
 
 
 class CategoryViewSet(CatalogBaseViewSet):
+    queryset = Category.objects.none()
     catalog_required_policies = ()
     catalog_write_scope = "cat--write"
 

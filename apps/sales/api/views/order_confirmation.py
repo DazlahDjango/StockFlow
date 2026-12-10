@@ -8,6 +8,7 @@ from apps.sales.api.permissions.order import CanEditOrders, CanViewOrders
 from apps.sales.api.views.base import SalesBaseViewSet
 from apps.sales.api.serializers.sales_order import SalesOrderDetailSerializer
 from apps.sales.api.throttles import SalesWriteThrottle
+from apps.sales.models import SalesOrder
 from apps.sales.selectors.sales_order import SalesOrderSelector
 from apps.sales.services.order.order_confirmation import OrderConfirmationService
 
@@ -15,6 +16,9 @@ __all__ = ["OrderConfirmationViewSet"]
 
 
 class OrderConfirmationViewSet(SalesBaseViewSet):
+    queryset = SalesOrder.objects.none()
+    serializer_class = SalesOrderDetailSerializer
+
     def get_permissions(self):
         if self.action in {"readiness"}:
             return [CanViewOrders()]

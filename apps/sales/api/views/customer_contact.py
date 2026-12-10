@@ -24,6 +24,8 @@ __all__ = ["CustomerContactViewSet"]
 
 
 class CustomerContactViewSet(SalesBaseViewSet):
+    queryset = CustomerContact.objects.none()
+    serializer_class = CustomerContactDetailSerializer
     pagination_class = SalesPagination
     filterset_class = CustomerContactFilter
 

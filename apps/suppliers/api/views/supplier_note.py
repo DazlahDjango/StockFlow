@@ -17,6 +17,7 @@ from apps.suppliers.api.serializers import (
     SupplierNoteVisibilitySerializer,
 )
 from apps.suppliers.api.views.base import SupplierNestedViewSet
+from apps.suppliers.models import SupplierNote
 from apps.suppliers.services.note import (
     change_note_visibility,
     create_note,
@@ -33,6 +34,7 @@ __all__ = ["SupplierNoteViewSet"]
 
 
 class SupplierNoteViewSet(SupplierNestedViewSet):
+    queryset = SupplierNote.objects.none()
     permission_classes = (IsSupplierTenantMember, CanViewSupplier)
     filter_backends = (SupplierNoteFilter,)
     filter_class = SupplierNoteFilter

@@ -13,7 +13,7 @@ class StockBalanceSerializer(serializers.ModelSerializer):
         fields = ("id", "product", "warehouse", "quantity_on_hand", "quantity_reserved", "available", "last_movement", "updated_at")
         read_only_fields = fields
 
-    def get_available(self, obj):
+    def get_available(self, obj) -> str:
         value = obj.quantity_on_hand - obj.quantity_reserved
         return str(value if value > 0 else 0)
 

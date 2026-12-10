@@ -1,4 +1,5 @@
 from rest_framework import serializers
+from drf_spectacular.utils import extend_schema_field
 
 from apps.accounts.constants import Gender, UserStatus, UserType
 from apps.accounts.models.user import User
@@ -41,17 +42,19 @@ class UserSerializer(serializers.ModelSerializer):
         )
         read_only_fields = fields
 
-    def get_display_name(self, obj):
+    def get_display_name(self, obj) -> str:
         return obj.get_display_name()
 
-    def get_profile(self, obj):
+    @extend_schema_field(serializers.DictField(allow_null=True))
+    def get_profile(self, obj) -> dict | None:
         from apps.accounts.api.serializers.profile import UserProfileSerializer
         profile = getattr(obj, "profile", None)
         if profile is None:
             return None
         return UserProfileSerializer(profile, context=self.context).data
 
-    def get_permissions(self, obj):
+    @extend_schema_field(serializers.ListField(child=serializers.CharField()))
+    def get_permissions(self, obj) -> list[str]:
         actor = self.context.get("actor")
         if actor is None:
             return []

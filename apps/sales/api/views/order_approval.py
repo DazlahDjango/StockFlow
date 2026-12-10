@@ -15,6 +15,7 @@ from apps.sales.api.serializers.sales_order import (
     SalesOrderDetailSerializer,
 )
 from apps.sales.api.throttles import SalesSensitiveThrottle
+from apps.sales.models import SalesOrder
 from apps.sales.selectors.sales_order import SalesOrderSelector
 from apps.sales.services.order.order_approval import OrderApprovalService
 
@@ -22,6 +23,9 @@ __all__ = ["OrderApprovalViewSet"]
 
 
 class OrderApprovalViewSet(SalesBaseViewSet):
+    queryset = SalesOrder.objects.none()
+    serializer_class = SalesOrderDetailSerializer
+
     def get_permissions(self):
         if self.action in {"pending"}:
             return [CanViewOrders()]

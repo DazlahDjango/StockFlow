@@ -26,10 +26,14 @@ class CommonConfig(AppConfig):
 
     def ready(self):
         self._import_signals()
+        self._import_api_schema_extensions()
         self._verify_no_business_imports()
 
     def _import_signals(self):
         from apps.common import signals  # noqa: F401
+
+    def _import_api_schema_extensions(self):
+        from apps.common.api import schema  # noqa: F401
 
     def _verify_no_business_imports(self):
         if any(arg in ("migrate", "makemigrations") for arg in sys.argv):

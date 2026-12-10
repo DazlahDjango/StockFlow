@@ -11,6 +11,7 @@ from apps.suppliers.api.serializers import (
     SupplierAddressUpdateSerializer,
 )
 from apps.suppliers.api.views.base import SupplierNestedViewSet
+from apps.suppliers.models import SupplierAddress
 from apps.suppliers.services.address import (
     create_address,
     delete_address,
@@ -26,6 +27,7 @@ __all__ = ["SupplierAddressViewSet"]
 
 
 class SupplierAddressViewSet(SupplierNestedViewSet):
+    queryset = SupplierAddress.objects.none()
     permission_classes = (IsSupplierTenantMember, CanViewSupplier)
     filter_backends = (SupplierAddressFilter,)
     filter_class = SupplierAddressFilter

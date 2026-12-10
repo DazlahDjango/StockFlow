@@ -24,6 +24,7 @@ from apps.sales.api.serializers.customer import (
 )
 from apps.sales.api.throttles import SalesReadThrottle, SalesSensitiveThrottle, SalesWriteThrottle
 from apps.sales.api.views.base import SalesBaseViewSet
+from apps.sales.models import Customer
 from apps.sales.selectors.customer import CustomerSelector
 from apps.sales.services.customer.customer_management import CustomerManagementService
 
@@ -31,6 +32,8 @@ __all__ = ["CustomerViewSet"]
 
 
 class CustomerViewSet(SalesBaseViewSet):
+    queryset = Customer.objects.none()
+    serializer_class = CustomerDetailSerializer
     pagination_class = SalesPagination
     filterset_class = CustomerFilter
 

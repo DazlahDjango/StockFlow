@@ -21,6 +21,7 @@ from apps.sales.api.serializers.dispatch import (
 )
 from apps.sales.api.throttles import SalesReadThrottle, SalesWriteThrottle
 from apps.sales.api.views.base import SalesBaseViewSet
+from apps.sales.models import Dispatch
 from apps.sales.selectors.dispatch import DispatchSelector
 from apps.sales.selectors.fulfilment import FulfilmentSelector
 from apps.sales.services.fulfilment.dispatch import DispatchService
@@ -29,6 +30,8 @@ __all__ = ["DispatchViewSet"]
 
 
 class DispatchViewSet(SalesBaseViewSet):
+    queryset = Dispatch.objects.none()
+    serializer_class = DispatchDetailSerializer
     pagination_class = SalesPagination
     filterset_class = DispatchFilter
 

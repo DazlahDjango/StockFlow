@@ -21,6 +21,7 @@ __all__ = ["UnitOfMeasureViewSet"]
 
 
 class UnitOfMeasureViewSet(CatalogBaseViewSet):
+    queryset = UnitOfMeasure.objects.none()
     catalog_required_policies = ()
     catalog_write_scope = "cat--write"
 

@@ -19,6 +19,7 @@ from apps.sales.api.serializers.fulfilment import (
 )
 from apps.sales.api.throttles import SalesReadThrottle, SalesWriteThrottle
 from apps.sales.api.views.base import SalesBaseViewSet
+from apps.sales.models import Fulfilment
 from apps.sales.selectors.fulfilment import FulfilmentSelector
 from apps.sales.services.fulfilment.fulfilment_reversal import FulfilmentReversalService
 from apps.sales.services.fulfilment.fulfilment_state import FulfilmentStateService
@@ -29,6 +30,8 @@ __all__ = ["FulfilmentViewSet"]
 
 
 class FulfilmentViewSet(SalesBaseViewSet):
+    queryset = Fulfilment.objects.none()
+    serializer_class = FulfilmentDetailSerializer
     pagination_class = SalesPagination
     filterset_class = FulfilmentFilter
 

@@ -63,6 +63,7 @@ __all__ = ["SupplierViewSet"]
 
 
 class SupplierViewSet(SupplierBaseViewSet):
+    queryset = Supplier.objects.none()
     permission_classes = (IsSupplierTenantMember,)
     filter_backends = (SupplierFilter,)
     filter_class = SupplierFilter

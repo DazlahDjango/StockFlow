@@ -21,6 +21,8 @@ __all__ = ["SalesPolicyViewSet"]
 
 
 class SalesPolicyViewSet(SalesBaseViewSet):
+    queryset = SalesPolicy.objects.none()
+    serializer_class = SalesPolicyDetailSerializer
     pagination_class = SalesPagination
     filterset_class = SalesPolicyFilter
 

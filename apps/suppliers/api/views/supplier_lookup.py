@@ -5,6 +5,7 @@ from rest_framework.decorators import action
 from apps.suppliers.api.permissions import CanViewSuppliers, IsSupplierTenantMember
 from apps.suppliers.api.serializers import SupplierLookupSerializer, SupplierSummarySerializer
 from apps.suppliers.api.views.base import SupplierBaseViewSet
+from apps.suppliers.models import Supplier
 from apps.suppliers.services.helpers import coerce_str
 from apps.suppliers.services.supplier import (
     lookup_suppliers,
@@ -16,6 +17,7 @@ __all__ = ["SupplierLookupViewSet"]
 
 
 class SupplierLookupViewSet(SupplierBaseViewSet):
+    queryset = Supplier.objects.none()
     permission_classes = (IsSupplierTenantMember, CanViewSuppliers)
     lookup_url_kwarg = "supplier_id"
 

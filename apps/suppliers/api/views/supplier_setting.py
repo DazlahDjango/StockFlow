@@ -9,6 +9,7 @@ from apps.suppliers.api.serializers import (
     SupplierSettingUpdateSerializer,
 )
 from apps.suppliers.api.views.base import SupplierBaseViewSet
+from apps.suppliers.models import SupplierSetting
 from apps.suppliers.services.setting import (
     ensure_default_settings,
     get_all_settings,
@@ -23,6 +24,7 @@ __all__ = ["SupplierSettingViewSet"]
 
 
 class SupplierSettingViewSet(SupplierBaseViewSet):
+    queryset = SupplierSetting.objects.none()
     permission_classes = (IsSupplierTenantMember, CanManageSupplierSettings)
     lookup_url_kwarg = "key"
 

@@ -33,7 +33,7 @@ class SessionSerializer(serializers.ModelSerializer):
         )
         read_only_fields = fields
 
-    def get_is_current(self, obj):
+    def get_is_current(self, obj) -> bool:
         return str(obj.id) == str(self.context.get("session_id", ""))
 
     @staticmethod

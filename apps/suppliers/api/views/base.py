@@ -70,6 +70,7 @@ class SupplierBaseViewSet(GenericViewSet):
 
 class SupplierNestedViewSet(SupplierBaseViewSet):
     parent_lookup_url_kwarg = "supplier_id"
+    schema_path_integer_parameters = {"supplier_supplier_id"}
 
     def get_parent(self):
         from apps.suppliers.services.supplier import get_supplier

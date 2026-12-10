@@ -24,6 +24,7 @@ from apps.sales.api.serializers.return_order import (
 from apps.sales.api.serializers.return_order_line import ReturnOrderLineDispositionSerializer
 from apps.sales.api.throttles import SalesReadThrottle, SalesWriteThrottle
 from apps.sales.api.views.base import SalesBaseViewSet
+from apps.sales.models import ReturnOrder
 from apps.sales.selectors.return_order import ReturnOrderSelector
 from apps.sales.services import ReturnApprovalService
 from apps.sales.services import ReturnReceiptService
@@ -34,6 +35,8 @@ __all__ = ["ReturnOrderViewSet"]
 
 
 class ReturnOrderViewSet(SalesBaseViewSet):
+    queryset = ReturnOrder.objects.none()
+    serializer_class = ReturnOrderDetailSerializer
     pagination_class = SalesPagination
     filterset_class = ReturnOrderFilter
 

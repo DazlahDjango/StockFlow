@@ -29,6 +29,7 @@ from apps.sales.api.throttles import (
     SalesWriteThrottle,
 )
 from apps.sales.api.views.base import SalesBaseViewSet
+from apps.sales.models import SalesOrder
 from apps.sales.selectors.sales_order import SalesOrderSelector
 from apps.sales.services.order.order_cancellation import OrderCancellationService
 from apps.sales.services.order.order_creation import OrderCreationService
@@ -38,6 +39,8 @@ __all__ = ["SalesOrderViewSet"]
 
 
 class SalesOrderViewSet(SalesBaseViewSet):
+    queryset = SalesOrder.objects.none()
+    serializer_class = SalesOrderDetailSerializer
     pagination_class = SalesPagination
     filter_backends = ()
     filterset_class = SalesOrderFilter
@@ -74,7 +77,10 @@ class SalesOrderViewSet(SalesBaseViewSet):
         return [SalesWriteThrottle()]
 
     def get_queryset(self):
-        return SalesOrderSelector.list_orders(actor=self._actor(), filters={})
+        actor = self._actor()
+        if actor is None or not getattr(actor, "tenant_id", None):
+            return SalesOrder.objects.none()
+        return SalesOrderSelector.list_orders(actor=actor, filters={})
 
     def _actor(self):
         return getattr(self.request, "sales_actor", None)
