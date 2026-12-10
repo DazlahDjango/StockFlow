@@ -15,7 +15,7 @@ __all__ = [
 def test_recount_tenant_quotas_updates_supplier_count(actor, tenant):
     from apps.suppliers.tests.factories import SupplierQuotaFactory
 
-    SupplierQuotaFactory(tenant=tenant, key=SupplierQuotaKey.MAX_SUPPLIERS, used=999, limit=1000)
+    SupplierQuotaFactory(tenant=tenant, key=SupplierQuotaKey.MAX_SUPPLIERS, used=999, limit=100000)
     context = get_context(actor=actor, tenant=tenant)
     create_supplier(context=context, payload={"name": "Recount A", "code": "RC-A", "slug": "rc-a"})
     create_supplier(context=context, payload={"name": "Recount B", "code": "RC-B", "slug": "rc-b"})

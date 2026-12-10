@@ -1,5 +1,6 @@
 # apps/suppliers/models/supplier_contact.py
 
+from django.db.models import constraints
 from django.db import models
 
 from apps.common.models.tenant_scoped import TenantScopedModel
@@ -46,6 +47,13 @@ class SupplierContact(TenantScopedModel):
         verbose_name = "Supplier Contact"
         verbose_name_plural = "Supplier Contacts"
         ordering = ["-is_primary", "name"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["tenant", "supplier"],
+                condition=models.Q(is_primary=True, is_deleted=False),
+                name="uniq_supplier_primary_contact",
+            )
+        ]
         indexes = [
             models.Index(fields=["tenant", "supplier", "is_deleted"]),
             models.Index(fields=["tenant", "supplier", "is_primary", "is_deleted"]),

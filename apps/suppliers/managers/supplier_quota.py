@@ -1,5 +1,8 @@
 # apps/suppliers/managers/supplier_quota.py
-
+from django.db import IntegrityError, transaction
+from django.db.models import F, Value
+from django.db.models.functions import Greatest
+from django.utils import timezone
 from apps.suppliers.constants import SUPPLIER_DEFAULT_QUOTAS, SupplierQuotaKey
 from apps.suppliers.managers.base import SupplierManager
 from apps.suppliers.querysets.supplier_quota import SupplierQuotaQuerySet
@@ -32,20 +35,29 @@ class SupplierQuotaManager(SupplierManager.from_queryset(SupplierQuotaQuerySet))
         return (used + increment) <= limit
 
     def increment_usage(self, tenant, key, amount=1):
-        quota = self.get_queryset().for_tenant(tenant).for_key(key).first()
+        quota = self.get_queryset().for_tenant(tenant).active().for_key(key).first()
         if quota is None:
             limit = SUPPLIER_DEFAULT_QUOTAS.get(key)
-            return self.create(tenant=tenant, key=key, limit=limit, used=amount)
-        quota.used = quota.used + amount
-        quota.save(update_fields=["used", "updated_at"])
+            try:
+                with transaction.atomic():
+                    return self.create(tenant=tenant, key=key, limit=limit, used=amount)
+            except IntegrityError:
+                quota = self.get_queryset().for_tenant(tenant).active().for_key(key).first()
+                if quota is None:
+                    raise
+        self.get_queryset().filter(pk=quota.pk).update(used=F("used") + amount, updated_at=timezone.now())
+        quota.refresh_from_db()
         return quota
 
     def decrement_usage(self, tenant, key, amount=1):
-        quota = self.get_queryset().for_tenant(tenant).for_key(key).first()
+        quota = self.get_queryset().for_tenant(tenant).active().for_key(key).first()
         if quota is None:
             return None
-        quota.used = max(quota.used - amount, 0)
-        quota.save(update_fields=["used", "updated_at"])
+        self.get_queryset().filter(pk=quota.pk).update(
+            used=Greatest(F("used") - amount, Value(0)),
+            updated_at=timezone.now(),
+        )
+        quota.refresh_from_db()
         return quota
 
     def set_limit(self, tenant, key, limit, *, actor=None):

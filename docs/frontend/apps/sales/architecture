@@ -1,0 +1,328 @@
+frontend/src/
+├── constants/
+│   ├── api/
+│   │   └── sales.ts                         # Sales API endpoint URLs
+│   └── routes/
+│       └── sales.ts                         # Sales route path strings
+│
+├── types/
+│   └── sales/
+│       ├── index.ts
+│       ├── customer.types.ts                # Customer, CustomerContact, blacklist/status
+│       ├── order.types.ts                   # SalesOrder, SalesOrderLine, statuses, totals
+│       ├── approval.types.ts                # Approval decision, transitions
+│       ├── cancellation.types.ts            # Cancellation request, reasons, statuses
+│       ├── availability.types.ts            # Availability snapshot, check, bulk
+│       ├── reservation.types.ts             # Reservation, release, expiry
+│       ├── fulfilment.types.ts              # Fulfilment, pick, pack, state transitions
+│       ├── dispatch.types.ts                # Dispatch, carrier, tracking, statuses
+│       ├── return.types.ts                  # ReturnOrder, lines, disposition, statuses
+│       ├── note.types.ts                    # SalesNote, note_type, visibility
+│       ├── policy.types.ts                  # SalesPolicy, config keys
+│       ├── actor.types.ts                   # SalesActor context
+│       └── report.types.ts                  # Reporting read models
+│
+├── utils/
+│   └── sales/
+│       ├── index.ts
+│       ├── order.util.ts                    # Status transitions, allowed actions, totals helpers
+│       ├── totals.util.ts                   # Line/order totals, discounts, tax computation
+│       ├── currency.util.ts                 # Money formatting, rounding
+│       ├── quantity.util.ts                 # Safe decimals, unit formatting
+│       ├── status.util.ts                   # Status → label / color / icon
+│       ├── timeline.util.ts                 # Order timeline entries from audit
+│       └── return.util.ts                   # Returnable quantity calc, disposition helpers
+│
+├── services/
+│   └── sales/
+│       ├── base.service.ts                  # Base class extending accounts base (envelope unwrapping)
+│       ├── errors.ts                        # ApiError class hierarchy for sales
+│       ├── index.ts
+│       ├── customer.service.ts
+│       ├── customer_contact.service.ts
+│       ├── order.service.ts
+│       ├── order_line.service.ts
+│       ├── order_confirmation.service.ts
+│       ├── order_approval.service.ts
+│       ├── order_cancellation.service.ts
+│       ├── availability.service.ts
+│       ├── reservation.service.ts
+│       ├── fulfilment.service.ts
+│       ├── dispatch.service.ts
+│       ├── return_order.service.ts
+│       ├── return_reason.service.ts
+│       ├── sales_policy.service.ts
+│       └── sales_note.service.ts
+│
+├── store/
+│   └── sales/
+│       ├── middleware/
+│       │   ├── index.ts
+│       │   └── sales.middleware.ts          # Handles sales-actor/tenant sync, API errors, cache invalidation
+│       │
+│       ├── selectors/
+│       │   ├── index.ts
+│       │   ├── customer.selectors.ts
+│       │   ├── order.selectors.ts
+│       │   ├── availability.selectors.ts
+│       │   ├── reservation.selectors.ts
+│       │   ├── fulfilment.selectors.ts
+│       │   ├── dispatch.selectors.ts
+│       │   ├── return.selectors.ts
+│       │   ├── sales_policy.selectors.ts
+│       │   └── note.selectors.ts
+│       │
+│       ├── slices/
+│       │   ├── index.ts
+│       │   ├── customer.slice.ts
+│       │   ├── order.slice.ts
+│       │   ├── availability.slice.ts
+│       │   ├── reservation.slice.ts
+│       │   ├── fulfilment.slice.ts
+│       │   ├── dispatch.slice.ts
+│       │   ├── return.slice.ts
+│       │   ├── sales_policy.slice.ts
+│       │   └── note.slice.ts
+│       │
+│       ├── index.ts                        # Exports salesReducer, thunks, selectors, middleware
+│       └── types.ts                        # SalesState interface
+│
+├── hooks/
+│   └── sales/
+│       ├── index.ts                        # Barrel export
+│       ├── useCustomers.ts
+│       ├── useCustomerContacts.ts
+│       ├── useOrders.ts
+│       ├── useOrderLines.ts
+│       ├── useOrderConfirmation.ts
+│       ├── useOrderApproval.ts
+│       ├── useOrderCancellation.ts
+│       ├── useAvailability.ts
+│       ├── useReservations.ts
+│       ├── useFulfilments.ts
+│       ├── useDispatches.ts
+│       ├── useReturns.ts
+│       ├── useSalesPolicies.ts
+│       ├── useSalesNotes.ts
+│       └── useSalesScope.ts                # Current actor permissions + tenant scope
+│
+├── providers/
+│   └── sales/
+│       └── SalesProvider.tsx               # Wraps sales routes, bootstraps sales actor + policies snapshot
+│
+├── components/
+│   └── sales/
+│       ├── sales.css                       # Global sales module styles (tokens import)
+│       │
+│       ├── common/                         # Reusable UI primitives for sales
+│       │   ├── index.ts
+│       │   ├── common.css
+│       │   ├── CustomerBadge.tsx           # Shows customer type/tier/status
+│       │   ├── CustomerStatusBadge.tsx     # Active, Suspended, Blacklisted, Prospect
+│       │   ├── OrderBadge.tsx
+│       │   ├── OrderPriorityBadge.tsx      # Low, Normal, High, Urgent
+│       │   ├── OrderStatusBadge.tsx        # Draft, Confirmed, Reserved, Dispatched, ...
+│       │   ├── QuantityText.tsx            # Formats decimals with UOM
+│       │   ├── MoneyText.tsx               # Currency-aware formatting
+│       │   ├── TimelineList.tsx            # Audit-driven timeline
+│       │   ├── SalesConfirmDialog.tsx
+│       │   ├── SalesEmptyState.tsx
+│       │   ├── SalesFilterBar.tsx
+│       │   ├── SalesScopeGuard.tsx         # Wrapper checking actor permission
+│       │   └── SalesStatCard.tsx
+│       │
+│       ├── customers/
+│       │   ├── index.ts
+│       │   ├── customers.css
+│       │   ├── CustomerCard.tsx
+│       │   ├── CustomerCreateForm.tsx
+│       │   ├── CustomerDeleteDialog.tsx
+│       │   ├── CustomerDetail.tsx
+│       │   ├── CustomerEditForm.tsx
+│       │   ├── CustomerFilters.tsx
+│       │   ├── CustomerBlacklistDialog.tsx
+│       │   ├── CustomerStatusDialog.tsx
+│       │   ├── CustomerList.tsx
+│       │   ├── CustomerTable.tsx
+│       │   ├── CustomerContactCard.tsx
+│       │   ├── CustomerContactCreateForm.tsx
+│       │   ├── CustomerContactEditForm.tsx
+│       │   ├── CustomerContactList.tsx
+│       │   └── CustomerContactTable.tsx
+│       │
+│       ├── orders/
+│       │   ├── index.ts
+│       │   ├── orders.css
+│       │   ├── OrderCard.tsx
+│       │   ├── OrderCreateForm.tsx
+│       │   ├── OrderDetail.tsx
+│       │   ├── OrderEditForm.tsx
+│       │   ├── OrderFilters.tsx
+│       │   ├── OrderList.tsx
+│       │   ├── OrderTable.tsx
+│       │   ├── OrderLineEditor.tsx
+│       │   ├── OrderLineTable.tsx
+│       │   ├── OrderLineCreateForm.tsx
+│       │   ├── OrderLineUpdateForm.tsx
+│       │   ├── OrderLineReorderDialog.tsx
+│       │   ├── OrderTotalsPanel.tsx
+│       │   ├── OrderTimelinePanel.tsx
+│       │   ├── OrderConfirmDialog.tsx
+│       │   ├── OrderHoldDialog.tsx
+│       │   ├── OrderReleaseDialog.tsx
+│       │   ├── OrderCancelDialog.tsx
+│       │   ├── OrderApprovalPanel.tsx
+│       │   ├── OrderApprovalDecisionDialog.tsx
+│       │   ├── OrderCancellationPanel.tsx
+│       │   ├── OrderCancellationRequestDialog.tsx
+│       │   ├── OrderPendingAvailabilityPanel.tsx
+│       │   ├── OrderAllowedTransitionsPanel.tsx
+│       │   └── OrderExportDialog.tsx
+│       │
+│       ├── availability/
+│       │   ├── index.ts
+│       │   ├── availability.css
+│       │   ├── AvailabilitySnapshotCard.tsx
+│       │   ├── AvailabilityCheckForm.tsx
+│       │   ├── AvailabilityBulkForm.tsx
+│       │   ├── AvailabilityTable.tsx
+│       │   ├── AvailabilityFilters.tsx
+│       │   └── AvailabilityIndicator.tsx
+│       │
+│       ├── reservations/
+│       │   ├── index.ts
+│       │   ├── reservations.css
+│       │   ├── ReservationCard.tsx
+│       │   ├── ReservationCreateForm.tsx
+│       │   ├── ReservationDetail.tsx
+│       │   ├── ReservationList.tsx
+│       │   ├── ReservationTable.tsx
+│       │   ├── ReservationFilters.tsx
+│       │   ├── ReservationReleaseDialog.tsx
+│       │   └── ReservationExpiringPanel.tsx
+│       │
+│       ├── fulfilments/
+│       │   ├── index.ts
+│       │   ├── fulfilments.css
+│       │   ├── FulfilmentCard.tsx
+│       │   ├── FulfilmentCreateForm.tsx
+│       │   ├── FulfilmentDetail.tsx
+│       │   ├── FulfilmentList.tsx
+│       │   ├── FulfilmentTable.tsx
+│       │   ├── FulfilmentFilters.tsx
+│       │   ├── FulfilmentPickPanel.tsx
+│       │   ├── FulfilmentPickStartDialog.tsx
+│       │   ├── FulfilmentPickRecordDialog.tsx
+│       │   ├── FulfilmentPickCompleteDialog.tsx
+│       │   ├── FulfilmentPickCancelDialog.tsx
+│       │   ├── FulfilmentPackPanel.tsx
+│       │   ├── FulfilmentPackStartDialog.tsx
+│       │   ├── FulfilmentPackRecordDialog.tsx
+│       │   ├── FulfilmentPackCompleteDialog.tsx
+│       │   ├── FulfilmentPackReadyDialog.tsx
+│       │   ├── FulfilmentPackFailDialog.tsx
+│       │   ├── FulfilmentCancelDialog.tsx
+│       │   ├── FulfilmentFailDialog.tsx
+│       │   ├── FulfilmentReverseDialog.tsx
+│       │   └── FulfilmentReopenDialog.tsx
+│       │
+│       ├── dispatches/
+│       │   ├── index.ts
+│       │   ├── dispatches.css
+│       │   ├── DispatchCard.tsx
+│       │   ├── DispatchCreateForm.tsx
+│       │   ├── DispatchDetail.tsx
+│       │   ├── DispatchList.tsx
+│       │   ├── DispatchTable.tsx
+│       │   ├── DispatchFilters.tsx
+│       │   ├── DispatchReadyDialog.tsx
+│       │   ├── DispatchInTransitDialog.tsx
+│       │   ├── DispatchDeliveredDialog.tsx
+│       │   ├── DispatchFailedDialog.tsx
+│       │   ├── DispatchCancelDialog.tsx
+│       │   └── DispatchTrackingPanel.tsx
+│       │
+│       ├── returns/
+│       │   ├── index.ts
+│       │   ├── returns.css
+│       │   ├── ReturnCard.tsx
+│       │   ├── ReturnCreateForm.tsx
+│       │   ├── ReturnDetail.tsx
+│       │   ├── ReturnEditLinesForm.tsx
+│       │   ├── ReturnList.tsx
+│       │   ├── ReturnTable.tsx
+│       │   ├── ReturnFilters.tsx
+│       │   ├── ReturnApproveDialog.tsx
+│       │   ├── ReturnRejectDialog.tsx
+│       │   ├── ReturnReceiveDialog.tsx
+│       │   ├── ReturnLineReceivedDialog.tsx
+│       │   ├── ReturnCompleteInspectionDialog.tsx
+│       │   ├── ReturnLineDispositionDialog.tsx
+│       │   ├── ReturnBulkDispositionDialog.tsx
+│       │   ├── ReturnRestockDialog.tsx
+│       │   ├── ReturnWriteOffDialog.tsx
+│       │   ├── ReturnCancelDialog.tsx
+│       │   ├── ReturnReverseDialog.tsx
+│       │   ├── ReturnReasonPicker.tsx
+│       │   ├── ReturnLineTable.tsx
+│       │   └── ReturnDispositionBadge.tsx
+│       │
+│       ├── policies/
+│       │   ├── index.ts
+│       │   ├── policies.css
+│       │   ├── PolicyCard.tsx
+│       │   ├── PolicyDetail.tsx
+│       │   ├── PolicyEditForm.tsx
+│       │   ├── PolicyList.tsx
+│       │   ├── PolicyTable.tsx
+│       │   ├── PolicyFilters.tsx
+│       │   ├── PolicySnapshotPanel.tsx
+│       │   └── PolicyValueEditor.tsx
+│       │
+│       ├── notes/
+│       │   ├── index.ts
+│       │   ├── notes.css
+│       │   ├── NoteCard.tsx
+│       │   ├── NoteCreateForm.tsx
+│       │   ├── NoteEditForm.tsx
+│       │   ├── NoteList.tsx
+│       │   ├── NoteDeleteDialog.tsx
+│       │   ├── NotePinToggle.tsx
+│       │   └── NoteVisibilityBadge.tsx
+│       │
+│       └── reports/
+│           ├── index.ts
+│           ├── reports.css
+│           ├── SalesSummaryCard.tsx
+│           ├── SalesByDayChart.tsx
+│           ├── SalesByMonthChart.tsx
+│           ├── SalesByCustomerTable.tsx
+│           ├── SalesByProductTable.tsx
+│           ├── DispatchSummaryCard.tsx
+│           ├── ReturnSummaryCard.tsx
+│           ├── CustomerValueTable.tsx
+│           ├── AgingReportTable.tsx
+│           ├── TopCustomersTable.tsx
+│           └── ReportFilterBar.tsx
+│
+├── pages/
+│   └── sales/                              # "Smart" container pages
+│       ├── CustomersPage.tsx
+│       ├── CustomerDetailPage.tsx
+│       ├── OrdersPage.tsx
+│       ├── OrderCreatePage.tsx
+│       ├── OrderDetailPage.tsx
+│       ├── AvailabilityPage.tsx
+│       ├── ReservationsPage.tsx
+│       ├── FulfilmentsPage.tsx
+│       ├── FulfilmentDetailPage.tsx
+│       ├── DispatchesPage.tsx
+│       ├── DispatchDetailPage.tsx
+│       ├── ReturnsPage.tsx
+│       ├── ReturnDetailPage.tsx
+│       ├── PoliciesPage.tsx
+│       ├── NotesPage.tsx
+│       └── ReportsPage.tsx
+│
+└── routes/
+    └── sales.routes.tsx                    # Route definitions mapping paths to pages

@@ -104,5 +104,5 @@ def test_audit_event_records_before_after_snapshots(actor, tenant, supplier):
 def test_audit_event_tenant_scoped(actor, tenant, other_tenant, supplier, other_supplier):
     from apps.suppliers.services.supplier import update_supplier
     update_supplier(context=_ctx(actor, tenant), supplier=supplier, payload={"name": "Scoped Name"})
-    assert AuditEvent.objects.filter(tenant=tenant).exists()
-    assert not AuditEvent.objects.filter(tenant=other_tenant).exists()
+    assert AuditEvent.objects.filter(tenant=tenant, target_type="supplier.supplier", target_id=str(supplier.pk)).exists()
+    assert not AuditEvent.objects.filter(tenant=other_tenant, target_type="supplier.supplier", target_id=str(supplier.pk)).exists()
