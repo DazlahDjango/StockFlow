@@ -3,6 +3,7 @@
 from datetime import timedelta
 
 from celery import shared_task
+from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.utils import timezone
 
@@ -80,9 +81,26 @@ def reconcile_order_state(self, tenant_id=None, batch_size=500):
 def expire_reservation_ttl_for_order(self, order_id):
     if not order_id:
         raise ValueError("order_id is required.")
-    order = SalesOrder.all_objects.filter(pk=order_id).first()
+    try:
+        order_id = SalesOrder._meta.pk.to_python(order_id)
+    except (TypeError, ValueError, ValidationError):
+        order = None
+    else:
+        order = SalesOrder.all_objects.filter(pk=order_id).first()
     if order is None:
         return {"order_id": str(order_id), "status": "not_found"}
-    from apps.sales.services.reservation.reservation_release import ReservationReleaseService
-    released = ReservationReleaseService.release_order_reservations(actor=None, order=order, reason="order_ttl_expired")
-    return {"order_id": str(order_id), "released": len(released)}
+    from apps.sales.constants import ReservationStatus
+    from apps.sales.models import Reservation
+    from apps.sales.services.reservation.reservation_expiry import ReservationExpiryService
+
+    reservations = Reservation.objects.for_tenant(order.tenant_id).filter(
+        order=order,
+        status__in=[ReservationStatus.ACTIVE, ReservationStatus.PARTIALLY_CONSUMED],
+        expires_at__isnull=False,
+        expires_at__lt=timezone.now(),
+    ).active()
+    expired = [
+        ReservationExpiryService.expire_reservation(reservation=reservation, actor=None)
+        for reservation in reservations
+    ]
+    return {"order_id": str(order_id), "expired": len(expired)}

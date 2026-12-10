@@ -26,7 +26,10 @@ class AvailabilityQueryService:
 
     @staticmethod
     def _sales_reserved(*, actor, product_id, warehouse_id=None):
-        qs = Reservation.objects.for_tenant(actor.tenant_id).active().filter(product_id=product_id)
+        qs = Reservation.objects.for_tenant(actor.tenant_id).active().filter(
+            product_id=product_id,
+            stock_reservation__isnull=True,
+        )
         if warehouse_id is not None:
             qs = qs.filter(warehouse_id=warehouse_id)
         aggregate = qs.aggregate(total=Sum("quantity_reserved"), consumed=Sum("quantity_consumed"), released=Sum("quantity_released"))

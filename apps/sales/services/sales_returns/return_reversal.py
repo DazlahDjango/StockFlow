@@ -49,7 +49,6 @@ class ReturnReversalService:
                 quantity=line.quantity_returned,
                 reference_type=ReturnReversalService._resolve_inventory_reference_type(),
                 reference_id=str(return_order.pk),
-                reason="sales_return_restock",
                 note=f"Return {return_order.return_number}",
                 occurred_at=None,
                 idempotency_key=f"sales-return-restock-{return_order.pk}-{line.pk}",

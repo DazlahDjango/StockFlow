@@ -6,6 +6,8 @@ from django.db import transaction
 from django.utils import timezone
 
 from apps.inventory.constants import MovementType, ReferenceType as InventoryReferenceType
+from apps.inventory.models import StockReservation as InventoryStockReservation
+from apps.inventory.services.availability import ReservationService as InventoryReservationService
 from apps.inventory.services.posting import IssueService, MovementRequest, ReversalService
 from apps.sales.access.assertions import SalesAssertions
 from apps.sales.access.policies import SalesPolicyCode
@@ -15,6 +17,7 @@ from apps.sales.constants import (
     SalesEventType,
     SalesOrderLineStatus,
     SalesOrderStatus,
+    ReservationStatus,
 )
 from apps.sales.exceptions import (
     DispatchAlreadyCompleted,
@@ -23,7 +26,7 @@ from apps.sales.exceptions import (
     InventoryIntegrationError,
     SalesValidationError,
 )
-from apps.sales.models import Dispatch
+from apps.sales.models import Dispatch, Reservation
 from apps.sales.services.order.order_sequence import OrderSequenceService
 from apps.sales.services.sales_audit.sales_audit import SalesAudit
 
@@ -177,18 +180,19 @@ class DispatchService:
         order = dispatch.order
         lines = order.lines.active().filter(status__in=[SalesOrderLineStatus.RESERVED, SalesOrderLineStatus.PARTIALLY_RESERVED, SalesOrderLineStatus.PICKED, SalesOrderLineStatus.PACKED])
         for line in lines:
-            if line.product_id is None or line.warehouse_id is None:
+            warehouse = line.warehouse or order.warehouse
+            if line.product_id is None or warehouse is None:
                 continue
+            quantity = line.quantity_fulfilled or line.quantity_ordered
             try:
                 result = IssueService.post(MovementRequest(
                     tenant=order.tenant,
                     product=line.product,
-                    warehouse=line.warehouse,
+                    warehouse=warehouse,
                     movement_type=MovementType.ISSUE,
-                    quantity=line.quantity_fulfilled or line.quantity_ordered,
+                    quantity=quantity,
                     reference_type=InventoryReferenceType.SALES_ORDER,
                     reference_id=str(order.pk),
-                    reason="sales_dispatch",
                     note=f"Dispatch {dispatch.dispatch_number}",
                     occurred_at=None,
                     idempotency_key=f"sales-dispatch-{dispatch.pk}-{line.pk}",
@@ -199,11 +203,68 @@ class DispatchService:
                 raise InventoryIntegrationError("Failed to post stock issue for dispatch.", details={"line_id": str(line.pk), "reason": str(exc)}) from exc
             if result is not None and getattr(result, "movement", None) is not None:
                 line.stock_movement = result.movement
-            line.quantity_dispatched = (line.quantity_dispatched or Decimal("0")) + (line.quantity_fulfilled or line.quantity_ordered)
+                DispatchService._consume_reservations(
+                    actor=actor,
+                    line=line,
+                    movement=result.movement,
+                    quantity=quantity,
+                )
+            line.quantity_dispatched = (line.quantity_dispatched or Decimal("0")) + quantity
             line.status = SalesOrderLineStatus.DISPATCHED
             line.updated_by_id = actor.user_id
-            line.save(update_fields=["stock_movement", "quantity_dispatched", "status", "updated_by", "updated_at"])
+            line.save(update_fields=["stock_movement", "quantity_reserved", "quantity_dispatched", "status", "updated_by", "updated_at"])
         SalesAudit.record_dispatch(dispatch=dispatch, actor=actor.user_id, event_code=SalesEventType.STOCK_ISSUED, request=request)
+
+    @staticmethod
+    def _consume_reservations(*, actor, line, movement, quantity):
+        remaining_to_consume = Decimal(str(quantity))
+        reservations = Reservation.objects.for_tenant(actor.tenant_id).select_for_update().filter(
+            line=line,
+            status__in=[ReservationStatus.ACTIVE, ReservationStatus.PARTIALLY_CONSUMED],
+        ).order_by("created_at")
+        for reservation in reservations:
+            remaining = reservation.quantity_reserved - reservation.quantity_consumed - reservation.quantity_released
+            if remaining <= 0:
+                continue
+            if remaining > remaining_to_consume:
+                raise InventoryIntegrationError(
+                    "Dispatch quantity does not align with its active sales reservation.",
+                    details={"line_id": str(line.pk), "reserved": str(remaining), "to_consume": str(remaining_to_consume)},
+                )
+            try:
+                if reservation.stock_reservation_id is not None:
+                    stock_reservation = InventoryStockReservation.objects.for_tenant(
+                        reservation.tenant_id
+                    ).get(pk=reservation.stock_reservation_id)
+                    InventoryReservationService.commit_reservation(
+                        reservation=stock_reservation,
+                        movement=movement,
+                        actor=actor,
+                        metadata={"sales_reservation_id": str(reservation.pk)},
+                    )
+            except Exception as exc:
+                raise InventoryIntegrationError(
+                    "Failed to commit the inventory reservation.",
+                    details={"reservation_id": str(reservation.pk), "reason": str(exc)},
+                ) from exc
+            reservation.quantity_consumed += remaining
+            reservation.consumed_at = timezone.now()
+            reservation.status = (
+                ReservationStatus.CONSUMED
+                if reservation.quantity_consumed + reservation.quantity_released >= reservation.quantity_reserved
+                else ReservationStatus.PARTIALLY_CONSUMED
+            )
+            reservation.updated_by_id = actor.user_id
+            reservation.save(update_fields=["quantity_consumed", "consumed_at", "status", "updated_by", "updated_at"])
+            line.quantity_reserved = max(line.quantity_reserved - remaining, Decimal("0"))
+            remaining_to_consume -= remaining
+            if remaining_to_consume == 0:
+                break
+        if remaining_to_consume > 0 and reservations.exists():
+            raise InventoryIntegrationError(
+                "Dispatch quantity exceeds its active sales reservations.",
+                details={"line_id": str(line.pk), "unreserved_quantity": str(remaining_to_consume)},
+            )
 
     @staticmethod
     def _reverse_stock(*, actor, dispatch, request=None, note=""):

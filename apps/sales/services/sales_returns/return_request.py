@@ -45,7 +45,7 @@ class ReturnRequestService:
         if not dispatch_id:
             return None
         from apps.sales.models import Dispatch
-        dispatch = Dispatch.objects.for_tenant(actor.tenant_id).active().filter(pk=dispatch_id).first()
+        dispatch = Dispatch.objects.for_tenant(actor.tenant_id).filter(pk=dispatch_id).first()
         if dispatch is None:
             raise SalesValidationError("Dispatch not found for return.")
         SalesAssertions.assert_dispatch_in_tenant(actor, dispatch)

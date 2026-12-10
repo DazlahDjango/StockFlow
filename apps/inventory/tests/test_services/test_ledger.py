@@ -5,6 +5,7 @@ from django.db import IntegrityError
 from apps.inventory.constants import MovementDirection, MovementType, ReferenceType
 from apps.inventory.exceptions import InsufficientStockError, MovementImmutableError, IdempotencyConflictError
 from apps.inventory.services.posting.ledger import LedgerService, MovementRequest
+from apps.inventory.services.posting.reversal import ReversalService
 
 @pytest.mark.django_db
 def test_ledger_post_inbound(tenant, product, warehouse, actor):
@@ -74,3 +75,27 @@ def test_ledger_movement_immutability(tenant, product, warehouse, actor):
     # Try to delete
     with pytest.raises(MovementImmutableError):
         result.movement.delete()
+
+
+@pytest.mark.django_db
+def test_reversing_outbound_movement_restores_balance(tenant, product, warehouse, actor, balance):
+    issue = LedgerService.post(MovementRequest(
+        tenant=tenant,
+        product=product,
+        warehouse=warehouse,
+        movement_type=MovementType.ISSUE,
+        quantity=Decimal("5.00"),
+        reference_type=ReferenceType.SALES_ORDER,
+        reference_id="SO-6",
+        idempotency_key="inventory-idem-ledger-6",
+        actor=actor,
+    ))
+
+    reversal = ReversalService.reverse_movement(
+        movement=issue.movement,
+        idempotency_key="inventory-idem-reversal-6",
+        actor=actor,
+    )
+
+    assert reversal.movement.direction == MovementDirection.IN
+    assert reversal.balance.quantity_on_hand == Decimal("10.00")

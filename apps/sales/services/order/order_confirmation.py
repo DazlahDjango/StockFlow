@@ -8,6 +8,7 @@ from apps.sales.access.assertions import SalesAssertions
 from apps.sales.access.policies import SalesPolicyCode
 from apps.sales.constants import (
     ApprovalStatus,
+    ReservationPolicy,
     SalesConfigKey,
     SalesEventType,
     SalesOrderStatus,
@@ -23,6 +24,8 @@ from apps.sales.exceptions import (
 from apps.sales.models import SalesOrder
 from apps.sales.services.availability.availability_checker import AvailabilityChecker
 from apps.sales.services.order.order_status_transition import OrderStatusTransitionService
+from apps.sales.services.reservation.reservation_creation import ReservationCreationService
+from apps.sales.services.reservation.reservation_policy import ReservationPolicyService
 from apps.sales.services.sales_audit.sales_audit import SalesAudit
 
 __all__ = ["OrderConfirmationService"]
@@ -93,6 +96,15 @@ class OrderConfirmationService:
         before = {"status": order.status}
         confirmed_order = OrderStatusTransitionService.transition_to_confirmed(order=order, actor=actor, request=request)
         SalesAudit.record_order(order=confirmed_order, actor=actor.user_id, event_code=SalesEventType.ORDER_CONFIRMED, before=before, request=request)
+        if (
+            not skip_availability
+            and ReservationPolicyService.get_policy_for_order(actor, confirmed_order) == ReservationPolicy.ON_CONFIRM
+        ):
+            ReservationCreationService.reserve_on_policy(
+                actor=actor,
+                order=confirmed_order,
+                request=request,
+            )
         return confirmed_order
 
     @staticmethod
