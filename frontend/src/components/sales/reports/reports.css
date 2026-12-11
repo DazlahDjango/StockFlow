@@ -1,0 +1,91 @@
+/* frontend/src/components/sales/reports/reports.css */
+
+.sls-report-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.sls-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.sls-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sls-stat-label {
+    font-size: 12px;
+    color: var(--sls-text-muted);
+}
+
+.sls-stat-value {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--sls-text);
+}
+
+.sls-chart-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sls-chart-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sls-chart-label {
+    font-size: 12px;
+    color: var(--sls-text-secondary);
+    width: 80px;
+}
+
+.sls-chart-bar-track {
+    flex: 1;
+    height: 8px;
+    background: var(--sls-surface-elevated);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.sls-chart-bar-fill {
+    height: 100%;
+    background: var(--sls-primary);
+    border-radius: 4px;
+}
+
+.sls-chart-value {
+    font-size: 12px;
+    color: var(--sls-text);
+    width: 80px;
+    text-align: right;
+}
+
+.sls-aging-grid {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.sls-aging-col {
+    flex: 1;
+    min-width: 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px;
+    background: var(--sls-surface-elevated);
+    border-radius: var(--sls-radius-sm);
+    border: 1px solid var(--sls-border);
+}
+
+.sls-self-center {
+    align-self: center;
+}

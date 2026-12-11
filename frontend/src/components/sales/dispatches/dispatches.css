@@ -1,0 +1,21 @@
+/* frontend/src/components/sales/dispatches/dispatches.css */
+
+.sls-dispatch-card {
+    cursor: pointer;
+}
+
+.sls-dispatch-card:hover {
+    border-color: var(--sls-primary);
+}
+
+.sls-dispatch-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.sls-tracking-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}

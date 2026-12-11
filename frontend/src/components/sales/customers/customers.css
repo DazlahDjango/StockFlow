@@ -1,0 +1,234 @@
+/* frontend/src/components/sales/customers/customers.css */
+
+/* Additional common styles that were needed inside the forms/tables */
+.sls-form-row {
+    display: flex;
+    gap: 16px;
+    width: 100%;
+}
+
+.sls-form-row>* {
+    flex: 1;
+}
+
+@media (max-width: 768px) {
+    .sls-form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+.sls-flex-col {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.sls-grid-cols-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.sls-grid-cols-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+@media (max-width: 1024px) {
+
+    .sls-grid-cols-2,
+    .sls-grid-cols-3 {
+        grid-template-columns: 1fr;
+    }
+}
+
+.sls-table-primary {
+    display: flex;
+    flex-direction: column;
+}
+
+.sls-table-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.sls-text-right {
+    text-align: right;
+}
+
+.sls-card {
+    background: var(--sls-surface);
+    border: 1px solid var(--sls-border);
+    border-radius: var(--sls-radius);
+    padding: 16px;
+    transition: border-color 0.2s;
+}
+
+.sls-card:hover {
+    border-color: var(--sls-surface-hover);
+    cursor: pointer;
+}
+
+.sls-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.sls-card-title-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.sls-card-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--sls-text);
+    margin: 0;
+}
+
+.sls-card-subtitle {
+    font-size: 12px;
+    color: var(--sls-text-muted);
+}
+
+.sls-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.sls-card-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--sls-text-secondary);
+}
+
+.sls-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--sls-border);
+    padding-top: 12px;
+    margin-top: auto;
+}
+
+.sls-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+}
+
+.sls-card-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 12px;
+}
+
+.sls-input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.sls-input-icon {
+    position: absolute;
+    left: 10px;
+    color: var(--sls-text-muted);
+}
+
+.sls-input-with-icon {
+    padding-left: 34px;
+}
+
+.sls-btn-group {
+    display: flex;
+    background: var(--sls-surface-elevated);
+    border-radius: var(--sls-radius-sm);
+    border: 1px solid var(--sls-border);
+    overflow: hidden;
+}
+
+.sls-btn-toggle {
+    background: transparent;
+    border: none;
+    padding: 6px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    color: var(--sls-text-secondary);
+}
+
+.sls-btn-toggle.active {
+    background: var(--sls-surface-hover);
+    color: var(--sls-text);
+    font-weight: 500;
+}
+
+.sls-btn-toggle:not(:last-child) {
+    border-right: 1px solid var(--sls-border);
+}
+
+.sls-detail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.sls-detail-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--sls-border);
+}
+
+.sls-detail-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--sls-text-muted);
+    font-size: 13px;
+}
+
+.sls-detail-row>span:last-child {
+    font-weight: 500;
+    color: var(--sls-text);
+    font-size: 14px;
+}
+
+.sls-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.sls-table th {
+    padding: 12px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--sls-text-muted);
+    border-bottom: 1px solid var(--sls-border);
+    background: var(--sls-surface-elevated);
+    white-space: nowrap;
+}
+
+.sls-table td {
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--sls-text);
+    border-bottom: 1px solid var(--sls-border);
+}
+
+.sls-table-row:hover {
+    background: var(--sls-surface-hover);
+}

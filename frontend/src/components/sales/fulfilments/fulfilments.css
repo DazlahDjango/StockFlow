@@ -1,0 +1,29 @@
+/* frontend/src/components/sales/fulfilments/fulfilments.css */
+
+.sls-fulfilment-card {
+    cursor: pointer;
+}
+
+.sls-fulfilment-card:hover {
+    border-color: var(--sls-primary);
+}
+
+.sls-fulfilment-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.sls-action-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sls-mt-4 {
+    margin-top: 16px;
+}
+
+.sls-m-0 {
+    margin: 0;
+}

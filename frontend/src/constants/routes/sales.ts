@@ -1,0 +1,41 @@
+// frontend/src/constants/routes/sales.ts
+
+export const SALES_ROUTES = {
+    root: "sales",
+    customers: "customers",
+    customerDetail: "customers/:id",
+    orders: "orders",
+    orderCreate: "orders/new",
+    orderDetail: "orders/:id",
+    availability: "availability",
+    reservations: "reservations",
+    fulfilments: "fulfilments",
+    fulfilmentDetail: "fulfilments/:id",
+    dispatches: "dispatches",
+    dispatchDetail: "dispatches/:id",
+    returns: "returns",
+    returnDetail: "returns/:id",
+    policies: "policies",
+    notes: "notes",
+    reports: "reports",
+} as const;
+
+export const salesPaths = {
+    root: (slug: string) => `/t/${slug}/sales`,
+    customers: (slug: string) => `/t/${slug}/sales/customers`,
+    customerDetail: (slug: string, id: string) => `/t/${slug}/sales/customers/${id}`,
+    orders: (slug: string) => `/t/${slug}/sales/orders`,
+    orderCreate: (slug: string) => `/t/${slug}/sales/orders/new`,
+    orderDetail: (slug: string, id: string) => `/t/${slug}/sales/orders/${id}`,
+    availability: (slug: string) => `/t/${slug}/sales/availability`,
+    reservations: (slug: string) => `/t/${slug}/sales/reservations`,
+    fulfilments: (slug: string) => `/t/${slug}/sales/fulfilments`,
+    fulfilmentDetail: (slug: string, id: string) => `/t/${slug}/sales/fulfilments/${id}`,
+    dispatches: (slug: string) => `/t/${slug}/sales/dispatches`,
+    dispatchDetail: (slug: string, id: string) => `/t/${slug}/sales/dispatches/${id}`,
+    returns: (slug: string) => `/t/${slug}/sales/returns`,
+    returnDetail: (slug: string, id: string) => `/t/${slug}/sales/returns/${id}`,
+    policies: (slug: string) => `/t/${slug}/sales/policies`,
+    notes: (slug: string) => `/t/${slug}/sales/notes`,
+    reports: (slug: string) => `/t/${slug}/sales/reports`,
+} as const;

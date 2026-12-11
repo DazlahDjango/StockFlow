@@ -1,0 +1,23 @@
+/* frontend/src/components/sales/notes/notes.css */
+
+.sls-note-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.sls-note-pinned {
+    border-color: var(--sls-primary);
+    box-shadow: 0 0 0 1px var(--sls-primary);
+}
+
+.sls-line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.sls-mt-2 {
+    margin-top: 8px;
+}

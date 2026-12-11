@@ -9,7 +9,8 @@ import { useTenantSlug } from "@/hooks/tenants";
 import { tenantRoutes } from "./tenants.routes";
 import { accountsPrivateRoutes } from "./accounts.routes";
 import { warehouseRoutes } from "./warehouse.routes";
-import { catalogRoutes } from "./catalog.routes"; // <-- Imported here
+import { catalogRoutes } from "./catalog.routes";
+import { salesRoutes } from "./sales.routes";
 import { useCurrentUser } from "@/hooks/accounts/useCurrentUser";
 
 export const PrivateRouteGuard = () => {
@@ -63,17 +64,17 @@ export const privateAppRoutes: RouteObject[] = [
         children: [{ element: <TenantScopedLayout />, children: accountsPrivateRoutes }],
     },
     {
-        // Fixed from :tenant_slug to :tenantSlug to match the hooks
         path: "/t/:tenantSlug",
         element: <PrivateRouteGuard />,
         children: [
             {
                 element: <TenantScopedLayout />,
                 children: [
-                    ...warehouseRoutes, // <-- Mounted Warehouse
-                    ...catalogRoutes    // <-- Mounted Catalog
-                ]
-            }
+                    ...warehouseRoutes,
+                    ...catalogRoutes,
+                    ...salesRoutes,
+                ],
+            },
         ],
     },
 ];

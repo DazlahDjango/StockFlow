@@ -1,0 +1,62 @@
+/* frontend/src/components/sales/returns/returns.css */
+
+.sls-return-card {
+    cursor: pointer;
+}
+
+.sls-return-card:hover {
+    border-color: var(--sls-primary);
+}
+
+.sls-return-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.sls-action-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sls-mt-4 {
+    margin-top: 16px;
+}
+
+.sls-mt-6 {
+    margin-top: 24px;
+}
+
+.sls-mb-2 {
+    margin-bottom: 8px;
+}
+
+.sls-mb-4 {
+    margin-bottom: 16px;
+}
+
+.sls-lines-editor {
+    background: var(--sls-surface);
+    border: 1px solid var(--sls-border);
+    border-radius: var(--sls-radius);
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.sls-line-row {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--sls-border);
+}
+
+.sls-line-row:last-child {
+    border-bottom: none;
+}
+
+.sls-flex-1 {
+    flex: 1;
+}
+
+.sls-w-24 {
+    width: 96px;
+}

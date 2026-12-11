@@ -1,0 +1,31 @@
+/* frontend/src/components/sales/sales.css */
+
+@import "./common/common.css";
+@import "./customers/customers.css";
+@import "./orders/orders.css";
+@import "./availability/availability.css";
+@import "./reservations/reservations.css";
+@import "./fulfilments/fulfilments.css";
+@import "./dispatches/dispatches.css";
+@import "./returns/returns.css";
+@import "./policies/policies.css";
+@import "./notes/notes.css";
+@import "./reports/reports.css";
+
+.sls-sales-root {
+    color: var(--sls-text);
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.sls-sales-root * {
+    box-sizing: border-box;
+}
+
+.sls-sales-root a {
+    color: var(--sls-primary);
+    text-decoration: none;
+}
+
+.sls-sales-root a:hover {
+    color: var(--sls-primary-hover);
+}

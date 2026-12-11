@@ -1,0 +1,252 @@
+/* frontend/src/components/sales/orders/orders.css */
+
+/* --- Cards & Lists --- */
+.sls-order-card {
+    cursor: pointer;
+}
+
+.sls-order-card:hover {
+    border-color: var(--sls-primary);
+}
+
+.sls-grid-cols-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+@media (max-width: 1024px) {
+    .sls-grid-cols-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+.sls-mt-6 {
+    margin-top: 24px;
+}
+
+.sls-mb-2 {
+    margin-bottom: 8px;
+}
+
+.sls-mb-4 {
+    margin-bottom: 16px;
+}
+
+/* --- Detail Layout --- */
+.sls-order-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.sls-detail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.sls-detail-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--sls-border);
+}
+
+.sls-detail-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--sls-text-muted);
+    font-size: 13px;
+}
+
+.sls-detail-row>span:last-child {
+    font-weight: 500;
+    color: var(--sls-text);
+    font-size: 14px;
+}
+
+/* --- Panels & Titles --- */
+.sls-panel-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--sls-text);
+    margin: 0 0 16px 0;
+}
+
+.sls-card-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--sls-text);
+    margin: 0 0 12px 0;
+}
+
+.sls-order-totals-panel {
+    background: var(--sls-surface);
+    border: 1px solid var(--sls-border);
+    border-radius: var(--sls-radius);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sls-totals-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: var(--sls-text-secondary);
+}
+
+.sls-totals-grand {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--sls-text);
+    border-top: 1px solid var(--sls-border);
+    padding-top: 8px;
+    margin-top: 4px;
+}
+
+.sls-totals-due {
+    font-weight: 600;
+    color: var(--sls-danger);
+    border-top: 1px solid var(--sls-border);
+    padding-top: 8px;
+}
+
+.sls-order-timeline-panel {
+    background: var(--sls-surface);
+    border: 1px solid var(--sls-border);
+    border-radius: var(--sls-radius);
+    padding: 16px;
+}
+
+.sls-availability-panel {
+    background: var(--sls-surface);
+    border: 1px solid var(--sls-border);
+    border-radius: var(--sls-radius);
+    padding: 16px;
+}
+
+.sls-transitions-panel {
+    background: var(--sls-surface);
+    border: 1px solid var(--sls-border);
+    border-radius: var(--sls-radius);
+    padding: 16px;
+}
+
+/* --- Tables --- */
+.sls-table-sm th,
+.sls-table-sm td {
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+/* --- Approval & Cancellation --- */
+.sls-approval-panel {
+    border-color: var(--sls-warning);
+    margin-top: 16px;
+}
+
+.sls-approval-panel .sls-card-title {
+    color: var(--sls-warning);
+}
+
+.sls-cancellation-panel {
+    margin-top: 16px;
+}
+
+.sls-cancellation-item {
+    border: 1px solid var(--sls-border);
+}
+
+.sls-bg-elevated {
+    background: var(--sls-surface-elevated);
+}
+
+.sls-rounded {
+    border-radius: var(--sls-radius-sm);
+}
+
+.sls-p-2 {
+    padding: 8px;
+}
+
+.sls-p-3 {
+    padding: 12px;
+}
+
+/* --- Forms & Buttons --- */
+.sls-btn-sm {
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+.sls-flex-1 {
+    flex: 1;
+}
+
+.sls-w-24 {
+    width: 96px;
+}
+
+.sls-w-32 {
+    width: 128px;
+}
+
+.sls-flex-wrap {
+    flex-wrap: wrap;
+}
+
+.sls-items-end {
+    align-items: flex-end;
+}
+
+/* --- Line Editor --- */
+.sls-lines-editor {
+    background: var(--sls-surface);
+    border: 1px solid var(--sls-border);
+    border-radius: var(--sls-radius);
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.sls-line-row {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--sls-border);
+}
+
+.sls-line-row:last-child {
+    border-bottom: none;
+}
+
+/* --- Alerts --- */
+.sls-alert {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border-radius: var(--sls-radius-sm);
+    font-size: 13px;
+}
+
+.sls-alert-error {
+    background: rgba(251, 113, 133, 0.15);
+    color: var(--sls-danger);
+    border: 1px solid var(--sls-danger);
+}
+
+.sls-alert-warning {
+    background: rgba(251, 191, 36, 0.15);
+    color: var(--sls-warning);
+    border: 1px solid var(--sls-warning);
+}
+
+.sls-alert-success {
+    background: rgba(52, 211, 153, 0.15);
+    color: var(--sls-success);
+    border: 1px solid var(--sls-success);
+}

@@ -1,0 +1,47 @@
+/* frontend/src/components/sales/policies/policies.css */
+
+.sls-policy-card {
+    cursor: pointer;
+}
+
+.sls-policy-card:hover {
+    border-color: var(--sls-primary);
+}
+
+.sls-policy-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.sls-snapshot-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sls-code-block {
+    background: var(--sls-surface-elevated);
+    padding: 12px;
+    border-radius: var(--sls-radius-sm);
+    font-family: monospace;
+    font-size: 12px;
+    color: var(--sls-text-secondary);
+    border: 1px solid var(--sls-border);
+    white-space: pre-wrap;
+}
+
+.sls-code-textarea {
+    font-family: monospace;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.sls-max-h-64 {
+    max-height: 256px;
+    overflow-y: auto;
+}
+
+.sls-mt-4 {
+    margin-top: 16px;
+}

@@ -1,0 +1,31 @@
+/* frontend/src/components/sales/reservations/reservations.css */
+
+.sls-reservation-card {
+    cursor: pointer;
+}
+
+.sls-reservation-card:hover {
+    border-color: var(--sls-primary);
+}
+
+.sls-reservation-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.sls-expiring-panel {
+    border-color: var(--sls-warning);
+}
+
+.sls-border-warning {
+    border-color: var(--sls-warning);
+}
+
+.sls-text-warning {
+    color: var(--sls-warning);
+}
+
+.sls-m-0 {
+    margin: 0;
+}

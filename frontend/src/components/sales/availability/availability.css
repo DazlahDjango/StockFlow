@@ -1,0 +1,21 @@
+/* frontend/src/components/sales/availability/availability.css */
+
+.sls-availability-snapshot {
+    max-width: 400px;
+}
+
+.sls-border-t {
+    border-top: 1px solid var(--sls-border);
+}
+
+.sls-pt-2 {
+    padding-top: 8px;
+}
+
+.sls-font-bold {
+    font-weight: 600;
+}
+
+.sls-text-lg {
+    font-size: 16px;
+}
