@@ -21,7 +21,6 @@ frontend/src/
 │       ├── policy.types.ts                  # SalesPolicy, config keys
 │       ├── actor.types.ts                   # SalesActor context
 │       └── report.types.ts                  # Reporting read models
-│
 ├── utils/
 │   └── sales/
 │       ├── index.ts
