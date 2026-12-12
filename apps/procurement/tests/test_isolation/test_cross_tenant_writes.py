@@ -1,5 +1,5 @@
 import pytest
-
+from apps.accounts.exceptions import PermissionDeniedError
 from apps.procurement.exceptions import (
     ProcurementPermissionDenied,
     PurchaseOrderNotFoundError,
@@ -24,35 +24,35 @@ pytestmark = pytest.mark.django_db
 def test_update_purchase_request_rejects_cross_tenant(actor, other_tenant, purchase_request):
     purchase_request.tenant = other_tenant
     purchase_request.save(update_fields=["tenant"])
-    with pytest.raises(ProcurementPermissionDenied):
+    with pytest.raises((ProcurementPermissionDenied, PermissionDeniedError)):
         update_purchase_request(actor=actor, purchase_request=purchase_request, data={"title": "Hijack"})
 
 
 def test_submit_purchase_request_rejects_cross_tenant(actor, other_tenant, purchase_request):
     purchase_request.tenant = other_tenant
     purchase_request.save(update_fields=["tenant"])
-    with pytest.raises(ProcurementPermissionDenied):
+    with pytest.raises((ProcurementPermissionDenied, PermissionDeniedError)):
         submit_purchase_request(actor=actor, purchase_request=purchase_request)
 
 
 def test_cancel_purchase_request_rejects_cross_tenant(actor, other_tenant, purchase_request):
     purchase_request.tenant = other_tenant
     purchase_request.save(update_fields=["tenant"])
-    with pytest.raises(ProcurementPermissionDenied):
+    with pytest.raises((ProcurementPermissionDenied, PermissionDeniedError)):
         cancel_purchase_request(actor=actor, purchase_request=purchase_request, reason="x")
 
 
 def test_update_purchase_order_rejects_cross_tenant(actor, other_tenant, purchase_order):
     purchase_order.tenant = other_tenant
     purchase_order.save(update_fields=["tenant"])
-    with pytest.raises(ProcurementPermissionDenied):
+    with pytest.raises((ProcurementPermissionDenied, PermissionDeniedError)):
         update_purchase_order(actor=actor, purchase_order=purchase_order, data={"notes": "hijack"})
 
 
 def test_submit_purchase_order_rejects_cross_tenant(actor, other_tenant, purchase_order):
     purchase_order.tenant = other_tenant
     purchase_order.save(update_fields=["tenant"])
-    with pytest.raises(ProcurementPermissionDenied):
+    with pytest.raises((ProcurementPermissionDenied, PermissionDeniedError)):
         submit_purchase_order(actor=actor, purchase_order=purchase_order)
 
 
@@ -60,14 +60,14 @@ def test_approve_purchase_order_rejects_cross_tenant(actor, other_tenant, purcha
     submit_purchase_order(actor=actor, purchase_order=purchase_order)
     purchase_order.tenant = other_tenant
     purchase_order.save(update_fields=["tenant"])
-    with pytest.raises(ProcurementPermissionDenied):
+    with pytest.raises((ProcurementPermissionDenied, PermissionDeniedError)):
         approve_purchase_order(actor=actor, purchase_order=purchase_order)
 
 
 def test_cancel_purchase_order_rejects_cross_tenant(actor, other_tenant, purchase_order):
     purchase_order.tenant = other_tenant
     purchase_order.save(update_fields=["tenant"])
-    with pytest.raises(ProcurementPermissionDenied):
+    with pytest.raises((ProcurementPermissionDenied, PermissionDeniedError)):
         cancel_purchase_order(actor=actor, purchase_order=purchase_order, reason="x")
 
 

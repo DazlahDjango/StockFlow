@@ -43,6 +43,7 @@ class PurchaseOrderListSerializer(serializers.ModelSerializer):
 
 class PurchaseOrderSerializer(serializers.ModelSerializer):
     id = serializers.UUIDField(read_only=True)
+    reference = serializers.CharField(required=False, allow_blank=True)
     priority = serializers.ChoiceField(choices=PurchaseOrderPriority.choices, required=False)
     lines = PurchaseOrderLineSerializer(many=True, required=False)
     currency = serializers.CharField(max_length=8, required=False, allow_blank=True, validators=[validate_currency_code])

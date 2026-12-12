@@ -21,6 +21,7 @@ import {
     salesErrorMiddleware
 } from "./sales";
 import { suppliersMiddleware } from "./suppliers";
+import { procurementMiddleware } from "./procurement";
 
 export const store = configureStore({
     reducer: rootReducer,
@@ -304,6 +305,7 @@ export const store = configureStore({
             .concat(warehouseMiddleware)
             .concat(salesErrorMiddleware)
             .concat(suppliersMiddleware)
+            .concat(procurementMiddleware)
 });
 
 setUnauthorizedDispatcher(store.dispatch);

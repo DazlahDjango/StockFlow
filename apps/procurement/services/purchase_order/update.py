@@ -52,6 +52,7 @@ def update_purchase_order(*, actor, purchase_order, data, request=None):
 def _rewrite_lines(*, actor, purchase_order, lines):
     tenant = purchase_order.tenant
     existing = {line.pk: line for line in PurchaseOrderLine.objects.for_order(purchase_order.pk)}
+
     seen_positions = set()
     retained_ids = set()
 
@@ -60,6 +61,16 @@ def _rewrite_lines(*, actor, purchase_order, lines):
         if position in seen_positions:
             raise ProcurementValidationError("Purchase order line positions must be unique.", details={"position": position})
         seen_positions.add(position)
+        line_id = payload.get("id")
+        if line_id and line_id in existing:
+            retained_ids.add(line_id)
+
+    for line_id, line in existing.items():
+        if line_id not in retained_ids:
+            line.soft_delete(by=actor.user)
+
+    for index, payload in enumerate(lines, start=1):
+        position = payload.get("position", index)
 
         quantity = payload.get("quantity")
         unit_price = payload.get("unit_price", 0)
@@ -93,9 +104,8 @@ def _rewrite_lines(*, actor, purchase_order, lines):
             line.notes = payload.get("notes", line.notes) or ""
             line.updated_by = actor.user
             line.save()
-            retained_ids.add(line.pk)
         else:
-            new_line = PurchaseOrderLine.objects.create(
+            PurchaseOrderLine.objects.create(
                 tenant=tenant,
                 purchase_order=purchase_order,
                 product=product,
@@ -113,8 +123,3 @@ def _rewrite_lines(*, actor, purchase_order, lines):
                 created_by=actor.user,
                 updated_by=actor.user,
             )
-            retained_ids.add(new_line.pk)
-
-    for line_id, line in existing.items():
-        if line_id not in retained_ids:
-            line.soft_delete(by=actor.user)

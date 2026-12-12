@@ -23,6 +23,7 @@ class GoodsReceiptLine(TenantScopedModel):
 
     class Meta:
         db_table = "procurement_goods_receipt_line"
+        base_manager_name = "objects"
         ordering = ["goods_receipt_id", "position", "created_at"]
         indexes = [
             models.Index(fields=["tenant", "goods_receipt"]),

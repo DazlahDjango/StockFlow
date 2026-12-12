@@ -11,6 +11,7 @@ from apps.procurement.validators import (
 
 class GoodsReceiptLineSerializer(serializers.ModelSerializer):
     id = serializers.UUIDField(read_only=True)
+    goods_receipt = serializers.PrimaryKeyRelatedField(read_only=True)
     quantity = serializers.DecimalField(max_digits=18, decimal_places=4, validators=[validate_receipt_line_quantity])
     product_sku = serializers.CharField(max_length=64, required=False, allow_blank=True, validators=[validate_product_sku])
     unit_of_measure = serializers.CharField(max_length=32, required=False, allow_blank=True, validators=[validate_unit_of_measure])

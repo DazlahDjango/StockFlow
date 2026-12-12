@@ -20,7 +20,10 @@ import {
     LuClipboardList,
     LuPackageCheck,
     LuStickyNote,
-    LuShieldCheck
+    LuShieldCheck,
+    LuListChecks,
+    LuHash,
+    LuFileText
 } from "react-icons/lu";
 import { FileBarChart } from "lucide-react";
 import { useActiveTenant } from "@/contexts/tenants";
@@ -32,6 +35,7 @@ import { tenantPaths } from "@/constants/routes/tenants";
 import { catalogPaths } from "@/constants/routes/catalog";
 import { suppliersPaths } from "@/constants/routes/suppliers";
 import { salesPaths } from "@/constants/routes/sales";
+import { procurementPaths } from "@/constants/routes/procurement";
 import SidebarItem from "./SidebarItem";
 import SidebarGroup from "./SidebarGroup";
 
@@ -109,6 +113,15 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                     <SidebarGroup label="Operations">
                         <SidebarItem label="Sales Policies" to={salesPaths.policies(tenantSlug)} icon={LuShieldCheck} />
                         <SidebarItem label="Sales Notes" to={salesPaths.notes(tenantSlug)} icon={LuStickyNote} />
+                    </SidebarGroup>
+
+                    <SidebarGroup label="Procurement">
+                        <SidebarItem label="Requests" to={procurementPaths.requests(tenantSlug)} icon={LuClipboardList} />
+                        <SidebarItem label="Orders" to={procurementPaths.orders(tenantSlug)} icon={LuShoppingCart} />
+                        <SidebarItem label="Receipts" to={procurementPaths.receipts(tenantSlug)} icon={LuTruck} />
+                        <SidebarItem label="Approvals" to={procurementPaths.approvals(tenantSlug)} icon={LuListChecks} />
+                        <SidebarItem label="Sequences" to={procurementPaths.sequences(tenantSlug)} icon={LuHash} />
+                        <SidebarItem label="Supplier references" to={procurementPaths.supplierReferences(tenantSlug)} icon={LuFileText} />
                     </SidebarGroup>
 
                     {/* Admin section visible to Tenant Owners, Admins, or Platform Staff */}

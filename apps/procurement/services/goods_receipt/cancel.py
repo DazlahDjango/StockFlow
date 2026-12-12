@@ -13,7 +13,6 @@ from apps.procurement.validators import validate_cancellation_reason
 def cancel_goods_receipt(*, actor, receipt, reason, request=None):
     ProcurementAssertions.assert_policy(actor, "procurement.receipt.cancel")
     ProcurementAssertions.assert_receipt_in_tenant(actor, receipt)
-    ProcurementAssertions.assert_receipt_mutable(receipt)
 
     validate_cancellation_reason(reason)
 

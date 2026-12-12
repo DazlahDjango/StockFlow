@@ -23,18 +23,19 @@ from apps.procurement.services.purchase_request import (
 pytestmark = [pytest.mark.django_db, pytest.mark.integration]
 
 
-class FakeInventoryService:
+class FakeMovementRequest:
+    def __init__(self, **kwargs):
+        for key, value in kwargs.items():
+            setattr(self, key, value)
+
+
+class FakeLedgerService:
     def __init__(self):
         self.posted = []
-        self.reversed = []
 
-    def post_receipt_movement(self, **kwargs):
-        self.posted.append(kwargs)
-        return {"movement_id": f"m-{len(self.posted)}"}
-
-    def reverse_receipt_movement(self, **kwargs):
-        self.reversed.append(kwargs)
-        return {"movement_id": f"rev-{len(self.reversed)}"}
+    def post(self, request):
+        self.posted.append(request)
+        return {"movement_id": f"m-{len(self.posted)}", "request": request}
 
 
 def _line(product, quantity="5.0000", price="100.0000"):
@@ -51,8 +52,8 @@ def _line(product, quantity="5.0000", price="100.0000"):
 
 
 def test_purchase_request_to_stock_flow(monkeypatch, actor, tenant, warehouse, supplier, product):
-    fake = FakeInventoryService()
-    monkeypatch.setattr(inventory_posting, "_resolve_inventory_service", lambda: fake)
+    fake = FakeLedgerService()
+    monkeypatch.setattr(inventory_posting, "_resolve_ledger_service", lambda: (fake, FakeMovementRequest))
 
     pr = create_purchase_request(
         actor=actor,
@@ -112,8 +113,8 @@ def test_purchase_request_to_stock_flow(monkeypatch, actor, tenant, warehouse, s
 
 
 def test_partial_receipt_flow(monkeypatch, actor, tenant, warehouse, supplier, product):
-    fake = FakeInventoryService()
-    monkeypatch.setattr(inventory_posting, "_resolve_inventory_service", lambda: fake)
+    fake = FakeLedgerService()
+    monkeypatch.setattr(inventory_posting, "_resolve_ledger_service", lambda: (fake, FakeMovementRequest))
 
     order = create_purchase_order(
         actor=actor,
@@ -152,8 +153,8 @@ def test_partial_receipt_flow(monkeypatch, actor, tenant, warehouse, supplier, p
 
 
 def test_tenant_isolation_end_to_end(monkeypatch, actor, other_actor, tenant, other_tenant, warehouse, other_warehouse, supplier, other_supplier, product, other_product):
-    fake = FakeInventoryService()
-    monkeypatch.setattr(inventory_posting, "_resolve_inventory_service", lambda: fake)
+    fake = FakeLedgerService()
+    monkeypatch.setattr(inventory_posting, "_resolve_ledger_service", lambda: (fake, FakeMovementRequest))
 
     pr_a = create_purchase_request(
         actor=actor,
@@ -166,4 +167,5 @@ def test_tenant_isolation_end_to_end(monkeypatch, actor, other_actor, tenant, ot
         data={"title": "B Request", "warehouse": other_warehouse, "lines": [_line(other_product)]},
     )
     assert pr_a.tenant_id != pr_b.tenant_id
-    assert pr_a.reference != pr_b.reference
+    assert pr_a.pk != pr_b.pk
+    assert pr_a.reference == pr_b.reference

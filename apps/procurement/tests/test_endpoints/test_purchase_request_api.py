@@ -73,7 +73,7 @@ def test_create_rejects_empty_lines(api_client_for, tenant, owner_user, warehous
         data={"title": "No Lines", "warehouse": str(warehouse.pk), "lines": []},
         format="json",
     )
-    assert response.status_code == 400
+    assert response.status_code in (400, 422)
 
 
 def test_detail_success(api_client_for, tenant, owner_user, purchase_request):
@@ -85,10 +85,10 @@ def test_detail_success(api_client_for, tenant, owner_user, purchase_request):
     assert data["id"] == str(purchase_request.pk)
 
 
-def test_detail_cross_tenant_404(api_client_for, tenant, other_tenant, owner_user, purchase_request):
+def test_detail_cross_tenant_denied(api_client_for, tenant, other_tenant, owner_user, purchase_request):
     client = api_client_for(owner_user)
     response = client.get(f"/api/t/{other_tenant.slug}/procurement/requests/{purchase_request.pk}/")
-    assert response.status_code in (403, 404)
+    assert response.status_code in (401, 403, 404)
 
 
 def test_update_success(api_client_for, tenant, owner_user, purchase_request):

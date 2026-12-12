@@ -5,4 +5,5 @@ from apps.procurement.querysets.base import ProcurementQuerySet
 
 
 class ProcurementManager(TenantScopedManager.from_queryset(ProcurementQuerySet)):
-    pass
+    def get_queryset(self):
+        return super().get_queryset().filter(is_deleted=False)

@@ -109,7 +109,7 @@ def test_approve_purchase_order_success(actor, purchase_order):
     submit_purchase_order(actor=actor, purchase_order=purchase_order)
     result = approve_purchase_order(actor=actor, purchase_order=purchase_order, note="ok")
     assert result.status == PurchaseOrderStatus.APPROVED
-    assert result.approved_by_id == int(actor.user_id)
+    assert str(result.approved_by_id) == actor.user_id
     assert result.approved_at is not None
 
 

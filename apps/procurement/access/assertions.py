@@ -191,7 +191,11 @@ class ProcurementAssertions:
         from apps.procurement.constants import PurchaseOrderStatus
         if order is None:
             raise ProcurementPermissionDenied("Purchase order is required.")
-        if order.status in (PurchaseOrderStatus.CLOSED, PurchaseOrderStatus.CANCELLED):
+        if order.status not in (
+            PurchaseOrderStatus.APPROVED,
+            PurchaseOrderStatus.PARTIALLY_RECEIVED,
+            PurchaseOrderStatus.FULLY_RECEIVED,
+        ):
             raise ProcurementPermissionDenied("Purchase order is not closable in its current status.")
 
     @staticmethod

@@ -41,14 +41,14 @@ def test_goods_receipt_line_factory(goods_receipt):
     assert line.status == "draft"
 
 
-def test_sequence_factory():
+def test_sequence_factory(db):
     from apps.procurement.tests.factories import SequenceFactory
     seq = SequenceFactory()
     assert seq.pk is not None
     assert seq.is_active is True
 
 
-def test_supplier_order_reference_factory():
+def test_supplier_order_reference_factory(db):
     from apps.procurement.tests.factories import SupplierOrderReferenceFactory
     ref = SupplierOrderReferenceFactory()
     assert ref.pk is not None

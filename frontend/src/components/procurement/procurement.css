@@ -1,0 +1,7 @@
+@import "./common/common.css";
+@import "./purchaseRequests/purchaseRequests.css";
+@import "./purchaseOrders/purchaseOrders.css";
+@import "./goodsReceipts/goodsReceipts.css";
+@import "./approvals/approvals.css";
+@import "./sequences/sequences.css";
+@import "./supplierReferences/supplierReferences.css";

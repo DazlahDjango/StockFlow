@@ -2,6 +2,7 @@ from decimal import Decimal
 
 import pytest
 
+from apps.procurement.exceptions import ProcurementReceiptError
 from apps.procurement.models import PurchaseOrderLine
 from apps.procurement.services.goods_receipt import create_goods_receipt, post_goods_receipt, reverse_goods_receipt
 from apps.procurement.services.purchase_order import approve_purchase_order, submit_purchase_order
@@ -66,7 +67,13 @@ def test_reverse_below_zero_blocked(actor, tenant, purchase_order):
     r1 = create_goods_receipt(actor=actor, tenant=tenant, data=_receipt_payload(purchase_order, "4.0000"))
     post_goods_receipt(actor=actor, receipt=r1)
 
-    with pytest.raises(Exception):
-        reverse_goods_receipt(actor=actor, receipt=r1, reason="bad")
     order_line = PurchaseOrderLine.objects.for_order(purchase_order.pk).first()
-    assert order_line.received_quantity == Decimal("4.0000")
+    order_line.received_quantity = Decimal("3.0000")
+    order_line.save(update_fields=["received_quantity"])
+
+    with pytest.raises(ProcurementReceiptError):
+        reverse_goods_receipt(actor=actor, receipt=r1, reason="bad")
+    order_line.refresh_from_db()
+    r1.refresh_from_db()
+    assert order_line.received_quantity == Decimal("3.0000")
+    assert r1.status == "posted"

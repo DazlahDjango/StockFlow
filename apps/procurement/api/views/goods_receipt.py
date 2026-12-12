@@ -1,10 +1,10 @@
 from rest_framework import status
-from rest_framework.views import APIView
 
 from apps.common.api.responses import success_response
 from apps.procurement.access.actor import require_procurement_actor
 from apps.procurement.api.filters.goods_receipt import GoodsReceiptFilter
 from apps.procurement.api.pagination import ProcurementPageNumberPagination
+from apps.procurement.api.views.base import ProcurementAPIView
 from apps.procurement.api.permissions.goods_receipt import (
     CanCancelGoodsReceipt,
     CanCreateGoodsReceipt,
@@ -36,7 +36,7 @@ def _resolve_tenant(request):
     return tenant
 
 
-class GoodsReceiptListView(APIView):
+class GoodsReceiptListView(ProcurementAPIView):
     permission_classes = (CanViewGoodsReceipt, CanCreateGoodsReceipt)
     throttle_classes = (ProcurementReadThrottle, ProcurementReceiptThrottle)
     pagination_class = ProcurementPageNumberPagination
@@ -61,7 +61,7 @@ class GoodsReceiptListView(APIView):
         return success_response(data=GoodsReceiptSerializer(receipt).data, status_code=status.HTTP_201_CREATED)
 
 
-class GoodsReceiptDetailView(APIView):
+class GoodsReceiptDetailView(ProcurementAPIView):
     permission_classes = (CanViewGoodsReceipt, CanEditGoodsReceipt)
     throttle_classes = (ProcurementReadThrottle, ProcurementReceiptThrottle)
 
@@ -95,7 +95,7 @@ class GoodsReceiptDetailView(APIView):
         return success_response(data={"id": str(receipt.pk), "deleted": True})
 
 
-class GoodsReceiptPostView(APIView):
+class GoodsReceiptPostView(ProcurementAPIView):
     permission_classes = (CanPostGoodsReceipt,)
     throttle_classes = (ProcurementReceiptThrottle,)
 
@@ -109,7 +109,7 @@ class GoodsReceiptPostView(APIView):
         return success_response(data=GoodsReceiptSerializer(receipt).data)
 
 
-class GoodsReceiptCancelView(APIView):
+class GoodsReceiptCancelView(ProcurementAPIView):
     permission_classes = (CanCancelGoodsReceipt,)
     throttle_classes = (ProcurementReceiptThrottle,)
 
@@ -124,7 +124,7 @@ class GoodsReceiptCancelView(APIView):
         return success_response(data=GoodsReceiptSerializer(receipt).data)
 
 
-class GoodsReceiptReverseView(APIView):
+class GoodsReceiptReverseView(ProcurementAPIView):
     permission_classes = (CanReverseGoodsReceipt,)
     throttle_classes = (ProcurementReceiptThrottle,)
 

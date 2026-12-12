@@ -30,11 +30,20 @@ def post_goods_receipt(*, actor, receipt, request=None):
     if not receipt_lines:
         raise ProcurementValidationError("Goods receipt has no postable lines.")
 
+    for line in receipt_lines:
+        ProcurementAssertions.assert_receipt_line_belongs_to_receipt(actor, line, receipt)
+        order_line = order_lines_locked.get(line.purchase_order_line_id)
+        if order_line is None:
+            raise ProcurementValidationError(
+                "Receipt line references a missing purchase order line.",
+                details={"receipt_line_id": str(line.pk)},
+            )
+        ProcurementAssertions.assert_order_line_belongs_to_order(actor, order_line, order)
+        ProcurementAssertions.assert_receipt_line_belongs_to_order_line(actor, line, order_line)
+
     posted_any = False
     for line in receipt_lines:
         order_line = order_lines_locked.get(line.purchase_order_line_id)
-        if order_line is None:
-            raise ProcurementValidationError("Receipt line references a missing purchase order line.", details={"receipt_line_id": str(line.pk)})
         outstanding = order_line.quantity - order_line.received_quantity
         if Decimal(line.quantity) > Decimal(outstanding):
             raise ProcurementValidationError("Receipt line quantity exceeds outstanding order quantity.", details={"receipt_line_id": str(line.pk)})

@@ -21,7 +21,7 @@ def request_approval(*, actor, tenant, target_type, target_id, request_obj=None,
     if not policy["required"]:
         return None
 
-    existing = Approval.objects.for_target(target_type, target_id).pending().first()
+    existing = Approval.objects.for_tenant(tenant).for_target(target_type, target_id).pending().first()
     if existing is not None:
         return existing
 

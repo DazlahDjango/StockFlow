@@ -1,10 +1,10 @@
 from rest_framework import status
-from rest_framework.views import APIView
 
 from apps.common.api.responses import success_response
 from apps.procurement.access.actor import require_procurement_actor
 from apps.procurement.api.filters.purchase_order import PurchaseOrderFilter
 from apps.procurement.api.pagination import ProcurementPageNumberPagination
+from apps.procurement.api.views.base import ProcurementAPIView
 from apps.procurement.api.permissions.purchase_order import (
     CanApprovePurchaseOrder,
     CanCancelPurchaseOrder,
@@ -43,7 +43,7 @@ def _resolve_tenant(request):
     return tenant
 
 
-class PurchaseOrderListView(APIView):
+class PurchaseOrderListView(ProcurementAPIView):
     permission_classes = (CanViewPurchaseOrder, CanCreatePurchaseOrder)
     throttle_classes = (ProcurementReadThrottle, ProcurementWriteThrottle)
     pagination_class = ProcurementPageNumberPagination
@@ -68,7 +68,7 @@ class PurchaseOrderListView(APIView):
         return success_response(data=PurchaseOrderSerializer(order).data, status_code=status.HTTP_201_CREATED)
 
 
-class PurchaseOrderDetailView(APIView):
+class PurchaseOrderDetailView(ProcurementAPIView):
     permission_classes = (CanViewPurchaseOrder, CanEditPurchaseOrder)
     throttle_classes = (ProcurementReadThrottle, ProcurementWriteThrottle)
 
@@ -102,7 +102,7 @@ class PurchaseOrderDetailView(APIView):
         return success_response(data={"id": str(order.pk), "deleted": True})
 
 
-class PurchaseOrderSubmitView(APIView):
+class PurchaseOrderSubmitView(ProcurementAPIView):
     permission_classes = (CanSubmitPurchaseOrder,)
     throttle_classes = (ProcurementWriteThrottle,)
 
@@ -116,7 +116,7 @@ class PurchaseOrderSubmitView(APIView):
         return success_response(data=PurchaseOrderSerializer(order).data)
 
 
-class PurchaseOrderApproveView(APIView):
+class PurchaseOrderApproveView(ProcurementAPIView):
     permission_classes = (CanApprovePurchaseOrder,)
     throttle_classes = (ProcurementWriteThrottle,)
 
@@ -131,7 +131,7 @@ class PurchaseOrderApproveView(APIView):
         return success_response(data=PurchaseOrderSerializer(order).data)
 
 
-class PurchaseOrderRejectView(APIView):
+class PurchaseOrderRejectView(ProcurementAPIView):
     permission_classes = (CanRejectPurchaseOrder,)
     throttle_classes = (ProcurementWriteThrottle,)
 
@@ -146,7 +146,7 @@ class PurchaseOrderRejectView(APIView):
         return success_response(data=PurchaseOrderSerializer(order).data)
 
 
-class PurchaseOrderCancelView(APIView):
+class PurchaseOrderCancelView(ProcurementAPIView):
     permission_classes = (CanCancelPurchaseOrder,)
     throttle_classes = (ProcurementWriteThrottle,)
 
@@ -161,7 +161,7 @@ class PurchaseOrderCancelView(APIView):
         return success_response(data=PurchaseOrderSerializer(order).data)
 
 
-class PurchaseOrderCloseView(APIView):
+class PurchaseOrderCloseView(ProcurementAPIView):
     permission_classes = (CanClosePurchaseOrder,)
     throttle_classes = (ProcurementWriteThrottle,)
 

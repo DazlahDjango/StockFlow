@@ -1,7 +1,13 @@
 from rest_framework import serializers
 
+from apps.procurement.constants import ApprovalDecision
 from apps.procurement.models import Approval
 from apps.procurement.validators import validate_approval_note
+
+
+class ApprovalDecisionInputSerializer(serializers.Serializer):
+    decision = serializers.ChoiceField(choices=ApprovalDecision.choices)
+    note = serializers.CharField(required=False, allow_blank=True, validators=[validate_approval_note])
 
 
 class ApprovalListSerializer(serializers.ModelSerializer):

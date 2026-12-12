@@ -1,5 +1,4 @@
 from rest_framework import status
-from rest_framework.views import APIView
 
 from apps.common.api.responses import success_response
 from apps.procurement.access.actor import require_procurement_actor
@@ -8,6 +7,7 @@ from apps.procurement.api.pagination import ProcurementPageNumberPagination
 from apps.procurement.api.permissions.base import ProcurementBasePermission
 from apps.procurement.api.serializers.supplier_order_reference import SupplierOrderReferenceSerializer
 from apps.procurement.api.throttles import ProcurementReadThrottle, ProcurementWriteThrottle
+from apps.procurement.api.views.base import ProcurementAPIView
 from apps.procurement.exceptions import SupplierReferenceNotFoundError
 from apps.procurement.models import SupplierOrderReference
 from apps.procurement.services.audit import ProcurementAudit
@@ -33,7 +33,7 @@ def _resolve_tenant(request):
     return tenant
 
 
-class SupplierOrderReferenceListView(APIView):
+class SupplierOrderReferenceListView(ProcurementAPIView):
     permission_classes = (CanViewSupplierReference, CanManageSupplierReference)
     throttle_classes = (ProcurementReadThrottle, ProcurementWriteThrottle)
     pagination_class = ProcurementPageNumberPagination
@@ -79,7 +79,7 @@ class SupplierOrderReferenceListView(APIView):
         return success_response(data=SupplierOrderReferenceSerializer(reference).data, status_code=status.HTTP_201_CREATED)
 
 
-class SupplierOrderReferenceDetailView(APIView):
+class SupplierOrderReferenceDetailView(ProcurementAPIView):
     permission_classes = (CanViewSupplierReference, CanManageSupplierReference)
     throttle_classes = (ProcurementReadThrottle, ProcurementWriteThrottle)
 

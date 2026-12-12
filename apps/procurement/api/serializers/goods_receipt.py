@@ -31,6 +31,7 @@ class GoodsReceiptListSerializer(serializers.ModelSerializer):
 
 class GoodsReceiptSerializer(serializers.ModelSerializer):
     id = serializers.UUIDField(read_only=True)
+    reference = serializers.CharField(required=False, allow_blank=True)
     lines = GoodsReceiptLineSerializer(many=True, required=False)
     supplier_reference = serializers.CharField(max_length=128, required=False, allow_blank=True, validators=[validate_supplier_reference])
     tracking_number = serializers.CharField(max_length=128, required=False, allow_blank=True, validators=[validate_tracking_number])

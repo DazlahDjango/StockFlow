@@ -4,12 +4,60 @@ from apps.procurement.constants import ReceiptLineStatus
 from apps.procurement.exceptions import ProcurementIntegrationError
 
 
-def _resolve_inventory_service():
+def _resolve_ledger_service():
     try:
-        from apps.inventory.services import movement as inventory_movement_service
-    except Exception as exc:
-        raise ProcurementIntegrationError("Inventory app is unavailable.", details={"error": str(exc)})
-    return inventory_movement_service
+        from apps.inventory.services.posting import LedgerService, MovementRequest
+    except ImportError as exc:
+        raise ProcurementIntegrationError(
+            "Inventory ledger service is unavailable.",
+            details={"error": str(exc)},
+        ) from exc
+    return LedgerService, MovementRequest
+
+
+def _resolve_receipt_movement_type():
+    try:
+        from apps.inventory.constants import MovementType
+    except ImportError as exc:
+        raise ProcurementIntegrationError(
+            "Inventory movement types are unavailable.",
+            details={"error": str(exc)},
+        ) from exc
+    for name in ("RECEIPT", "PURCHASE_RECEIPT", "GOODS_RECEIPT", "INBOUND_RECEIPT"):
+        value = getattr(MovementType, name, None)
+        if value is not None:
+            return value
+    raise ProcurementIntegrationError("Inventory does not define a receipt movement type.")
+
+
+def _resolve_reversal_movement_type():
+    try:
+        from apps.inventory.constants import MovementType
+    except ImportError as exc:
+        raise ProcurementIntegrationError(
+            "Inventory movement types are unavailable.",
+            details={"error": str(exc)},
+        ) from exc
+    for name in ("REVERSAL", "REVERSE_RECEIPT", "PURCHASE_REVERSAL", "REVERSAL_INBOUND", "ADJUSTMENT_IN"):
+        value = getattr(MovementType, name, None)
+        if value is not None:
+            return value
+    raise ProcurementIntegrationError("Inventory does not define a receipt reversal movement type.")
+
+
+def _resolve_reference_type():
+    try:
+        from apps.inventory.constants import ReferenceType
+    except ImportError as exc:
+        raise ProcurementIntegrationError(
+            "Inventory reference types are unavailable.",
+            details={"error": str(exc)},
+        ) from exc
+    for name in ("PROCUREMENT_RECEIPT", "GOODS_RECEIPT", "PURCHASE_ORDER", "RECEIPT"):
+        value = getattr(ReferenceType, name, None)
+        if value is not None:
+            return value
+    raise ProcurementIntegrationError("Inventory does not define a procurement receipt reference type.")
 
 
 def post_receipt_to_inventory(*, actor, tenant, receipt, lines):
@@ -17,12 +65,15 @@ def post_receipt_to_inventory(*, actor, tenant, receipt, lines):
         raise ProcurementIntegrationError("Tenant is required to post a receipt to inventory.")
     if receipt is None:
         raise ProcurementIntegrationError("Goods receipt is required for inventory posting.")
-    if receipt.warehouse is None:
+    if getattr(receipt, "warehouse_id", None) is None:
         raise ProcurementIntegrationError("Receipt warehouse is required for inventory posting.")
 
-    service = _resolve_inventory_service()
-    if not hasattr(service, "post_receipt_movement"):
-        raise ProcurementIntegrationError("Inventory service does not implement post_receipt_movement.")
+    ledger_service, movement_request_cls = _resolve_ledger_service()
+    if ledger_service is None or movement_request_cls is None:
+        raise ProcurementIntegrationError("Inventory ledger service is unavailable.")
+
+    movement_type = _resolve_receipt_movement_type()
+    reference_type = _resolve_reference_type()
 
     posted = []
     for line in lines:
@@ -31,20 +82,26 @@ def post_receipt_to_inventory(*, actor, tenant, receipt, lines):
         quantity = Decimal(line.quantity or 0)
         if quantity <= 0:
             continue
-        movement = service.post_receipt_movement(
-            actor=actor,
+        request = movement_request_cls(
             tenant=tenant,
+            product=line.product,
             warehouse=receipt.warehouse,
-            product_id=line.product_id,
-            product_sku=line.product_sku,
+            movement_type=movement_type,
             quantity=quantity,
-            source_type="procurement.goods_receipt",
-            source_id=str(receipt.pk),
-            source_line_id=str(line.pk),
-            reference=receipt.reference,
-            reason="goods_receipt_post",
+            reference_type=reference_type,
+            reference_id=f"{receipt.reference}:{line.pk}",
+            note=line.notes or "",
+            idempotency_key=f"procurement.receipt.post:{receipt.pk}:{line.pk}",
+            actor=actor,
+            metadata={
+                "audit_event": "procurement.receipt.posted",
+                "procurement_receipt_id": str(receipt.pk),
+                "procurement_receipt_reference": receipt.reference,
+                "procurement_receipt_line_id": str(line.pk),
+            },
         )
-        posted.append(movement)
+        result = ledger_service.post(request)
+        posted.append(result)
     return posted
 
 
@@ -53,12 +110,15 @@ def reverse_receipt_in_inventory(*, actor, tenant, receipt, lines):
         raise ProcurementIntegrationError("Tenant is required to reverse a receipt in inventory.")
     if receipt is None:
         raise ProcurementIntegrationError("Goods receipt is required for inventory reversal.")
-    if receipt.warehouse is None:
+    if getattr(receipt, "warehouse_id", None) is None:
         raise ProcurementIntegrationError("Receipt warehouse is required for inventory reversal.")
 
-    service = _resolve_inventory_service()
-    if not hasattr(service, "reverse_receipt_movement"):
-        raise ProcurementIntegrationError("Inventory service does not implement reverse_receipt_movement.")
+    ledger_service, movement_request_cls = _resolve_ledger_service()
+    if ledger_service is None or movement_request_cls is None:
+        raise ProcurementIntegrationError("Inventory ledger service is unavailable.")
+
+    movement_type = _resolve_reversal_movement_type()
+    reference_type = _resolve_reference_type()
 
     reversed_movements = []
     for line in lines:
@@ -67,18 +127,24 @@ def reverse_receipt_in_inventory(*, actor, tenant, receipt, lines):
         quantity = Decimal(line.quantity or 0)
         if quantity <= 0:
             continue
-        movement = service.reverse_receipt_movement(
-            actor=actor,
+        request = movement_request_cls(
             tenant=tenant,
+            product=line.product,
             warehouse=receipt.warehouse,
-            product_id=line.product_id,
-            product_sku=line.product_sku,
+            movement_type=movement_type,
             quantity=quantity,
-            source_type="procurement.goods_receipt",
-            source_id=str(receipt.pk),
-            source_line_id=str(line.pk),
-            reference=receipt.reference,
-            reason="goods_receipt_reverse",
+            reference_type=reference_type,
+            reference_id=f"{receipt.reference}:{line.pk}:reverse",
+            note=line.notes or "",
+            idempotency_key=f"procurement.receipt.reverse:{receipt.pk}:{line.pk}",
+            actor=actor,
+            metadata={
+                "audit_event": "procurement.receipt.reversed",
+                "procurement_receipt_id": str(receipt.pk),
+                "procurement_receipt_reference": receipt.reference,
+                "procurement_receipt_line_id": str(line.pk),
+            },
         )
-        reversed_movements.append(movement)
+        result = ledger_service.post(request)
+        reversed_movements.append(result)
     return reversed_movements

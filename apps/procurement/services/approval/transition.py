@@ -12,6 +12,8 @@ from apps.procurement.services.audit import ProcurementAudit
 def act_on_approval(*, actor, approval, decision, note="", request=None):
     ProcurementAssertions.assert_policy(actor, "procurement.approval.act")
     ProcurementAssertions.assert_approval_in_tenant(actor, approval)
+
+    approval = Approval.objects.for_update().get(pk=approval.pk, tenant_id=actor.tenant_id)
     ProcurementAssertions.assert_approval_pending(approval)
 
     if decision not in ApprovalDecision.values:

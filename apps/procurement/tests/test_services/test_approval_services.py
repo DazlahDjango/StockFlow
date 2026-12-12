@@ -59,7 +59,7 @@ def test_act_on_approval_approve(actor, tenant, purchase_order):
     result = act_on_approval(actor=actor, approval=approval, decision=ApprovalDecision.APPROVE, note="ok")
     assert result.status == ApprovalStatus.APPROVED
     assert result.decision == ApprovalDecision.APPROVE
-    assert result.decided_by_id == int(actor.user_id)
+    assert str(result.decided_by_id) == actor.user_id
 
 
 def test_act_on_approval_reject(actor, tenant, purchase_order):

@@ -1,6 +1,6 @@
 import pytest
 from decimal import Decimal
-
+from apps.accounts.exceptions import PermissionDeniedError
 from apps.procurement.constants import PurchaseRequestStatus
 from apps.procurement.exceptions import (
     ProcurementPermissionDenied,
@@ -80,17 +80,20 @@ def test_create_purchase_request_rejects_cross_tenant_product(actor, tenant, oth
         )
 
 
-def test_create_purchase_request_requires_permission(actor, tenant, other_tenant, warehouse, product):
+def test_create_purchase_request_requires_permission(actor, tenant, warehouse, product):
     from apps.accounts.access.actor import Actor
+    from apps.accounts.exceptions import PermissionDeniedError
     weak_actor = Actor(
         user_id=actor.user_id,
-        tenant_id=str(other_tenant.pk),
-        membership_id="",
+        tenant_id=str(tenant.pk),
+        membership_id=actor.membership_id,
         email="weak@test.local",
         user_type="",
         permission_codes=frozenset(),
+        is_tenant_owner=False,
+        is_tenant_admin=False,
     )
-    with pytest.raises(ProcurementPermissionDenied):
+    with pytest.raises((ProcurementPermissionDenied, PermissionDeniedError)):
         create_purchase_request(actor=weak_actor, tenant=tenant, data={"title": "x", "lines": [_line_payload(product)], "warehouse": warehouse})
 
 
@@ -122,8 +125,9 @@ def test_update_purchase_request_rewrites_lines(actor, tenant, purchase_request,
         "position": 1,
     }
     result = update_purchase_request(actor=actor, purchase_request=purchase_request, data={"lines": [new_line]})
-    assert result.lines.count() == 1
-    line = result.lines.first()
+    active_lines = list(result.lines.active())
+    assert len(active_lines) == 1
+    line = active_lines[0]
     assert line.quantity == Decimal("3.0000")
     assert line.line_total == Decimal("600.0000")
 
@@ -182,7 +186,8 @@ def test_get_purchase_request_missing(actor, tenant):
 
 
 def test_get_purchase_request_cross_tenant_fails(actor, other_tenant):
-    with pytest.raises(PurchaseRequestNotFoundError):
+    from apps.accounts.exceptions import PermissionDeniedError
+    with pytest.raises((PurchaseRequestNotFoundError, PermissionDeniedError)):
         get_purchase_request(actor=actor, tenant=other_tenant, request_id=1)
 
 

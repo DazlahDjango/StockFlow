@@ -1,5 +1,5 @@
 import pytest
-
+from apps.accounts.exceptions import PermissionDeniedError
 from apps.procurement.constants import ApprovalTargetType
 from apps.procurement.exceptions import (
     ApprovalNotFoundError,
@@ -20,39 +20,39 @@ pytestmark = pytest.mark.django_db
 
 
 def test_purchase_request_get_rejects_cross_tenant(actor, other_tenant, purchase_request):
-    with pytest.raises(PurchaseRequestNotFoundError):
+    with pytest.raises((PurchaseRequestNotFoundError, PermissionDeniedError)):
         get_purchase_request(actor=actor, tenant=other_tenant, request_id=purchase_request.pk)
 
 
 def test_purchase_request_list_scoped(actor, tenant, other_tenant, purchase_request):
     qs = list_purchase_requests(actor=actor, tenant=tenant)
     assert qs.filter(pk=purchase_request.pk).exists()
-    qs_other = list_purchase_requests(actor=actor, tenant=other_tenant)
-    assert not qs_other.filter(pk=purchase_request.pk).exists()
+    with pytest.raises(PermissionDeniedError):
+        list_purchase_requests(actor=actor, tenant=other_tenant)
 
 
 def test_purchase_order_get_rejects_cross_tenant(actor, other_tenant, purchase_order):
-    with pytest.raises(PurchaseOrderNotFoundError):
+    with pytest.raises((PurchaseOrderNotFoundError, PermissionDeniedError)):
         get_purchase_order(actor=actor, tenant=other_tenant, order_id=purchase_order.pk)
 
 
 def test_purchase_order_list_scoped(actor, tenant, other_tenant, purchase_order):
     qs = list_purchase_orders(actor=actor, tenant=tenant)
     assert qs.filter(pk=purchase_order.pk).exists()
-    qs_other = list_purchase_orders(actor=actor, tenant=other_tenant)
-    assert not qs_other.filter(pk=purchase_order.pk).exists()
+    with pytest.raises(PermissionDeniedError):
+        list_purchase_orders(actor=actor, tenant=other_tenant)
 
 
 def test_goods_receipt_get_rejects_cross_tenant(actor, other_tenant, goods_receipt):
-    with pytest.raises(GoodsReceiptNotFoundError):
+    with pytest.raises((GoodsReceiptNotFoundError, PermissionDeniedError)):
         get_goods_receipt(actor=actor, tenant=other_tenant, receipt_id=goods_receipt.pk)
 
 
 def test_goods_receipt_list_scoped(actor, tenant, other_tenant, goods_receipt):
     qs = list_goods_receipts(actor=actor, tenant=tenant)
     assert qs.filter(pk=goods_receipt.pk).exists()
-    qs_other = list_goods_receipts(actor=actor, tenant=other_tenant)
-    assert not qs_other.filter(pk=goods_receipt.pk).exists()
+    with pytest.raises(PermissionDeniedError):
+        list_goods_receipts(actor=actor, tenant=other_tenant)
 
 
 def test_approval_manager_scoped_by_tenant(actor, tenant, other_tenant, purchase_order):

@@ -1,0 +1,5 @@
+.proc-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--proc-space-4);
+}

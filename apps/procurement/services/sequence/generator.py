@@ -61,22 +61,21 @@ def issue_sequence_number(*, tenant, scope, actor=None, name=None, request=None)
     defaults = _resolve_defaults(scope)
     resolved_name = name or defaults["name"]
 
-    sequence = Sequence.objects.for_update().filter(tenant=tenant, scope=scope, name=resolved_name, is_deleted=False).first()
-    if sequence is None:
-        sequence = Sequence.objects.create(
-            tenant=tenant,
-            scope=scope,
-            name=resolved_name,
-            prefix=defaults["prefix"],
-            padding=defaults["padding"],
-            step=1,
-            next_value=1,
-            reset_policy=SequenceResetPolicy.NEVER,
-            is_active=True,
-            created_by=actor.user if actor else None,
-            updated_by=actor.user if actor else None,
-        )
-        sequence = Sequence.objects.for_update().get(pk=sequence.pk)
+    sequence, _ = Sequence.objects.for_update().get_or_create(
+        tenant=tenant,
+        scope=scope,
+        name=resolved_name,
+        defaults={
+            "prefix": defaults["prefix"],
+            "padding": defaults["padding"],
+            "step": 1,
+            "next_value": 1,
+            "reset_policy": SequenceResetPolicy.NEVER,
+            "is_active": True,
+            "created_by": actor.user if actor else None,
+            "updated_by": actor.user if actor else None,
+        },
+    )
 
     if not sequence.is_active:
         raise ProcurementSequenceError("Sequence is disabled.", details={"scope": scope, "name": resolved_name})

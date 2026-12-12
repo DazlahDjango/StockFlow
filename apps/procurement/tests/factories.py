@@ -106,10 +106,11 @@ class ProductFactory(DjangoModelFactory):
 
     tenant = factory.SubFactory(TenantFactory)
     sku = factory.Sequence(lambda n: f"SKU-P-{n:04d}")
+    slug = factory.Sequence(lambda n: f"sku-p-{n:04d}")
     name = factory.Sequence(lambda n: f"Procurement Product {n}")
+    status = "active"
     is_purchasable = True
     is_stock_tracked = True
-    is_active = True
 
 
 class PurchaseRequestFactory(DjangoModelFactory):

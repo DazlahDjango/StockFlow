@@ -155,6 +155,11 @@ class ProcurementEvent(models.TextChoices):
     APPROVAL_WITHDRAWN = "approval.withdrawn", "Approval Withdrawn"
     SEQUENCE_ISSUED = "sequence.issued", "Sequence Issued"
     SEQUENCE_RESET = "sequence.reset", "Sequence Reset"
+    ORDER_PARTIALLY_RECEIVED = "order.partially_received", "Order Partially Received"
+    ORDER_FULLY_RECEIVED = "order.fully_received", "Order Fully Received"
+    RECEIPT_UPDATED = "receipt.updated", "Receipt Updated"
+    SEQUENCE_ENABLED = "sequence.enabled", "Sequence Enabled"
+    SEQUENCE_DISABLED = "sequence.disabled", "Sequence Disabled"
 
 
 class ProcurementSettingKey(models.TextChoices):

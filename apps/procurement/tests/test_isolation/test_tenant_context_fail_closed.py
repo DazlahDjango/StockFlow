@@ -1,5 +1,6 @@
 import pytest
 
+from apps.common.exceptions import TenantContextMissing
 from apps.procurement.models import Approval, GoodsReceipt, PurchaseOrder, PurchaseOrderLine, PurchaseRequest, PurchaseRequestLine, Sequence, SupplierOrderReference
 
 
@@ -7,35 +8,43 @@ pytestmark = pytest.mark.django_db
 
 
 def test_purchase_request_for_tenant_none_fails_closed():
-    assert PurchaseRequest.objects.for_tenant(None).count() == 0
+    with pytest.raises(TenantContextMissing):
+        PurchaseRequest.objects.for_tenant(None)
 
 
 def test_purchase_order_for_tenant_none_fails_closed():
-    assert PurchaseOrder.objects.for_tenant(None).count() == 0
+    with pytest.raises(TenantContextMissing):
+        PurchaseOrder.objects.for_tenant(None)
 
 
 def test_purchase_order_line_for_tenant_none_fails_closed():
-    assert PurchaseOrderLine.objects.for_tenant(None).count() == 0
+    with pytest.raises(TenantContextMissing):
+        PurchaseOrderLine.objects.for_tenant(None)
 
 
 def test_purchase_request_line_for_tenant_none_fails_closed():
-    assert PurchaseRequestLine.objects.for_tenant(None).count() == 0
+    with pytest.raises(TenantContextMissing):
+        PurchaseRequestLine.objects.for_tenant(None)
 
 
 def test_goods_receipt_for_tenant_none_fails_closed():
-    assert GoodsReceipt.objects.for_tenant(None).count() == 0
+    with pytest.raises(TenantContextMissing):
+        GoodsReceipt.objects.for_tenant(None)
 
 
 def test_approval_for_tenant_none_fails_closed():
-    assert Approval.objects.for_tenant(None).count() == 0
+    with pytest.raises(TenantContextMissing):
+        Approval.objects.for_tenant(None)
 
 
 def test_sequence_for_tenant_none_fails_closed():
-    assert Sequence.objects.for_tenant(None).count() == 0
+    with pytest.raises(TenantContextMissing):
+        Sequence.objects.for_tenant(None)
 
 
 def test_supplier_order_reference_for_tenant_none_fails_closed():
-    assert SupplierOrderReference.objects.for_tenant(None).count() == 0
+    with pytest.raises(TenantContextMissing):
+        SupplierOrderReference.objects.for_tenant(None)
 
 
 def test_purchase_request_default_manager_hides_deleted(tenant, owner_user):

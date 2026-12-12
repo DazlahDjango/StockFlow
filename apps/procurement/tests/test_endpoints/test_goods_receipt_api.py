@@ -99,7 +99,8 @@ def test_delete_success(api_client_for, tenant, owner_user, goods_receipt):
     assert goods_receipt.is_deleted is True
 
 
-def test_post_success(api_client_for, tenant, owner_user, goods_receipt):
+def test_post_success(api_client_for, tenant, owner_user, actor, goods_receipt):
+    _approved_order(goods_receipt.purchase_order, actor)
     client = api_client_for(owner_user)
     response = client.post(f"{_detail_url(tenant, goods_receipt.pk)}post/")
     assert response.status_code == 200
@@ -107,7 +108,8 @@ def test_post_success(api_client_for, tenant, owner_user, goods_receipt):
     assert goods_receipt.status == GoodsReceiptStatus.POSTED
 
 
-def test_post_twice_fails(api_client_for, tenant, owner_user, goods_receipt):
+def test_post_twice_fails(api_client_for, tenant, owner_user, actor, goods_receipt):
+    _approved_order(goods_receipt.purchase_order, actor)
     client = api_client_for(owner_user)
     client.post(f"{_detail_url(tenant, goods_receipt.pk)}post/")
     response = client.post(f"{_detail_url(tenant, goods_receipt.pk)}post/")
@@ -122,14 +124,16 @@ def test_cancel_draft_success(api_client_for, tenant, owner_user, goods_receipt)
     assert goods_receipt.status == GoodsReceiptStatus.CANCELLED
 
 
-def test_cancel_posted_fails(api_client_for, tenant, owner_user, goods_receipt):
+def test_cancel_posted_fails(api_client_for, tenant, owner_user, actor, goods_receipt):
+    _approved_order(goods_receipt.purchase_order, actor)
     client = api_client_for(owner_user)
     client.post(f"{_detail_url(tenant, goods_receipt.pk)}post/")
     response = client.post(f"{_detail_url(tenant, goods_receipt.pk)}cancel/", data={"reason": "x"}, format="json")
     assert response.status_code in (400, 403, 409, 422)
 
 
-def test_reverse_posted_success(api_client_for, tenant, owner_user, goods_receipt):
+def test_reverse_posted_success(api_client_for, tenant, owner_user, actor, goods_receipt):
+    _approved_order(goods_receipt.purchase_order, actor)
     client = api_client_for(owner_user)
     client.post(f"{_detail_url(tenant, goods_receipt.pk)}post/")
     response = client.post(f"{_detail_url(tenant, goods_receipt.pk)}reverse/", data={"reason": "wrong"}, format="json")

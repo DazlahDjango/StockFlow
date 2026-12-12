@@ -22,6 +22,7 @@ class PurchaseRequestLine(TenantScopedModel):
 
     class Meta:
         db_table = "procurement_purchase_request_line"
+        base_manager_name = "objects"
         ordering = ["purchase_request_id", "position", "created_at"]
         indexes = [
             models.Index(fields=["tenant", "purchase_request"]),

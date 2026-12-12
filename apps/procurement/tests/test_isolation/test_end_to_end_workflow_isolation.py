@@ -17,12 +17,15 @@ class FakeInventory:
     def __init__(self):
         self.posted = []
 
-    def post_receipt_movement(self, **kwargs):
-        self.posted.append(kwargs)
-        return {"movement_id": f"m-{len(self.posted)}"}
+    def post(self, request):
+        self.posted.append(request)
+        return {"movement_id": f"m-{len(self.posted)}", "request": request}
 
-    def reverse_receipt_movement(self, **kwargs):
-        return {"movement_id": "rev"}
+
+class FakeMovementRequest:
+    def __init__(self, **kwargs):
+        for key, value in kwargs.items():
+            setattr(self, key, value)
 
 
 def _line(product, quantity="5.0000", price="100.0000"):
@@ -40,7 +43,7 @@ def _line(product, quantity="5.0000", price="100.0000"):
 
 def test_two_tenants_full_workflow_isolated(monkeypatch, actor, other_actor, tenant, other_tenant, warehouse, other_warehouse, supplier, other_supplier, product, other_product):
     fake = FakeInventory()
-    monkeypatch.setattr(inventory_posting, "_resolve_inventory_service", lambda: fake)
+    monkeypatch.setattr(inventory_posting, "_resolve_ledger_service", lambda: (fake, FakeMovementRequest))
 
     pr_a = create_purchase_request(
         actor=actor,
@@ -122,7 +125,11 @@ def test_two_tenants_full_workflow_isolated(monkeypatch, actor, other_actor, ten
     assert order_a.status == PurchaseOrderStatus.FULLY_RECEIVED
     assert order_b.status == PurchaseOrderStatus.FULLY_RECEIVED
     assert len(fake.posted) == 2
-    assert {call["source_id"] for call in fake.posted} == {str(receipt_a.pk), str(receipt_b.pk)}
+    assert {call.tenant.pk for call in fake.posted} == {tenant.pk, other_tenant.pk}
+    assert {call.metadata["procurement_receipt_id"] for call in fake.posted} == {
+        str(receipt_a.pk),
+        str(receipt_b.pk),
+    }
 
 
 def test_actor_cannot_approve_other_tenant_approval(actor, other_actor, tenant, other_tenant, warehouse, supplier, product):

@@ -140,10 +140,11 @@ def product(tenant, owner_user):
     return Product.objects.create(
         tenant=tenant,
         sku="SKU-PRO-0001",
+        slug="sku-pro-0001",
         name="Procurement Test Product",
         is_purchasable=True,
         is_stock_tracked=True,
-        is_active=True,
+        status="active",
         created_by=owner_user,
         updated_by=owner_user,
     )
@@ -155,10 +156,11 @@ def other_product(other_tenant, other_user):
     return Product.objects.create(
         tenant=other_tenant,
         sku="SKU-PRO-0002",
+        slug="sku-pro-0002",
         name="Other Tenant Product",
         is_purchasable=True,
         is_stock_tracked=True,
-        is_active=True,
+        status="active",
         created_by=other_user,
         updated_by=other_user,
     )

@@ -1,1 +1,4 @@
-@import "@/styles/index.css";
+@import "./styles/index.css";
+@import "./components/procurement/procurement.css";
+@import "./components/suppliers/suppliers.css";
+@import "./components/sales/sales.css";

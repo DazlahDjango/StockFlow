@@ -1,6 +1,7 @@
 import pytest
 from decimal import Decimal
 
+from apps.accounts.exceptions import PermissionDeniedError
 from apps.procurement.exceptions import ProcurementPermissionDenied
 from apps.procurement.models import GoodsReceipt, GoodsReceiptLine, PurchaseOrderLine
 from apps.procurement.services.goods_receipt import create_goods_receipt, post_goods_receipt, reverse_goods_receipt
@@ -50,8 +51,13 @@ def test_post_receipt_cross_tenant_order_line_blocked(actor, tenant, other_tenan
     line = receipt.lines.first()
     line.tenant = other_tenant
     line.save(update_fields=["tenant"])
-    with pytest.raises(Exception):
+    with pytest.raises((ProcurementPermissionDenied, PermissionDeniedError)):
         post_goods_receipt(actor=actor, receipt=receipt)
+    receipt.refresh_from_db()
+    assert receipt.status == "draft"
+    purchase_order_line = purchase_order.lines.first()
+    purchase_order_line.refresh_from_db()
+    assert purchase_order_line.received_quantity == Decimal("0.0000")
 
 
 def test_reverse_receipt_rejects_cross_tenant(actor, tenant, other_tenant, purchase_order):

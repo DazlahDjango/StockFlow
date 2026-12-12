@@ -12,6 +12,7 @@ import { warehouseRoutes } from "./warehouse.routes";
 import { catalogRoutes } from "./catalog.routes";
 import { salesRoutes } from "./sales.routes";
 import { suppliersRoutes } from "./suppliers.routes";
+import { procurementRoutes } from "./procurement.routes";
 import { useCurrentUser } from "@/hooks/accounts/useCurrentUser";
 
 export const PrivateRouteGuard = () => {
@@ -75,6 +76,7 @@ export const privateAppRoutes: RouteObject[] = [
                     ...catalogRoutes,
                     ...salesRoutes,
                     ...suppliersRoutes,
+                    ...procurementRoutes,
                 ],
             },
         ],

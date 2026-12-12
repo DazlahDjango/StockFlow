@@ -14,6 +14,7 @@ from apps.procurement.validators import (
 
 class PurchaseOrderLineSerializer(serializers.ModelSerializer):
     id = serializers.UUIDField(read_only=True)
+    purchase_order = serializers.PrimaryKeyRelatedField(read_only=True)
     quantity = serializers.DecimalField(max_digits=18, decimal_places=4, validators=[validate_order_line_quantity])
     received_quantity = serializers.DecimalField(max_digits=18, decimal_places=4, read_only=True)
     unit_price = serializers.DecimalField(max_digits=18, decimal_places=4, required=False, validators=[validate_order_line_unit_price])

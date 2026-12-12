@@ -37,6 +37,7 @@ class PurchaseRequestListSerializer(serializers.ModelSerializer):
 
 class PurchaseRequestSerializer(serializers.ModelSerializer):
     id = serializers.UUIDField(read_only=True)
+    reference = serializers.CharField(required=False, allow_blank=True)
     lines = PurchaseRequestLineSerializer(many=True, required=False)
     currency = serializers.CharField(max_length=8, required=False, allow_blank=True, validators=[validate_currency_code])
     notes = serializers.CharField(required=False, allow_blank=True, validators=[validate_order_note])

@@ -1,5 +1,4 @@
 from rest_framework import status
-from rest_framework.views import APIView
 
 from apps.common.api.responses import success_response
 from apps.procurement.access.actor import require_procurement_actor
@@ -8,6 +7,7 @@ from apps.procurement.api.pagination import ProcurementPageNumberPagination
 from apps.procurement.api.permissions.base import ProcurementBasePermission
 from apps.procurement.api.serializers.sequence import SequenceSerializer
 from apps.procurement.api.throttles import ProcurementReadThrottle, ProcurementSequenceThrottle
+from apps.procurement.api.views.base import ProcurementAPIView
 from apps.procurement.exceptions import SequenceNotFoundError
 from apps.procurement.models import Sequence
 from apps.procurement.services.sequence import issue_sequence_number, reset_sequence, set_sequence_active
@@ -33,7 +33,7 @@ def _resolve_tenant(request):
     return tenant
 
 
-class SequenceListView(APIView):
+class SequenceListView(ProcurementAPIView):
     permission_classes = (CanViewSequence,)
     throttle_classes = (ProcurementReadThrottle,)
     pagination_class = ProcurementPageNumberPagination
@@ -85,7 +85,7 @@ class SequenceListView(APIView):
         return success_response(data=SequenceSerializer(sequence).data, status_code=status.HTTP_201_CREATED)
 
 
-class SequenceDetailView(APIView):
+class SequenceDetailView(ProcurementAPIView):
     permission_classes = (CanViewSequence, CanConfigureSequence)
     throttle_classes = (ProcurementReadThrottle, ProcurementSequenceThrottle)
 
@@ -109,10 +109,16 @@ class SequenceDetailView(APIView):
         for field in ("prefix", "padding", "step", "reset_policy", "name"):
             if field in data:
                 setattr(sequence, field, data[field])
-        if "is_active" in data:
-            set_sequence_active(actor=actor, tenant=tenant, sequence=sequence, is_active=data["is_active"], request=request)
         sequence.updated_by = actor.user
         sequence.save()
+        if "is_active" in data:
+            sequence = set_sequence_active(
+                actor=actor,
+                tenant=tenant,
+                sequence=sequence,
+                is_active=data["is_active"],
+                request=request,
+            )
         return success_response(data=SequenceSerializer(sequence).data)
 
     def delete(self, request, sequence_id):
@@ -125,7 +131,7 @@ class SequenceDetailView(APIView):
         return success_response(data={"id": str(sequence.pk), "deleted": True})
 
 
-class SequenceResetView(APIView):
+class SequenceResetView(ProcurementAPIView):
     permission_classes = (CanConfigureSequence,)
     throttle_classes = (ProcurementSequenceThrottle,)
 
