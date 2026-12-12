@@ -41,6 +41,16 @@ class SupplierDocumentViewSet(SupplierNestedViewSet):
     filter_class = SupplierDocumentFilter
     lookup_url_kwarg = "document_id"
 
+    serializer_class_map = {
+        "list": SupplierDocumentListSerializer,
+        "retrieve": SupplierDocumentDetailSerializer,
+        "create": SupplierDocumentCreateSerializer,
+        "update": SupplierDocumentUpdateSerializer,
+        "partial_update": SupplierDocumentUpdateSerializer,
+        "replace": SupplierDocumentReplaceSerializer,
+        "reject": SupplierDocumentRejectSerializer,
+    }
+
     def get_permissions(self):
         if self.action in ("create", "update", "partial_update", "destroy", "restore", "replace"):
             return (IsSupplierTenantMember(), CanUpdateSupplier())

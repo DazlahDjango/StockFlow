@@ -33,6 +33,14 @@ class SupplierContactViewSet(SupplierNestedViewSet):
     filter_class = SupplierContactFilter
     lookup_url_kwarg = "contact_id"
 
+    serializer_class_map = {
+        "list": SupplierContactListSerializer,
+        "retrieve": SupplierContactDetailSerializer,
+        "create": SupplierContactCreateSerializer,
+        "update": SupplierContactUpdateSerializer,
+        "partial_update": SupplierContactUpdateSerializer,
+    }
+
     def get_permissions(self):
         if self.action in ("create", "update", "partial_update", "destroy", "restore", "unset_primary"):
             return (IsSupplierTenantMember(), CanUpdateSupplier())

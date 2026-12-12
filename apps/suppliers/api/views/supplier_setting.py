@@ -28,6 +28,14 @@ class SupplierSettingViewSet(SupplierBaseViewSet):
     permission_classes = (IsSupplierTenantMember, CanManageSupplierSettings)
     lookup_url_kwarg = "key"
 
+    serializer_class_map = {
+        "list": SupplierSettingDetailSerializer,
+        "set_value": SupplierSettingUpdateSerializer,
+        "bulk_set": SupplierSettingBulkUpdateSerializer,
+        "reset_value": SupplierSettingDetailSerializer,
+        "ensure_defaults": SupplierSettingDetailSerializer,
+    }
+
     def list(self, request):
         settings = self.service_call(get_all_settings)
         return self.success(SupplierSettingDetailSerializer(settings, many=True, context=self.get_serializer_context()).data)

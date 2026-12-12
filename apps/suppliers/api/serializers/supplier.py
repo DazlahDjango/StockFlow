@@ -1,7 +1,7 @@
 # apps/suppliers/api/serializers/supplier.py
 
 from rest_framework import serializers
-
+from drf_spectacular.utils import extend_schema_field 
 from apps.suppliers.api.serializers.base import SupplierSoftDeleteSerializer, SupplierTimestampedSerializer
 from apps.suppliers.constants import (
     SUPPLIER_CODE_MAX_LENGTH,
@@ -203,13 +203,6 @@ class SupplierDetailSerializer(SupplierSoftDeleteSerializer):
         )
         read_only_fields = fields
 
-    def get_primary_contact_id(self, obj):
-        contact = obj.primary_contact
-        return str(contact.pk) if contact else None
-
-    def get_primary_bank_account_id(self, obj):
-        account = obj.primary_bank_account
-        return str(account.pk) if account else None
-
+    @extend_schema_field(serializers.ListField(child=serializers.IntegerField()))
     def get_category_ids(self, obj):
-        return [str(c.pk) for c in obj.categories.all()]
+        return [c.pk for c in obj.categories.all()]

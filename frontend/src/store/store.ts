@@ -16,8 +16,11 @@ import {
     catalogTenantListenerMiddleware,
     catalogErrorListenerMiddleware
 } from "./catalog";
-
-import { salesListenerMiddleware, salesErrorMiddleware } from "./sales";
+import {
+    salesListenerMiddleware,
+    salesErrorMiddleware
+} from "./sales";
+import { suppliersMiddleware } from "./suppliers";
 
 export const store = configureStore({
     reducer: rootReducer,
@@ -300,6 +303,7 @@ export const store = configureStore({
             .concat(errorMiddleware)
             .concat(warehouseMiddleware)
             .concat(salesErrorMiddleware)
+            .concat(suppliersMiddleware)
 });
 
 setUnauthorizedDispatcher(store.dispatch);

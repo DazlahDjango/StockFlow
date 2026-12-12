@@ -1,28 +1,25 @@
+import { lazy } from "react";
 import { Navigate, type RouteObject } from "react-router-dom";
 import { ACCOUNTS_ROUTES } from "@/constants/routes/accounts";
 
 // Public Auth Pages
-import LoginPage from "@/pages/accounts/LoginPage";
-import RegisterPage from "@/pages/accounts/RegisterPage";
-import ForgotPasswordPage from "@/pages/accounts/ForgotPasswordPage";
-import ResetPasswordPage from "@/pages/accounts/ResetPasswordPage";
-import VerifyEmailPage from "@/pages/accounts/VerifyEmailPage";
-import AcceptInvitationPage from "@/pages/accounts/AcceptInvitationPage";
+const LoginPage = lazy(() => import("@/pages/accounts/LoginPage"));
+const RegisterPage = lazy(() => import("@/pages/accounts/RegisterPage"));
+const ForgotPasswordPage = lazy(() => import("@/pages/accounts/ForgotPasswordPage"));
+const ResetPasswordPage = lazy(() => import("@/pages/accounts/ResetPasswordPage"));
+const VerifyEmailPage = lazy(() => import("@/pages/accounts/VerifyEmailPage"));
+const AcceptInvitationPage = lazy(() => import("@/pages/accounts/AcceptInvitationPage"));
 
 // Private Pages (Require Auth)
-import MfaChallengePage from "@/pages/accounts/MfaChallengePage";
-import UsersPage from "@/pages/accounts/UsersPage";
-import UserDetailPage from "@/pages/accounts/UserDetailPage";
-import ProfilePage from "@/pages/accounts/ProfilePage";
-import PreferencesPage from "@/pages/accounts/PreferencesPage";
-import SecurityPage from "@/pages/accounts/SecurityPage";
-import RolesPage from "@/pages/accounts/RolesPage";
-import PermissionsPage from "@/pages/accounts/PermissionsPage";
+const MfaChallengePage = lazy(() => import("@/pages/accounts/MfaChallengePage"));
+const UsersPage = lazy(() => import("@/pages/accounts/UsersPage"));
+const UserDetailPage = lazy(() => import("@/pages/accounts/UserDetailPage"));
+const ProfilePage = lazy(() => import("@/pages/accounts/ProfilePage"));
+const PreferencesPage = lazy(() => import("@/pages/accounts/PreferencesPage"));
+const SecurityPage = lazy(() => import("@/pages/accounts/SecurityPage"));
+const RolesPage = lazy(() => import("@/pages/accounts/RolesPage"));
+const PermissionsPage = lazy(() => import("@/pages/accounts/PermissionsPage"));
 
-/**
- * Public Accounts Routes
- * Mount these inside your AuthLayout.
- */
 export const accountsPublicRoutes: RouteObject[] = [
     { index: true, element: <Navigate to={ACCOUNTS_ROUTES.login} replace /> },
     { path: ACCOUNTS_ROUTES.login, element: <LoginPage /> },
@@ -33,10 +30,6 @@ export const accountsPublicRoutes: RouteObject[] = [
     { path: ACCOUNTS_ROUTES.acceptInvitation, element: <AcceptInvitationPage /> },
 ];
 
-/**
- * Private Accounts Routes
- * Mount these inside your DashboardLayout (wrapped in a ProtectedRoute guard).
- */
 export const accountsPrivateRoutes: RouteObject[] = [
     { path: ACCOUNTS_ROUTES.profile, element: <ProfilePage /> },
     { path: ACCOUNTS_ROUTES.preferences, element: <PreferencesPage /> },

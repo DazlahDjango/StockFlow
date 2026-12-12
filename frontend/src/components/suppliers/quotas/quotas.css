@@ -1,0 +1,136 @@
+/* frontend/src/components/suppliers/quotas/quotas.css */
+
+.sup-usage-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sup-usage-bar__label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--sf-text-secondary);
+}
+
+.sup-usage-bar__track {
+    width: 100%;
+    height: 8px;
+    background: var(--sf-bg);
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid var(--sf-border);
+}
+
+.sup-usage-bar__fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.sup-usage-bar__fill--success {
+    background: var(--sf-success);
+}
+
+.sup-usage-bar__fill--warning {
+    background: var(--sf-warning);
+}
+
+.sup-usage-bar__fill--danger {
+    background: var(--sf-danger);
+}
+
+.sup-usage-bar__text {
+    font-size: 11px;
+    color: var(--sf-text-muted);
+    text-align: right;
+}
+
+.sup-list__toolbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 12px;
+}
+
+.sup-icon-btn--active {
+    background: var(--sf-surface-elevated);
+    color: var(--sf-primary);
+}
+
+.sup-quota-snapshot {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.sup-quota-snapshot__item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sup-quota-snapshot__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sup-quota-snapshot__label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--sf-text);
+}
+
+.sup-badge--sm {
+    padding: 2px 6px;
+    font-size: 10px;
+}
+
+.sup-text-xs {
+    font-size: 11px;
+}
+
+.sup-gap-1 {
+    gap: 4px;
+}
+
+/* Alerts */
+.sup-alert {
+    display: flex;
+    gap: 16px;
+    padding: 16px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+}
+
+.sup-alert--danger {
+    background: rgba(251, 113, 133, 0.1);
+    border-color: rgba(251, 113, 133, 0.2);
+}
+
+.sup-alert__icon {
+    color: var(--sf-danger);
+    display: flex;
+    align-items: flex-start;
+    padding-top: 2px;
+}
+
+.sup-alert__content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sup-alert__title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--sf-danger);
+    margin: 0;
+}
+
+.sup-alert__desc {
+    font-size: 13px;
+    color: var(--sf-text-secondary);
+    margin: 0;
+}

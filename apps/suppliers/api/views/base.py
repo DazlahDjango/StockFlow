@@ -12,6 +12,17 @@ __all__ = ["SupplierBaseViewSet", "SupplierNestedViewSet"]
 
 class SupplierBaseViewSet(GenericViewSet):
     pagination_class = SupplierPageNumberPagination
+    serializer_class_map = {}
+
+    def get_serializer_class(self):
+        if self.action in self.serializer_class_map:
+            return self.serializer_class_map[self.action]
+        if self.serializer_class_map:
+            return list(self.serializer_class_map.values())[0]
+        raise AssertionError(
+            f"'{self.__class__.__name__}' should either include a `serializer_class` attribute, "
+            f"or override the `get_serializer_class()` method."
+        )
 
     def dispatch(self, request, *args, **kwargs):
         kwargs.pop("tenant_slug", None)

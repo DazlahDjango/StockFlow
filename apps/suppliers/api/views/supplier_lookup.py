@@ -21,6 +21,12 @@ class SupplierLookupViewSet(SupplierBaseViewSet):
     permission_classes = (IsSupplierTenantMember, CanViewSuppliers)
     lookup_url_kwarg = "supplier_id"
 
+    serializer_class_map = {
+        "lookup": SupplierLookupSerializer,
+        "search": SupplierLookupSerializer,
+        "summary": SupplierSummarySerializer,
+    }
+
     @action(detail=False, methods=["get"], url_path="lookup")
     def lookup(self, request):
         term = coerce_str(request.query_params.get("q")) or None

@@ -1,7 +1,7 @@
 // frontend/src/services/sales/base.service.ts
 
 import type { AxiosRequestConfig, AxiosResponse } from "axios";
-import { salesApiClient } from "@/services/config/clients";
+import { salesApiClient } from "@/services/config";
 import { SalesApiError, SalesCancelledError } from "./errors";
 
 export interface SalesPaginationMeta {

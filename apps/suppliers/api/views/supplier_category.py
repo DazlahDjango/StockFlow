@@ -34,6 +34,16 @@ class SupplierCategoryViewSet(SupplierBaseViewSet):
     filter_class = SupplierCategoryFilter
     lookup_url_kwarg = "category_id"
 
+    serializer_class_map = {
+        "list": SupplierCategoryListSerializer,
+        "retrieve": SupplierCategoryDetailSerializer,
+        "create": SupplierCategoryCreateSerializer,
+        "update": SupplierCategoryUpdateSerializer,
+        "partial_update": SupplierCategoryUpdateSerializer,
+        "move": SupplierCategoryMoveSerializer,
+        "tree": SupplierCategoryDetailSerializer,
+    }
+
     def list(self, request):
         categories = self.service_call(list_categories)
         return self.success(SupplierCategoryListSerializer(categories, many=True, context=self.get_serializer_context()).data)

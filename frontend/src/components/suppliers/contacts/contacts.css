@@ -1,0 +1,85 @@
+/* frontend/src/components/suppliers/contacts/contacts.css */
+
+.sup-card--compact {
+    padding: 12px;
+    gap: 12px;
+}
+
+.sup-badge--role-primary {
+    background: rgba(139, 92, 246, 0.15);
+    color: var(--sf-primary-hover);
+}
+
+.sup-badge--role-sales {
+    background: rgba(52, 211, 153, 0.15);
+    color: var(--sf-success);
+}
+
+.sup-badge--role-accounts {
+    background: rgba(96, 165, 250, 0.15);
+    color: var(--sf-info);
+}
+
+.sup-badge--role-logistics {
+    background: rgba(251, 191, 36, 0.15);
+    color: var(--sf-warning);
+}
+
+.sup-badge--role-technical {
+    background: rgba(192, 132, 252, 0.15);
+    color: #c084fc;
+}
+
+.sup-badge--role-escalation {
+    background: rgba(251, 113, 133, 0.15);
+    color: var(--sf-danger);
+}
+
+.sup-detail-panel {
+    background: var(--sf-surface);
+    border: 1px solid var(--sf-border);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.sup-detail-panel__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--sf-border);
+    margin-bottom: 16px;
+}
+
+.sup-detail-panel__title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--sf-text);
+    margin: 0 0 4px 0;
+}
+
+.sup-detail-panel__subtitle {
+    font-size: 13px;
+    color: var(--sf-text-secondary);
+    margin: 0;
+}
+
+.sup-detail-panel__body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.sup-detail-panel__notes {
+    font-size: 13px;
+    color: var(--sf-text-secondary);
+    background: var(--sf-bg);
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--sf-border);
+}
+
+.sup-flex-align-center {
+    display: flex;
+    align-items: center;
+}

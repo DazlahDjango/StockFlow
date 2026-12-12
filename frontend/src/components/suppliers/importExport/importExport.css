@@ -1,0 +1,86 @@
+/* frontend/src/components/suppliers/importExport/importExport.css */
+
+/* Export Format Picker */
+.sup-format-picker {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.sup-format-option {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    background: var(--sf-bg);
+    border: 1px solid var(--sf-border);
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+}
+
+.sup-format-option:hover {
+    border-color: var(--sf-primary-hover);
+}
+
+.sup-format-option--selected {
+    border-color: var(--sf-primary);
+    background: rgba(139, 92, 246, 0.05);
+    box-shadow: 0 0 0 1px var(--sf-primary);
+}
+
+.sup-format-option__icon {
+    color: var(--sf-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(139, 92, 246, 0.1);
+    border-radius: 8px;
+}
+
+.sup-format-option__info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.sup-format-option__title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--sf-text);
+}
+
+.sup-format-option__desc {
+    font-size: 12px;
+    color: var(--sf-text-muted);
+}
+
+/* Import Preview */
+.sup-import-preview-header {
+    padding: 8px 16px;
+    background: var(--sf-surface-elevated);
+    border-bottom: 1px solid var(--sf-border);
+}
+
+.sup-import-file-selected {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    background: var(--sf-bg);
+    border: 1px solid var(--sf-border);
+    border-radius: 8px;
+}
+
+/* Utilities */
+.sup-mt-6 {
+    margin-top: 24px;
+}
+
+.sup-flex-column {
+    display: flex;
+    flex-direction: column;
+}

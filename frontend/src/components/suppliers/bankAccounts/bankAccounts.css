@@ -1,0 +1,27 @@
+/* frontend/src/components/suppliers/bankAccounts/bankAccounts.css */
+
+.sup-bank-masked {
+    font-family: monospace;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--sf-text-secondary);
+}
+
+.sup-table-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: var(--sf-surface-elevated);
+    border-bottom: 1px solid var(--sf-border);
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+.sup-justify-between {
+    justify-content: space-between;
+}
+
+.sup-font-mono {
+    font-family: monospace;
+}

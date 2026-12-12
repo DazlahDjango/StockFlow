@@ -4,4 +4,5 @@ export const accountsApiClient = createApiClient();
 export const warehouseApiClient = createApiClient();
 export const tenantsApiClient = createApiClient();
 export const catalogApiClient = createApiClient();
-export const salesApiClient = createApiClient();
+export const salesApiClient = createApiClient()
+export const suppliersApiClient = createApiClient();

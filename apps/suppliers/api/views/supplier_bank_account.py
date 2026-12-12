@@ -42,6 +42,15 @@ class SupplierBankAccountViewSet(SupplierNestedViewSet):
     filter_class = SupplierBankAccountFilter
     lookup_url_kwarg = "account_id"
 
+    serializer_class_map = {
+        "list": SupplierBankAccountListSerializer,
+        "retrieve": SupplierBankAccountDetailSerializer,
+        "create": SupplierBankAccountCreateSerializer,
+        "update": SupplierBankAccountUpdateSerializer,
+        "partial_update": SupplierBankAccountUpdateSerializer,
+        "sensitive": SupplierBankAccountSensitiveSerializer,
+    }
+
     def get_permissions(self):
         if self.action in ("create", "update", "partial_update", "destroy", "restore"):
             return (IsSupplierTenantMember(), CanManageSupplierBankAccounts())

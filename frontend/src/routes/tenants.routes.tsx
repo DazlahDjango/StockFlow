@@ -1,11 +1,13 @@
+import { lazy } from "react";
 import { Navigate, type RouteObject } from "react-router-dom";
 import { TenantGuard } from "@/components/tenants/common/TenantGuard";
 import { TENANT_ROUTES } from "@/constants/routes/tenants";
-import { TenantOverviewPage } from "@/pages/tenants/TenantOverviewPage";
-import { TenantMembersPage } from "@/pages/tenants/TenantMembersPage";
-import { TenantInvitationsPage } from "@/pages/tenants/TenantInvitationsPage";
-import { TenantDomainsPage } from "@/pages/tenants/TenantDomainsPage";
-import { TenantSettingsPage } from "@/pages/tenants/TenantSettingsPage";
+
+const TenantOverviewPage = lazy(() => import("@/pages/tenants/TenantOverviewPage").then(m => ({ default: m.TenantOverviewPage })));
+const TenantMembersPage = lazy(() => import("@/pages/tenants/TenantMembersPage").then(m => ({ default: m.TenantMembersPage })));
+const TenantInvitationsPage = lazy(() => import("@/pages/tenants/TenantInvitationsPage").then(m => ({ default: m.TenantInvitationsPage })));
+const TenantDomainsPage = lazy(() => import("@/pages/tenants/TenantDomainsPage").then(m => ({ default: m.TenantDomainsPage })));
+const TenantSettingsPage = lazy(() => import("@/pages/tenants/TenantSettingsPage").then(m => ({ default: m.TenantSettingsPage })));
 
 export const tenantRoutes: RouteObject[] = [
     {

@@ -1,0 +1,36 @@
+/* frontend/src/components/suppliers/notes/notes.css */
+
+.sup-grid--notes {
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+.sup-card--note {
+    padding: 16px;
+    gap: 0;
+}
+
+.sup-card--pinned {
+    border-color: var(--sf-primary);
+    background: rgba(139, 92, 246, 0.05);
+}
+
+.sup-badge--vis-internal {
+    background: rgba(184, 174, 201, 0.15);
+    color: var(--sf-text-secondary);
+}
+
+.sup-badge--vis-restricted {
+    background: rgba(251, 191, 36, 0.15);
+    color: var(--sf-warning);
+}
+
+.sup-badge--vis-finance {
+    background: rgba(251, 113, 133, 0.15);
+    color: var(--sf-danger);
+}
+
+.sup-input--sm {
+    padding: 4px 8px;
+    font-size: 12px;
+}

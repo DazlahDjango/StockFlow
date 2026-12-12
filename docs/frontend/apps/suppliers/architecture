@@ -1,0 +1,478 @@
+frontend/src/
+├── constants/
+│   ├── api/
+│   │   └── suppliers.ts                    # Suppliers API endpoint URLs
+│   └── routes/
+│       └── suppliers.ts                    # Suppliers route path strings
+│
+├── types/
+│   └── suppliers/
+│       ├── index.ts
+│       ├── supplier.types.ts
+│       ├── contact.types.ts
+│       ├── address.types.ts
+│       ├── document.types.ts
+│       ├── category.types.ts
+│       ├── bankAccount.types.ts
+│       ├── note.types.ts
+│       ├── setting.types.ts
+│       ├── quota.types.ts
+│       ├── lookup.types.ts
+│       └── importExport.types.ts
+│
+├── utils/
+│   └── suppliers/
+│       ├── index.ts
+│       ├── supplier.util.ts                # Status/risk formatters, display helpers
+│       ├── category.util.ts                # Category tree building, path flattening
+│       ├── mask.util.ts                    # Bank account / IBAN / SWIFT masking
+│       ├── document.util.ts                # Expiry checks, mime/size formatting
+│       ├── importExport.util.ts            # CSV/JSON parse, download helpers
+│       └── permissions.util.ts             # Permission-code → UI capability mapping
+│
+├── services/
+│   └── suppliers/
+│       ├── base.service.ts                 # Extends accounts base for envelope unwrapping
+│       ├── errors.ts                       # ApiError class hierarchy (Supplier-specific codes)
+│       ├── index.ts
+│       ├── supplier.service.ts
+│       ├── contact.service.ts
+│       ├── address.service.ts
+│       ├── document.service.ts
+│       ├── category.service.ts
+│       ├── bankAccount.service.ts
+│       ├── note.service.ts
+│       ├── setting.service.ts
+│       ├── quota.service.ts
+│       ├── lookup.service.ts
+│       └── importExport.service.ts
+│
+├── store/
+│   └── suppliers/
+│       ├── middleware/
+│       │   ├── index.ts
+│       │   └── suppliers.middleware.ts     # Tenant sync, API error surfacing, quota warnings
+│       │
+│       ├── selectors/
+│       │   ├── index.ts
+│       │   ├── supplier.selectors.ts
+│       │   ├── contact.selectors.ts
+│       │   ├── address.selectors.ts
+│       │   ├── document.selectors.ts
+│       │   ├── category.selectors.ts
+│       │   ├── bankAccount.selectors.ts
+│       │   ├── note.selectors.ts
+│       │   ├── setting.selectors.ts
+│       │   ├── quota.selectors.ts
+│       │   └── lookup.selectors.ts
+│       │
+│       ├── slices/
+│       │   ├── index.ts
+│       │   ├── supplier.slice.ts
+│       │   ├── contact.slice.ts
+│       │   ├── address.slice.ts
+│       │   ├── document.slice.ts
+│       │   ├── category.slice.ts
+│       │   ├── bankAccount.slice.ts
+│       │   ├── note.slice.ts
+│       │   ├── setting.slice.ts
+│       │   ├── quota.slice.ts
+│       │   └── lookup.slice.ts
+│       │
+│       ├── index.ts                        # Exports suppliersReducer, thunks, selectors, middleware
+│       └── types.ts                        # SuppliersState interface
+│
+├── hooks/
+│   └── suppliers/
+│       ├── index.ts
+│       ├── useSuppliers.ts
+│       ├── useSupplierDetail.ts
+│       ├── useSupplierLifecycle.ts
+│       ├── useSupplierContacts.ts
+│       ├── useSupplierAddresses.ts
+│       ├── useSupplierDocuments.ts
+│       ├── useSupplierCategories.ts
+│       ├── useSupplierBankAccounts.ts
+│       ├── useSupplierNotes.ts
+│       ├── useSupplierSettings.ts
+│       ├── useSupplierQuotas.ts
+│       ├── useSupplierLookup.ts
+│       ├── useSupplierImportExport.ts
+│       ├── useSupplierPermissions.ts       # Derived permissions for UI gating
+│       └── useSupplierFilters.ts           # Query params ↔ filter state
+│
+├── providers/
+│   └── suppliers/
+│       └── SuppliersProvider.tsx           # Wraps supplier routes, bootstraps categories, settings, quotas, lookup cache
+│
+├── components/
+│   └── suppliers/
+│       ├── suppliers.css                   # Global suppliers module styles (tokens import)
+│       │
+│       ├── common/
+│       │   ├── index.ts
+│       │   ├── common.css
+│       │   ├── SupplierStatusBadge.tsx     # Draft, Active, Inactive, Blocked, Archived
+│       │   ├── SupplierRiskBadge.tsx       # Low, Medium, High, Critical
+│       │   ├── SupplierTypeBadge.tsx       # Manufacturer, Distributor, Wholesaler...
+│       │   ├── SupplierAvatar.tsx          # Initials avatar with deterministic colour
+│       │   ├── SupplierEmptyState.tsx
+│       │   ├── SupplierConfirmDialog.tsx
+│       │   ├── SupplierTagChips.tsx
+│       │   ├── SupplierCapabilityChips.tsx
+│       │   ├── SupplierCodeCopyButton.tsx
+│       │   ├── SupplierPermissionGuard.tsx # Renders children only if actor has permission code
+│       │   ├── SupplierSensitiveField.tsx  # Mask/reveal with permission gate
+│       │   ├── SupplierPagination.tsx
+│       │   ├── SupplierFiltersBar.tsx
+│       │   └── SupplierDocumentExpiryBadge.tsx
+│       │
+│       ├── suppliers/
+│       │   ├── index.ts
+│       │   ├── suppliers.css
+│       │   ├── SupplierCard.tsx
+│       │   ├── SupplierTable.tsx
+│       │   ├── SupplierList.tsx
+│       │   ├── SupplierFilters.tsx
+│       │   ├── SupplierDetail.tsx
+│       │   ├── SupplierHeader.tsx
+│       │   ├── SupplierOverviewTab.tsx
+│       │   ├── SupplierCreateForm.tsx
+│       │   ├── SupplierEditForm.tsx
+│       │   ├── SupplierDeleteDialog.tsx
+│       │   ├── SupplierLifecycleDialog.tsx       # Activate, Deactivate, Block, Unblock, Archive, Restore
+│       │   ├── SupplierStatusChangeDialog.tsx
+│       │   ├── SupplierPreferredToggle.tsx
+│       │   ├── SupplierMetadataEditor.tsx        # Custom fields JSON editor
+│       │   ├── SupplierTagManager.tsx
+│       │   ├── SupplierCapabilityManager.tsx
+│       │   ├── SupplierCategoryLinker.tsx
+│       │   └── SupplierBulkUpdateDialog.tsx
+│       │
+│       ├── contacts/
+│       │   ├── index.ts
+│       │   ├── contacts.css
+│       │   ├── ContactCard.tsx
+│       │   ├── ContactTable.tsx
+│       │   ├── ContactList.tsx
+│       │   ├── ContactDetail.tsx
+│       │   ├── ContactCreateForm.tsx
+│       │   ├── ContactEditForm.tsx
+│       │   ├── ContactDeleteDialog.tsx
+│       │   ├── ContactPrimaryToggle.tsx
+│       │   ├── ContactRoleBadge.tsx
+│       │   └── ContactNotificationToggle.tsx
+│       │
+│       ├── addresses/
+│       │   ├── index.ts
+│       │   ├── addresses.css
+│       │   ├── AddressCard.tsx
+│       │   ├── AddressTable.tsx
+│       │   ├── AddressList.tsx
+│       │   ├── AddressCreateForm.tsx
+│       │   ├── AddressEditForm.tsx
+│       │   ├── AddressDeleteDialog.tsx
+│       │   ├── AddressDefaultToggle.tsx
+│       │   ├── AddressTypeBadge.tsx
+│       │   └── AddressFormattedView.tsx
+│       │
+│       ├── documents/
+│       │   ├── index.ts
+│       │   ├── documents.css
+│       │   ├── DocumentCard.tsx
+│       │   ├── DocumentTable.tsx
+│       │   ├── DocumentList.tsx
+│       │   ├── DocumentUploadDialog.tsx
+│       │   ├── DocumentReplaceDialog.tsx
+│       │   ├── DocumentApproveDialog.tsx
+│       │   ├── DocumentRejectDialog.tsx
+│       │   ├── DocumentDeleteDialog.tsx
+│       │   ├── DocumentPreview.tsx              # File preview / download
+│       │   ├── DocumentStatusBadge.tsx
+│       │   ├── DocumentTypeBadge.tsx
+│       │   ├── DocumentVersionBadge.tsx         # v1, v2 with replaces link
+│       │   ├── DocumentExpiryBadge.tsx
+│       │   └── DocumentSensitiveActionsMenu.tsx
+│       │
+│       ├── categories/
+│       │   ├── index.ts
+│       │   ├── categories.css
+│       │   ├── CategoryCard.tsx
+│       │   ├── CategoryTree.tsx                 # Recursive tree view
+│       │   ├── CategoryTreeTable.tsx
+│       │   ├── CategoryCreateForm.tsx
+│       │   ├── CategoryEditForm.tsx
+│       │   ├── CategoryDeleteDialog.tsx
+│       │   ├── CategoryMoveDialog.tsx
+│       │   ├── CategoryParentPicker.tsx
+│       │   └── CategorySupplierCountBadge.tsx
+│       │
+│       ├── bankAccounts/
+│       │   ├── index.ts
+│       │   ├── bankAccounts.css
+│       │   ├── BankAccountCard.tsx
+│       │   ├── BankAccountTable.tsx
+│       │   ├── BankAccountList.tsx
+│       │   ├── BankAccountCreateForm.tsx
+│       │   ├── BankAccountEditForm.tsx
+│       │   ├── BankAccountDeleteDialog.tsx
+│       │   ├── BankAccountVerifyDialog.tsx
+│       │   ├── BankAccountPrimaryToggle.tsx
+│       │   ├── BankAccountRevealButton.tsx      # Permission-gated sensitive reveal
+│       │   ├── BankAccountMaskedField.tsx
+│       │   └── BankAccountTypeBadge.tsx
+│       │
+│       ├── notes/
+│       │   ├── index.ts
+│       │   ├── notes.css
+│       │   ├── NoteCard.tsx
+│       │   ├── NoteList.tsx
+│       │   ├── NoteCreateForm.tsx
+│       │   ├── NoteEditForm.tsx
+│       │   ├── NoteDeleteDialog.tsx
+│       │   ├── NotePinToggle.tsx
+│       │   ├── NoteVisibilityBadge.tsx
+│       │   └── NoteVisibilityChanger.tsx        # Permission-gated visibility change
+│       │
+│       ├── settings/
+│       │   ├── index.ts
+│       │   ├── settings.css
+│       │   ├── SettingsView.tsx
+│       │   ├── SettingsTabs.tsx
+│       │   ├── SettingsGeneralForm.tsx          # require_code, auto_generate_code, etc.
+│       │   ├── SettingsDefaultsForm.tsx         # default payment term, currency, country
+│       │   ├── SettingsDocumentPolicyForm.tsx   # expiry warning days, max size, allowed extensions
+│       │   ├── SettingsBankPolicyForm.tsx       # requires verification, blocked procurement
+│       │   ├── SettingsRetentionForm.tsx        # archive + audit retention days
+│       │   ├── SettingsFeatureFlagsForm.tsx     # portal, risk scoring, performance tracking
+│       │   ├── SettingsResetDialog.tsx
+│       │   └── SettingsRawJsonEditor.tsx        # For advanced config, permission-gated
+│       │
+│       ├── quotas/
+│       │   ├── index.ts
+│       │   ├── quotas.css
+│       │   ├── QuotaCard.tsx
+│       │   ├── QuotaTable.tsx
+│       │   ├── QuotaList.tsx
+│       │   ├── QuotaSnapshot.tsx
+│       │   ├── QuotaUsageBar.tsx
+│       │   ├── QuotaLimitForm.tsx
+│       │   ├── QuotaResetDialog.tsx
+│       │   └── QuotaExceededAlert.tsx
+│       │
+│       ├── lookup/
+│       │   ├── index.ts
+│       │   ├── lookup.css
+│       │   ├── SupplierLookupPicker.tsx         # Async select / combobox for procurement, sales
+│       │   ├── SupplierLookupList.tsx
+│       │   ├── SupplierLookupSearch.tsx
+│       │   └── SupplierSummaryCard.tsx
+│       │
+│       └── importExport/
+│           ├── index.ts
+│           ├── importExport.css
+│           ├── ExportDialog.tsx                 # Format + fields selection
+│           ├── ImportDialog.tsx                 # File upload + preview
+│           ├── ImportPreviewTable.tsx
+│           ├── ImportResultSummary.tsx          # Created + errors
+│           └── ExportFormatPicker.tsx
+│
+├── pages/
+│   └── suppliers/
+│       ├── SuppliersPage.tsx                    # Map to <Route path="..." />
+│       ├── SupplierDetailPage.tsx               # Map to <Route path=".../:id" />
+│       ├── SupplierCreatePage.tsx               # Map to <Route path=".../new" />
+│       ├── SupplierEditPage.tsx                 # Map to <Route path=".../:id/edit" />
+│       ├── ContactsPage.tsx                     # Map to <Route path=".../:id/contacts" />
+│       ├── AddressesPage.tsx                    # Map to <Route path=".../:id/addresses" />
+│       ├── DocumentsPage.tsx                    # Map to <Route path=".../:id/documents" />
+│       ├── BankAccountsPage.tsx                 # Map to <Route path=".../:id/bank-accounts" />
+│       ├── NotesPage.tsx                        # Map to <Route path=".../:id/notes" />
+│       ├── CategoriesPage.tsx                   # Map to <Route path=".../categories" />
+│       ├── SettingsPage.tsx                     # Map to <Route path=".../settings" />
+│       ├── QuotasPage.tsx                       # Map to <Route path=".../quotas" />
+│       └── ImportExportPage.tsx                 # Map to <Route path=".../import-export" />
+│
+└── routes/
+    └── suppliers.routes.tsx                    # Route definitions mapping paths to pages
+
+
+
+frontend/src/components/suppliers/
+├── suppliers.css                   # Global suppliers module styles (tokens import)
+│
+├── common/
+│   ├── index.ts
+│   ├── common.css
+│   ├── SupplierStatusBadge.tsx
+│   ├── SupplierRiskBadge.tsx
+│   ├── SupplierTypeBadge.tsx
+│   ├── SupplierAvatar.tsx
+│   ├── SupplierEmptyState.tsx
+│   ├── SupplierConfirmDialog.tsx
+│   ├── SupplierTagChips.tsx
+│   ├── SupplierCapabilityChips.tsx
+│   ├── SupplierCodeCopyButton.tsx
+│   ├── SupplierPermissionGuard.tsx
+│   ├── SupplierSensitiveField.tsx
+│   ├── SupplierPagination.tsx
+│   ├── SupplierFiltersBar.tsx
+│   ├── SupplierDocumentExpiryBadge.tsx
+│   ├── SupplierBreadcrumbs.tsx             # [NEW] Dynamic breadcrumbs for nested routing
+│   └── SupplierLoadingSkeleton.tsx         # [NEW] Suspense/loading states
+│
+├── layout/
+│   ├── index.ts
+│   ├── SupplierDetailLayout.tsx            # [NEW] Wraps the detail view with header + tabs
+│   └── SupplierDetailTabs.tsx              # [NEW] Navigation for Overview, Contacts, Docs, etc.
+│
+├── suppliers/
+│   ├── index.ts
+│   ├── suppliers.css
+│   ├── SupplierCard.tsx
+│   ├── SupplierTable.tsx
+│   ├── SupplierList.tsx
+│   ├── SupplierFilters.tsx
+│   ├── SupplierDetail.tsx
+│   ├── SupplierHeader.tsx
+│   ├── SupplierOverviewTab.tsx
+│   ├── SupplierCreateForm.tsx
+│   ├── SupplierEditForm.tsx
+│   ├── SupplierDeleteDialog.tsx
+│   ├── SupplierLifecycleDialog.tsx
+│   ├── SupplierStatusChangeDialog.tsx
+│   ├── SupplierPreferredToggle.tsx
+│   ├── SupplierMetadataEditor.tsx
+│   ├── SupplierTagManager.tsx
+│   ├── SupplierCapabilityManager.tsx
+│   ├── SupplierCategoryLinker.tsx
+│   └── SupplierBulkUpdateDialog.tsx
+│
+├── contacts/
+│   ├── index.ts
+│   ├── contacts.css
+│   ├── ContactCard.tsx
+│   ├── ContactTable.tsx
+│   ├── ContactList.tsx
+│   ├── ContactDetail.tsx
+│   ├── ContactCreateForm.tsx
+│   ├── ContactEditForm.tsx
+│   ├── ContactDeleteDialog.tsx
+│   ├── ContactPrimaryToggle.tsx
+│   ├── ContactRoleBadge.tsx
+│   └── ContactNotificationToggle.tsx
+│
+├── addresses/
+│   ├── index.ts
+│   ├── addresses.css
+│   ├── AddressCard.tsx
+│   ├── AddressTable.tsx
+│   ├── AddressList.tsx
+│   ├── AddressCreateForm.tsx
+│   ├── AddressEditForm.tsx
+│   ├── AddressDeleteDialog.tsx
+│   ├── AddressDefaultToggle.tsx
+│   ├── AddressTypeBadge.tsx
+│   └── AddressFormattedView.tsx
+│
+├── documents/
+│   ├── index.ts
+│   ├── documents.css
+│   ├── DocumentCard.tsx
+│   ├── DocumentTable.tsx
+│   ├── DocumentList.tsx
+│   ├── DocumentUploadDialog.tsx
+│   ├── DocumentReplaceDialog.tsx
+│   ├── DocumentApproveDialog.tsx
+│   ├── DocumentRejectDialog.tsx
+│   ├── DocumentDeleteDialog.tsx
+│   ├── DocumentPreview.tsx
+│   ├── DocumentStatusBadge.tsx
+│   ├── DocumentTypeBadge.tsx
+│   ├── DocumentVersionBadge.tsx
+│   ├── DocumentExpiryBadge.tsx
+│   └── DocumentSensitiveActionsMenu.tsx
+│
+├── categories/
+│   ├── index.ts
+│   ├── categories.css
+│   ├── CategoryCard.tsx
+│   ├── CategoryTree.tsx
+│   ├── CategoryTreeTable.tsx
+│   ├── CategoryCreateForm.tsx
+│   ├── CategoryEditForm.tsx
+│   ├── CategoryDeleteDialog.tsx
+│   ├── CategoryMoveDialog.tsx
+│   ├── CategoryParentPicker.tsx
+│   └── CategorySupplierCountBadge.tsx
+│
+├── bankAccounts/
+│   ├── index.ts
+│   ├── bankAccounts.css
+│   ├── BankAccountCard.tsx
+│   ├── BankAccountTable.tsx
+│   ├── BankAccountList.tsx
+│   ├── BankAccountCreateForm.tsx
+│   ├── BankAccountEditForm.tsx
+│   ├── BankAccountDeleteDialog.tsx
+│   ├── BankAccountVerifyDialog.tsx
+│   ├── BankAccountPrimaryToggle.tsx
+│   ├── BankAccountRevealButton.tsx
+│   ├── BankAccountMaskedField.tsx
+│   └── BankAccountTypeBadge.tsx
+│
+├── notes/
+│   ├── index.ts
+│   ├── notes.css
+│   ├── NoteCard.tsx
+│   ├── NoteList.tsx
+│   ├── NoteCreateForm.tsx
+│   ├── NoteEditForm.tsx
+│   ├── NoteDeleteDialog.tsx
+│   ├── NotePinToggle.tsx
+│   ├── NoteVisibilityBadge.tsx
+│   └── NoteVisibilityChanger.tsx
+│
+├── settings/
+│   ├── index.ts
+│   ├── settings.css
+│   ├── SettingsView.tsx
+│   ├── SettingsTabs.tsx
+│   ├── SettingsGeneralForm.tsx
+│   ├── SettingsDefaultsForm.tsx
+│   ├── SettingsDocumentPolicyForm.tsx
+│   ├── SettingsBankPolicyForm.tsx
+│   ├── SettingsRetentionForm.tsx
+│   ├── SettingsFeatureFlagsForm.tsx
+│   ├── SettingsResetDialog.tsx
+│   └── SettingsRawJsonEditor.tsx
+│
+├── quotas/
+│   ├── index.ts
+│   ├── quotas.css
+│   ├── QuotaCard.tsx
+│   ├── QuotaTable.tsx
+│   ├── QuotaList.tsx
+│   ├── QuotaSnapshot.tsx
+│   ├── QuotaUsageBar.tsx
+│   ├── QuotaLimitForm.tsx
+│   ├── QuotaResetDialog.tsx
+│   └── QuotaExceededAlert.tsx
+│
+├── lookup/
+│   ├── index.ts
+│   ├── lookup.css
+│   ├── SupplierLookupPicker.tsx
+│   ├── SupplierLookupList.tsx
+│   ├── SupplierLookupSearch.tsx
+│   ├── SupplierLookupModal.tsx             # [NEW] Modal wrapper for quick selection globally
+│   └── SupplierSummaryCard.tsx
+│
+└── importExport/
+    ├── index.ts
+    ├── importExport.css
+    ├── ExportDialog.tsx
+    ├── ImportDialog.tsx
+    ├── ImportPreviewTable.tsx
+    ├── ImportResultSummary.tsx
+    └── ExportFormatPicker.tsx

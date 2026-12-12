@@ -12,8 +12,17 @@ import {
     LuUserPlus,
     LuTags,
     LuRuler,
-    LuSlidersHorizontal
+    LuSlidersHorizontal,
+    LuShoppingCart,
+    LuRotateCcw,
+    LuChartNoAxesCombined,
+    LuCalendarClock,
+    LuClipboardList,
+    LuPackageCheck,
+    LuStickyNote,
+    LuShieldCheck
 } from "react-icons/lu";
+import { FileBarChart } from "lucide-react";
 import { useActiveTenant } from "@/contexts/tenants";
 import { useTenantSlug } from "@/hooks/tenants";
 import { useCurrentUser } from "@/hooks/accounts/useCurrentUser";
@@ -21,6 +30,8 @@ import { accountsPaths } from "@/constants/routes/accounts";
 import { warehousePaths } from "@/constants/routes/warehouse";
 import { tenantPaths } from "@/constants/routes/tenants";
 import { catalogPaths } from "@/constants/routes/catalog";
+import { suppliersPaths } from "@/constants/routes/suppliers";
+import { salesPaths } from "@/constants/routes/sales";
 import SidebarItem from "./SidebarItem";
 import SidebarGroup from "./SidebarGroup";
 
@@ -58,15 +69,46 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                         />
                     </SidebarGroup>
 
+                    <SidebarGroup label="Sales">
+                        <SidebarItem label="Orders" to={salesPaths.orders(tenantSlug)} icon={LuShoppingCart} />
+                        <SidebarItem label="Customers" to={salesPaths.customers(tenantSlug)} icon={LuUsers} />
+                        <SidebarItem label="Availability" to={salesPaths.availability(tenantSlug)} icon={LuCalendarClock} />
+                        <SidebarItem label="Reservations" to={salesPaths.reservations(tenantSlug)} icon={LuClipboardList} />
+                        <SidebarItem label="Fulfilments" to={salesPaths.fulfilments(tenantSlug)} icon={LuPackageCheck} />
+                        <SidebarItem label="Dispatches" to={salesPaths.dispatches(tenantSlug)} icon={LuTruck} />
+                        <SidebarItem label="Returns" to={salesPaths.returns(tenantSlug)} icon={LuRotateCcw} />
+                    </SidebarGroup>
+
                     <SidebarGroup label="Inventory">
-                        {/* Expanded Catalog Navigation */}
+                        {/* Catalog */}
                         <SidebarItem label="Products" to={catalogPaths.products(tenantSlug)} icon={LuPackage} />
                         <SidebarItem label="Categories" to={catalogPaths.categories(tenantSlug)} icon={LuTags} />
                         <SidebarItem label="Attributes" to={catalogPaths.productAttributes(tenantSlug)} icon={LuSlidersHorizontal} />
                         <SidebarItem label="Units of Measure" to={catalogPaths.unitsOfMeasure(tenantSlug)} icon={LuRuler} />
 
+                        {/* Warehouse */}
                         <SidebarItem label="Warehouses" to={warehousePaths.warehouses(tenantSlug)} icon={LuWarehouse} />
-                        <SidebarItem label="Suppliers" to={`/t/${tenantSlug}/suppliers`} icon={LuTruck} />
+
+                        {/* Suppliers */}
+                        <SidebarItem label="Suppliers" to={suppliersPaths.root(tenantSlug)} icon={LuTruck} />
+
+                        {/* Optional: Add sub-modules if they need high-level visibility */}
+                        {(isOwner || isAdmin || isPlatformStaff) && (
+                            <>
+                                <SidebarItem label="Supplier Categories" to={suppliersPaths.categories(tenantSlug)} icon={LuTags} />
+                                <SidebarItem label="Supplier Settings" to={suppliersPaths.settings(tenantSlug)} icon={LuSettings} />
+                            </>
+                        )}
+                    </SidebarGroup>
+
+                    <SidebarGroup label="Analytics">
+                        <SidebarItem label="Sales Reports" to={salesPaths.reports(tenantSlug)} icon={FileBarChart} />
+                        <SidebarItem label="Sales Analytics" to={salesPaths.reports(tenantSlug)} icon={LuChartNoAxesCombined} />
+                    </SidebarGroup>
+
+                    <SidebarGroup label="Operations">
+                        <SidebarItem label="Sales Policies" to={salesPaths.policies(tenantSlug)} icon={LuShieldCheck} />
+                        <SidebarItem label="Sales Notes" to={salesPaths.notes(tenantSlug)} icon={LuStickyNote} />
                     </SidebarGroup>
 
                     {/* Admin section visible to Tenant Owners, Admins, or Platform Staff */}

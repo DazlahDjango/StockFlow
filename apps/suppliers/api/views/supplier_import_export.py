@@ -20,7 +20,12 @@ __all__ = ["SupplierImportExportViewSet"]
 
 
 class SupplierImportExportViewSet(SupplierBaseViewSet):
-    permission_classes = (IsSupplierTenantMember,)
+    permission_classes = (IsSupplierTenantMember)
+
+    serializer_class_map = {
+        "export": SupplierExportRequestSerializer,
+        "import_data": SupplierImportRequestSerializer,
+    }
 
     def get_permissions(self):
         if self.action == "export":

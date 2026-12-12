@@ -71,6 +71,27 @@ class SupplierViewSet(SupplierBaseViewSet):
     ordering_fields = ("name", "code", "created_at", "updated_at", "status", "risk_level")
     ordering = ("name",)
 
+    serializer_class_map = {
+        "list": SupplierListSerializer,
+        "retrieve": SupplierDetailSerializer,
+        "create": SupplierCreateSerializer,
+        "update": SupplierUpdateSerializer,
+        "partial_update": SupplierUpdateSerializer,
+        "search": SupplierListSerializer,
+        "lookup": SupplierLookupSerializer,
+        "bulk_update": SupplierBulkUpdateSerializer,
+        "set_preferred": SupplierDetailSerializer,
+        "unset_preferred": SupplierDetailSerializer,
+        "add_capability": SupplierCapabilitySerializer,
+        "remove_capability": SupplierCapabilitySerializer,
+        "add_tag": SupplierTagSerializer,
+        "remove_tag": SupplierTagSerializer,
+        "set_metadata": SupplierMetadataSerializer,
+        "link_categories": SupplierCategoryLinkSerializer,
+        "unlink_categories": SupplierCategoryLinkSerializer,
+        "change_status": SupplierStatusUpdateSerializer,
+    }
+
     def get_permissions(self):
         if self.action in ("create", "bulk_update"):
             return (IsSupplierTenantMember(), CanCreateSupplier())

@@ -33,6 +33,14 @@ class SupplierAddressViewSet(SupplierNestedViewSet):
     filter_class = SupplierAddressFilter
     lookup_url_kwarg = "address_id"
 
+    serializer_class_map = {
+        "list": SupplierAddressListSerializer,
+        "retrieve": SupplierAddressDetailSerializer,
+        "create": SupplierAddressCreateSerializer,
+        "update": SupplierAddressUpdateSerializer,
+        "partial_update": SupplierAddressUpdateSerializer,
+    }
+
     def get_permissions(self):
         if self.action in ("create", "update", "partial_update", "destroy", "restore", "unset_default"):
             return (IsSupplierTenantMember(), CanUpdateSupplier())

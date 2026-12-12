@@ -1,0 +1,20 @@
+/* frontend/src/components/suppliers/suppliers.css */
+
+/* 1. Import Design System Tokens (Assuming these are globally available, but imported here for safety if isolated) */
+/* @import "../../styles/tokens.css"; */
+
+/* 2. Import Common Module Styles */
+@import "./common/common.css";
+
+/* 3. Import Feature Module Styles */
+@import "./suppliers/suppliers.css";
+@import "./contacts/contacts.css";
+@import "./addresses/addresses.css";
+@import "./documents/documents.css";
+@import "./categories/categories.css";
+@import "./bankAccounts/bankAccounts.css";
+@import "./notes/notes.css";
+@import "./settings/settings.css";
+@import "./quotas/quotas.css";
+@import "./lookup/lookup.css";
+@import "./importExport/importExport.css";

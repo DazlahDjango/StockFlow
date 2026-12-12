@@ -30,6 +30,17 @@ class SupplierQuotaViewSet(SupplierBaseViewSet):
     permission_classes = (IsSupplierTenantMember, CanManageSupplierQuotas)
     lookup_url_kwarg = "key"
 
+    serializer_class_map = {
+        "list": SupplierQuotaDetailSerializer,
+        "set_limit": SupplierQuotaUpdateSerializer,
+        "set_usage": SupplierQuotaUpdateSerializer,
+        "increment": SupplierQuotaDetailSerializer,
+        "decrement": SupplierQuotaDetailSerializer,
+        "reset": SupplierQuotaDetailSerializer,
+        "snapshot": SupplierQuotaDetailSerializer,
+        "ensure_defaults": SupplierQuotaDetailSerializer,
+    }
+
     def list(self, request):
         quotas = self.service_call(get_all_quotas)
         return self.success(SupplierQuotaDetailSerializer(quotas, many=True, context=self.get_serializer_context()).data)

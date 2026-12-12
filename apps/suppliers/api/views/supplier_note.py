@@ -40,6 +40,15 @@ class SupplierNoteViewSet(SupplierNestedViewSet):
     filter_class = SupplierNoteFilter
     lookup_url_kwarg = "note_id"
 
+    serializer_class_map = {
+        "list": SupplierNoteListSerializer,
+        "retrieve": SupplierNoteDetailSerializer,
+        "create": SupplierNoteCreateSerializer,
+        "update": SupplierNoteUpdateSerializer,
+        "partial_update": SupplierNoteUpdateSerializer,
+        "visibility": SupplierNoteVisibilitySerializer,
+    }
+
     def get_permissions(self):
         if self.action in ("create", "update", "partial_update", "destroy", "restore", "pin", "unpin"):
             return (IsSupplierTenantMember(), CanUpdateSupplier())

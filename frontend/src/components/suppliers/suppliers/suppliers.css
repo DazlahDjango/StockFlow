@@ -1,0 +1,356 @@
+/* frontend/src/components/suppliers/suppliers/suppliers.css */
+
+/* --- Container & Header --- */
+.sup-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.sup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--sf-border);
+}
+
+.sup-header__main {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.sup-header__content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sup-header__title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sup-header__title {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--sf-text);
+    margin: 0;
+}
+
+.sup-header__star {
+    color: var(--sf-warning);
+}
+
+.sup-header__meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sup-header__actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+
+/* --- List & Grid views --- */
+.sup-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.sup-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+}
+
+.sup-card {
+    background: var(--sf-surface);
+    border: 1px solid var(--sf-border);
+    border-radius: 12px;
+    padding: 16px;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.sup-card--interactive:hover {
+    border-color: var(--sf-primary);
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.1);
+    transform: translateY(-2px);
+}
+
+.sup-card__header {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.sup-card__title-group {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.sup-card__title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--sf-text);
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sup-card__title:hover {
+    color: var(--sf-primary);
+}
+
+.sup-card__subtitle {
+    font-size: 12px;
+    color: var(--sf-text-muted);
+    font-family: monospace;
+}
+
+.sup-card__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.sup-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.sup-card__row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--sf-text-secondary);
+    overflow: hidden;
+}
+
+.sup-card__row span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* --- Tables --- */
+.sup-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: var(--sf-surface);
+    border: 1px solid var(--sf-border);
+    border-radius: 12px;
+}
+
+.sup-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+}
+
+.sup-table th {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--sf-border);
+    color: var(--sf-text-secondary);
+    font-weight: 500;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: var(--sf-surface-elevated);
+}
+
+.sup-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--sf-border);
+    vertical-align: middle;
+    color: var(--sf-text);
+}
+
+.sup-table tr:last-child td {
+    border-bottom: none;
+}
+
+.sup-table tr:hover td {
+    background: var(--sf-surface-hover);
+}
+
+.sup-table__identity {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sup-table__name {
+    font-weight: 500;
+    color: var(--sf-text);
+    text-decoration: none;
+}
+
+.sup-table__name:hover {
+    color: var(--sf-primary);
+}
+
+.sup-table__contact {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 12px;
+}
+
+.sup-table__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+
+/* --- Overview Tab Grid --- */
+.sup-overview {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.sup-overview__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.sup-overview__meta {
+    display: flex;
+    gap: 24px;
+    font-size: 12px;
+    color: var(--sf-text-muted);
+}
+
+.sup-overview__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.sup-panel {
+    background: var(--sf-surface);
+    border: 1px solid var(--sf-border);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.sup-panel__title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--sf-text);
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--sf-border);
+    padding-bottom: 12px;
+}
+
+
+/* --- Metadata & Tag Managers --- */
+.sup-tag-manager,
+.sup-capability-manager,
+.sup-metadata-editor {
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* --- Responsive adjustments --- */
+@media (max-width: 768px) {
+    .sup-header {
+        flex-direction: column;
+        gap: 16px;
+        align-items: flex-start;
+    }
+
+    .sup-header__actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .sup-overview__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sup-form__row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* frontend/src/components/suppliers/suppliers/suppliers.css */
+/* Append to the bottom of the file */
+
+/* --- Page Layout Containers --- */
+.sup-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.sup-page--narrow {
+    max-width: 800px;
+}
+
+.sup-page__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+}
+
+.sup-page__title {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--sf-text);
+    margin: 0 0 4px 0;
+}
+
+.sup-page__desc {
+    font-size: 13px;
+    color: var(--sf-text-secondary);
+    margin: 0;
+}
+
+.sup-page__toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* Utilities used across pages */
+.sup-p-6 {
+    padding: 24px;
+}
+
+.sup-text-center {
+    text-align: center;
+}
+
+.sup-text-lg {
+    font-size: 16px;
+}
+
+.sup-gap-4 {
+    gap: 16px;
+}
