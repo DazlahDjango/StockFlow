@@ -3,7 +3,7 @@ import { useTenantSlug } from "@/hooks/tenants";
 import { useReasons } from "@/hooks/inventory";
 import { useInventoryContext } from "@/contexts/inventory";
 import { ReasonList, ReasonFilters, ReasonCreateForm, ReasonEditForm, ReasonDeleteDialog, ReasonToggleDialog } from "@/components/inventory/reasons";
-import { InventoryPagination, InventoryConfirmDialog, InventoryScopeGuard } from "@/components/inventory/common";
+import { InventoryPagination, InventoryScopeGuard } from "@/components/inventory/common";
 import type { StockMovementReason } from "@/types/inventory";
 import { Plus, LayoutGrid, List } from "lucide-react";
 
@@ -64,7 +64,7 @@ export const ReasonsPage: FC = () => {
                 <InventoryPagination
                     page={meta.page} totalPages={meta.totalPages} totalCount={meta.totalCount}
                     hasNext={meta.next !== null} hasPrevious={meta.previous !== null}
-                    onPageChange={(p) => load()} // Simplification for now
+                    onPageChange={(_p) => load()} // Simplification for now
                 />
 
                 {isCreateOpen && (

@@ -52,7 +52,7 @@ export const CountsPage: FC = () => {
                 <InventoryPagination
                     page={meta.page} totalPages={meta.totalPages} totalCount={meta.totalCount}
                     hasNext={meta.next !== null} hasPrevious={meta.previous !== null}
-                    onPageChange={(p) => load()}
+                    onPageChange={(_p) => load()}
                 />
 
                 {isCreateOpen && (
