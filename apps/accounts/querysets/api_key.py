@@ -1,3 +1,4 @@
+from django.db.models import Q
 from django.utils import timezone
 
 from apps.accounts.constants import APIKeyStatus
@@ -7,7 +8,9 @@ from apps.accounts.querysets.base import TenantScopedQuerySet
 class APIKeyQuerySet(TenantScopedQuerySet):
     def active(self):
         now = timezone.now()
-        return self.filter(status=APIKeyStatus.ACTIVE, is_deleted=False).filter(expires_at__isnull=True).union(self.filter(status=APIKeyStatus.ACTIVE, is_deleted=False, expires_at__gt=now))
+        return self.filter(status=APIKeyStatus.ACTIVE, is_deleted=False).filter(
+            Q(expires_at__isnull=True) | Q(expires_at__gt=now)
+        )
 
     def revoked(self):
         return self.filter(status=APIKeyStatus.REVOKED)
@@ -49,8 +52,7 @@ class APIKeyQuerySet(TenantScopedQuerySet):
         return self.by_user(user).active().alive()
 
     def usable(self):
-        now = timezone.now()
-        return self.active().filter(is_deleted=False).filter(expires_at__gt=now) | self.active().filter(is_deleted=False).filter(expires_at__isnull=True)
+        return self.active()
 
     def needing_cleanup(self, retention_days):
         cutoff = timezone.now() - timezone.timedelta(days=retention_days)

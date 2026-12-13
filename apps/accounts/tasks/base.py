@@ -10,10 +10,15 @@ logger = logging.getLogger("apps.accounts.tasks")
 
 def tenant_task(name, *, autoretry_for=(Exception,), max_retries=3, default_retry_delay=10, acks_late=True, **options):
     def decorator(func):
-        task = shared_task(bind=True, name=name, autoretry_for=autoretry_for, max_retries=max_retries, default_retry_delay=default_retry_delay, acks_late=acks_late, **options)(func)
-        task.__name__ = func.__name__
-        task.__doc__ = func.__doc__
-        return task
+        return shared_task(
+            bind=True,
+            name=name,
+            autoretry_for=autoretry_for,
+            max_retries=max_retries,
+            default_retry_delay=default_retry_delay,
+            acks_late=acks_late,
+            **options,
+        )(func)
     return decorator
 
 

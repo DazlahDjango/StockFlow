@@ -47,5 +47,8 @@ class MFADeviceQuerySet(TenantScopedQuerySet):
     def user_active_devices(self, user):
         return self.by_user(user).active()
 
+    def platform(self):
+        return self.filter(tenant__isnull=True)
+
     def with_user(self):
         return self.select_related("user")

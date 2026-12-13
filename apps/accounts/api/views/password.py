@@ -20,7 +20,7 @@ class PasswordChangeView(APIView):
     throttle_classes = [PasswordChangeThrottle]
 
     @transaction.atomic
-    def post(self, request):
+    def post(self, request, *args, **kwargs):
         tenant = getattr(request, "tenant", None)
         if tenant is None:
             raise TenantContextMissingError()
@@ -47,12 +47,7 @@ class PasswordResetRequestView(APIView):
         result = PasswordService.request_reset(email=serializer.validated_data["email"], ip_address=getattr(request, "client_ip", ""), user_agent=getattr(request, "client_user_agent", ""))
         AccountAuditService.password_reset_requested(email=serializer.validated_data["email"], request=request)
         if result.get("token") and result.get("user") is not None:
-            reset = result.get("reset") or None
-            if reset is None:
-                from apps.accounts.models.password_reset import PasswordReset
-                reset = PasswordReset.objects.by_user(result["user"]).pending().newest_first().first()
-            if reset is not None:
-                send_password_reset_email.delay(str(result["user"].id), str(reset.id), result["token"])
+            send_password_reset_email.delay(str(result["user"].id), result["reset_id"], result["token"])
         return Response({"success": True, "data": {"requested": True}}, status=status.HTTP_200_OK)
 
 
@@ -79,7 +74,7 @@ class AdminPasswordResetView(APIView):
     permission_classes = [HasTenantContext, IsMemberOfCurrentTenant, IsTenantAdmin]
 
     @transaction.atomic
-    def post(self, request, user_id):
+    def post(self, request, user_id, *args, **kwargs):
         tenant = getattr(request, "tenant", None)
         if tenant is None:
             raise TenantContextMissingError()

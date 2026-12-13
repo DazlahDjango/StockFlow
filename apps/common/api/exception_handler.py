@@ -30,6 +30,7 @@ from apps.common.exceptions import (
     TenantContextMissing,
     TenantMismatch,
 )
+from apps.accounts.exceptions import AccountError
 
 
 _DOMAIN_STATUS_MAP = {
@@ -87,6 +88,14 @@ def _normalize_validation_details(detail):
 
 
 def stockflow_exception_handler(exc, context):
+    if isinstance(exc, AccountError):
+        return _envelope(
+            code=exc.code,
+            message=exc.message,
+            details=exc.details or None,
+            status_code=exc.status_code,
+        )
+
     if isinstance(exc, DomainError):
         status_code = _status_for_domain(exc)
         return _envelope(code=exc.code, message=exc.message, details=exc.details or None, status_code=status_code)

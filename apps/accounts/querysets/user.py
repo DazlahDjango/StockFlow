@@ -96,14 +96,14 @@ class UserQuerySet(SoftDeleteQuerySet):
         return self.select_related("preferences")
 
     def with_memberships(self):
-        return self.prefetch_related("tenant_memberships")
+        return self.prefetch_related("memberships")
 
     def for_tenant(self, tenant):
         if tenant is None:
             return self.none()
-        return self.filter(tenant_memberships__tenant=tenant, tenant_memberships__is_active=True)
+        return self.filter(memberships__tenant=tenant, memberships__is_active=True)
 
     def for_tenant_id(self, tenant_id):
         if tenant_id is None:
             return self.none()
-        return self.filter(tenant_memberships__tenant_id=tenant_id, tenant_memberships__is_active=True)
+        return self.filter(memberships__tenant_id=tenant_id, memberships__is_active=True)

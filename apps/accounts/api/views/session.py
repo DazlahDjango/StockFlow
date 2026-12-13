@@ -39,21 +39,21 @@ class SessionViewSet(GenericViewSet):
             return base
         return base.by_user(self.request.user)
 
-    def list(self, request):
+    def list(self, request, *args, **kwargs):
         queryset = self.filter_queryset(self.get_queryset())
         page = self.paginate_queryset(queryset)
         if page is not None:
             return self.get_paginated_response(SessionSerializer(page, many=True, context={"session_id": request.session_id}).data)
         return Response({"success": True, "data": SessionSerializer(queryset, many=True, context={"session_id": request.session_id}).data}, status=status.HTTP_200_OK)
 
-    def retrieve(self, request, pk=None):
+    def retrieve(self, request, pk=None, *args, **kwargs):
         session = self.get_queryset().filter(pk=pk).first()
         if session is None:
             raise SessionNotFoundError()
         return Response({"success": True, "data": SessionSerializer(session, context={"session_id": request.session_id}).data}, status=status.HTTP_200_OK)
 
     @transaction.atomic
-    def destroy(self, request, pk=None):
+    def destroy(self, request, pk=None, *args, **kwargs):
         tenant = getattr(request, "tenant", None)
         if tenant is None:
             raise TenantContextMissingError()
@@ -70,7 +70,7 @@ class RevokeAllSessionsView(APIView):
     throttle_classes = [SessionManagementThrottle]
 
     @transaction.atomic
-    def post(self, request):
+    def post(self, request, *args, **kwargs):
         tenant = getattr(request, "tenant", None)
         if tenant is None:
             raise TenantContextMissingError()

@@ -1,6 +1,7 @@
 import uuid
 
 from django.conf import settings
+from django.db import transaction
 from django.utils import timezone
 from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework_simplejwt.tokens import AccessToken, RefreshToken
@@ -60,6 +61,7 @@ class JWTService:
         return {"user_id": decoded["user_id"], "tenant_id": decoded.get("tenant_id") or "", "scope": decoded.get("scope") or TokenScope.TENANT}
 
     @staticmethod
+    @transaction.atomic
     def refresh_tokens(*, refresh_token, tenant=None):
         try:
             old = RefreshToken(refresh_token)
@@ -73,7 +75,7 @@ class JWTService:
         if tenant is None:
             from apps.accounts.exceptions import TenantContextMissingError
             raise TenantContextMissingError()
-        session = Session.objects.for_tenant(tenant).by_refresh_jti(old["jti"]).first()
+        session = Session.objects.select_for_update().for_tenant(tenant).by_refresh_jti(old["jti"]).first()
         if session is None or session.status != SessionStatus.ACTIVE or not session.is_active:
             raise TokenRevokedError()
         user_id = old["user_id"]
@@ -84,39 +86,48 @@ class JWTService:
         from apps.tenants.access.resolver import resolve_membership
         if resolve_membership(user, tenant) is None:
             raise TokenRevokedError()
-        old.blacklist()
         session.last_activity_at = timezone.now()
         session.save(update_fields=["last_activity_at", "updated_at"])
         return JWTService._pair(user=user, session=session, scope=TokenScope.TENANT, tenant=tenant)
 
     @staticmethod
     def _refresh_platform(old):
-        session = Session.objects.platform().by_refresh_jti(old["jti"]).first()
+        session = Session.objects.select_for_update().platform().by_refresh_jti(old["jti"]).first()
         if session is None or session.status != SessionStatus.ACTIVE or not session.is_active:
             raise TokenRevokedError()
         from apps.accounts.models.user import User
         user = User.objects.filter(pk=old["user_id"]).first()
         if user is None or not getattr(user, "is_platform_superadmin", False):
             raise TokenRevokedError()
-        old.blacklist()
         session.last_activity_at = timezone.now()
         session.save(update_fields=["last_activity_at", "updated_at"])
         return JWTService._pair(user=user, session=session, scope=TokenScope.PLATFORM, tenant=None)
 
     @staticmethod
+    @transaction.atomic
     def blacklist_refresh(*, refresh_token):
         try:
             token = RefreshToken(refresh_token)
         except TokenError:
-            return
-        token.blacklist()
+            return False
+        session = Session.objects.select_for_update().filter(
+            pk=token.get("session_id"),
+            refresh_jti=token["jti"],
+        ).first()
+        if session is None:
+            return False
+        session.refresh_jti = ""
+        session.save(update_fields=["refresh_jti", "updated_at"])
+        return True
 
     @staticmethod
+    @transaction.atomic
     def revoke_all_user_sessions(*, user, tenant, reason=SessionRevokeReason.SECURITY_EVENT):
         if tenant is None:
             active = Session.objects.platform().by_user(user).active()
         else:
             active = Session.objects.for_tenant(tenant).by_user(user).active()
-        for session in active:
+        sessions = list(active.select_for_update())
+        for session in sessions:
             session.revoke(reason=reason)
-        return active.count()
+        return len(sessions)

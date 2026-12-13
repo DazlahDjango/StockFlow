@@ -22,7 +22,6 @@ class LoginView(APIView):
     throttle_classes = [LoginThrottle, LoginIpThrottle]
     authentication_classes = []
 
-    @transaction.atomic
     def post(self, request, *args, **kwargs):
         tenant = getattr(request, "tenant", None)
         if tenant is None:
@@ -51,7 +50,6 @@ class MFALoginVerifyView(APIView):
     throttle_classes = [MFAVerifyThrottle]
     authentication_classes = []
 
-    @transaction.atomic
     def post(self, request, *args, **kwargs):
         tenant = getattr(request, "tenant", None)
         if tenant is None:
@@ -124,7 +122,6 @@ class PlatformLoginView(APIView):
     throttle_classes = [LoginThrottle, LoginIpThrottle]
     authentication_classes = []
 
-    @transaction.atomic
     def post(self, request):
         serializer = LoginSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -148,7 +145,6 @@ class PlatformMFALoginVerifyView(APIView):
     throttle_classes = [MFAVerifyThrottle]
     authentication_classes = []
 
-    @transaction.atomic
     def post(self, request):
         serializer = MFALoginVerifySerializer(data=request.data)
         serializer.is_valid(raise_exception=True)

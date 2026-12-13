@@ -26,21 +26,21 @@ class RoleViewSet(GenericViewSet):
             return Role.objects.none()
         return Role.objects.for_tenant(tenant).alive().with_permissions()
 
-    def list(self, request):
+    def list(self, request, *args, **kwargs):
         queryset = self.filter_queryset(self.get_queryset())
         page = self.paginate_queryset(queryset)
         if page is not None:
             return self.get_paginated_response(RoleSerializer(page, many=True).data)
         return Response({"success": True, "data": RoleSerializer(queryset, many=True).data}, status=status.HTTP_200_OK)
 
-    def retrieve(self, request, pk=None):
+    def retrieve(self, request, pk=None, *args, **kwargs):
         role = self.get_queryset().filter(pk=pk).first()
         if role is None:
             raise NotFoundError(message="Role not found.")
         return Response({"success": True, "data": RoleSerializer(role).data}, status=status.HTTP_200_OK)
 
     @transaction.atomic
-    def create(self, request):
+    def create(self, request, *args, **kwargs):
         tenant = getattr(request, "tenant", None)
         if tenant is None:
             raise TenantContextMissingError()
@@ -56,11 +56,11 @@ class RoleViewSet(GenericViewSet):
         return Response({"success": True, "data": RoleSerializer(role).data}, status=status.HTTP_201_CREATED)
 
     @transaction.atomic
-    def update(self, request, pk=None):
+    def update(self, request, pk=None, *args, **kwargs):
         return self._update(request, pk, partial=False)
 
     @transaction.atomic
-    def partial_update(self, request, pk=None):
+    def partial_update(self, request, pk=None, *args, **kwargs):
         return self._update(request, pk, partial=True)
 
     def _update(self, request, pk, partial):
@@ -90,7 +90,7 @@ class RoleViewSet(GenericViewSet):
         return Response({"success": True, "data": RoleSerializer(role).data}, status=status.HTTP_200_OK)
 
     @transaction.atomic
-    def destroy(self, request, pk=None):
+    def destroy(self, request, pk=None, *args, **kwargs):
         tenant = getattr(request, "tenant", None)
         if tenant is None:
             raise TenantContextMissingError()

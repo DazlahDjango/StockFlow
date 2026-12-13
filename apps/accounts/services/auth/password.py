@@ -46,8 +46,8 @@ class PasswordService:
         PasswordReset.objects.by_user(user).pending().update(status=PasswordResetStatus.REVOKED)
         raw_token = secrets.token_urlsafe(48)
         token_hash = PasswordService._hash_token(raw_token)
-        PasswordReset.objects.create(user=user, email=cleaned, token_hash=token_hash, expires_at=timezone.now() + timezone.timedelta(seconds=PASSWORD_RESET_TOKEN_MAX_AGE), ip_address=ip_address, user_agent=user_agent or "")
-        return {"requested": True, "token": raw_token, "user": user}
+        reset = PasswordReset.objects.create(user=user, email=cleaned, token_hash=token_hash, expires_at=timezone.now() + timezone.timedelta(seconds=PASSWORD_RESET_TOKEN_MAX_AGE), ip_address=ip_address, user_agent=user_agent or "")
+        return {"requested": True, "token": raw_token, "user": user, "reset_id": str(reset.id)}
 
     @staticmethod
     @transaction.atomic

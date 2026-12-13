@@ -15,6 +15,7 @@ class APIKeyService:
     def create_key(*, user, tenant, name, scopes=None, expires_at=None):
         if tenant is None:
             raise TenantContextMissingError()
+        user = type(user).objects.select_for_update().get(pk=user.pk)
         active_count = APIKey.objects.for_tenant(tenant).by_user(user).active().alive().count()
         if active_count >= API_KEY_MAX_ACTIVE_PER_USER:
             raise APIKeyLimitExceededError()

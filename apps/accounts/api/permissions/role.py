@@ -35,11 +35,13 @@ class HasPermission(BaseAPIPermission):
         actor = self.resolve_actor(request)
         if actor is None or not actor.is_authenticated:
             return False
-        if actor.is_superuser or actor.is_platform_admin:
-            return True
         if not self.permission_code:
             return False
-        return self.permission_code.lower() in actor.permission_codes
+        from apps.accounts.services.authorization.permissions import PermissionService
+
+        return self.permission_code.lower() in PermissionService.resolve_effective_permissions(
+            actor.to_access_context()
+        )
 
 
 class HasAnyPermission(BaseAPIPermission):

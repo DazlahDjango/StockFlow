@@ -16,7 +16,7 @@ class InvitationSendView(APIView):
     permission_classes = [HasTenantContext, IsMemberOfCurrentTenant, IsTenantAdmin, HasPermission("account.invite"), MFANotPending]
 
     @transaction.atomic
-    def post(self, request):
+    def post(self, request, *args, **kwargs):
         from apps.accounts.tasks.email.invitations import send_invitation_email
         tenant = getattr(request, "tenant", None)
         if tenant is None:
@@ -36,8 +36,7 @@ class InvitationAcceptView(APIView):
     throttle_classes = [InvitationAcceptThrottle]
     authentication_classes = []
 
-    @transaction.atomic
-    def post(self, request):
+    def post(self, request, *args, **kwargs):
         tenant = getattr(request, "tenant", None)
         if tenant is None:
             raise TenantContextMissingError()
@@ -60,7 +59,7 @@ class InvitationRevokeView(APIView):
     permission_classes = [HasTenantContext, IsMemberOfCurrentTenant, IsTenantAdmin, HasPermission("account.invite"), MFANotPending]
 
     @transaction.atomic
-    def post(self, request, invitation_id):
+    def post(self, request, invitation_id, *args, **kwargs):
         tenant = getattr(request, "tenant", None)
         if tenant is None:
             raise TenantContextMissingError()

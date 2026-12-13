@@ -23,14 +23,14 @@ class PermissionViewSet(GenericViewSet):
             return Permission.objects.none()
         return Permission.objects.for_tenant(tenant).alive()
 
-    def list(self, request):
+    def list(self, request, *args, **kwargs):
         queryset = self.filter_queryset(self.get_queryset())
         page = self.paginate_queryset(queryset)
         if page is not None:
             return self.get_paginated_response(PermissionSerializer(page, many=True).data)
         return Response({"success": True, "data": PermissionSerializer(queryset, many=True).data}, status=status.HTTP_200_OK)
 
-    def retrieve(self, request, pk=None):
+    def retrieve(self, request, pk=None, *args, **kwargs):
         permission = self.get_queryset().filter(pk=pk).first()
         if permission is None:
             raise NotFoundError(message="Permission not found.")

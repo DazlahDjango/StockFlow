@@ -11,6 +11,14 @@ from apps.common.models.tenant_scoped import TenantScopedModel
 
 
 class MFADevice(TenantScopedModel):
+    tenant = models.ForeignKey(
+        "tenants.Tenant",
+        on_delete=models.PROTECT,
+        related_name="+",
+        db_index=True,
+        null=True,
+        blank=True,
+    )
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="mfa_devices")
     mfa_type = models.CharField(max_length=16, choices=MFAType.choices, db_index=True)

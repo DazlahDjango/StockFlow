@@ -16,7 +16,7 @@ from apps.accounts.services.audit.account_audit import AccountAuditService
 class MeView(APIView):
     permission_classes = [HasTenantContext, IsMemberOfCurrentTenant, MFANotPending]
 
-    def get(self, request):
+    def get(self, request, *args, **kwargs):
         return Response({"success": True, "data": UserSerializer(request.user, context={"actor": request.actor}).data}, status=status.HTTP_200_OK)
 
 
@@ -33,14 +33,14 @@ class UserViewSet(GenericViewSet):
             return User.objects.none()
         return User.objects.for_tenant(tenant)
 
-    def list(self, request):
+    def list(self, request, *args, **kwargs):
         queryset = self.filter_queryset(self.get_queryset())
         page = self.paginate_queryset(queryset)
         if page is not None:
             return self.get_paginated_response(UserSerializer(page, many=True, context={"actor": request.actor}).data)
         return Response({"success": True, "data": UserSerializer(queryset, many=True, context={"actor": request.actor}).data}, status=status.HTTP_200_OK)
 
-    def retrieve(self, request, pk=None):
+    def retrieve(self, request, pk=None, *args, **kwargs):
         actor = request.actor
         if actor and not (actor.is_tenant_admin or actor.is_platform_admin) and str(actor.user_id) != str(pk):
             from apps.accounts.exceptions import PermissionDeniedError
@@ -51,11 +51,11 @@ class UserViewSet(GenericViewSet):
         return Response({"success": True, "data": UserSerializer(user, context={"actor": actor}).data}, status=status.HTTP_200_OK)
 
     @transaction.atomic
-    def update(self, request, pk=None):
+    def update(self, request, pk=None, *args, **kwargs):
         return self._update(request, pk, partial=False)
 
     @transaction.atomic
-    def partial_update(self, request, pk=None):
+    def partial_update(self, request, pk=None, *args, **kwargs):
         return self._update(request, pk, partial=True)
 
     def _update(self, request, pk, partial):
@@ -78,7 +78,7 @@ class UserViewSet(GenericViewSet):
         return Response({"success": True, "data": UserSerializer(user, context={"actor": actor}).data}, status=status.HTTP_200_OK)
 
     @transaction.atomic
-    def destroy(self, request, pk=None):
+    def destroy(self, request, pk=None, *args, **kwargs):
         actor = request.actor
         if not (actor and (actor.is_tenant_admin or actor.is_platform_admin)):
             from apps.accounts.exceptions import PermissionDeniedError

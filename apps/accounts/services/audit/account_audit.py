@@ -76,12 +76,13 @@ class AccountAuditService:
     def snapshot_invitation(invitation):
         if invitation is None:
             return None
+        from apps.accounts.services.registration.invitation import InvitationService
         return {
             "id": str(getattr(invitation, "id", "")),
             "tenant_id": str(getattr(invitation, "tenant_id", "")),
             "email": getattr(invitation, "email", ""),
             "status": getattr(invitation, "status", ""),
-            "role_id": str(getattr(invitation, "role_id", "")),
+            "role_id": str(InvitationService.role_id_for(invitation) or ""),
         }
 
     @staticmethod

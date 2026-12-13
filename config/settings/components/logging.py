@@ -1,33 +1,90 @@
+
 import environ
 
 env = environ.Env()
 
+DEBUG = env.bool("DEBUG", default=False)
+
+LOG_LEVEL = env.str(
+    "LOG_LEVEL",
+    default="DEBUG" if DEBUG else "INFO",
+).upper()
+
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
+
     "formatters": {
         "verbose": {
-            "format": "{levelname} {asctime} {name} {message}",
+            "format": (
+                "{levelname} {asctime} "
+                "{name} {message}"
+            ),
             "style": "{",
         },
+
         "json": {
-            "()": "pythonjsonlogger.jsonlogger.JsonFormatter",
-            "format": "%(asctime)s %(levelname)s %(name)s %(message)s",
+            "()": "pythonjsonlogger.json.JsonFormatter",
+            "format": (
+                "%(asctime)s "
+                "%(levelname)s "
+                "%(name)s "
+                "%(message)s"
+            ),
         },
     },
+
     "handlers": {
         "console": {
             "class": "logging.StreamHandler",
-            "formatter": "json" if not env.bool("DEBUG", False) else "verbose",
+            "formatter": "verbose" if DEBUG else "json",
+            "level": LOG_LEVEL,
         },
     },
-    "root": {"handlers": ["console"], "level": "INFO"},
+
+    "root": {
+        "handlers": ["console"],
+        "level": LOG_LEVEL,
+    },
+
     "loggers": {
-        "django": {"handlers": ["console"], "level": "INFO", "propagate": False},
-        "django.db.backends": {"handlers": ["console"], "level": "WARNING", "propagate": False},
-        "apps.tenants": {"handlers": ["console"], "level": "INFO", "propagate": False},
-        "apps.accounts": {"handlers": ["console"], "level": "INFO", "propagate": False},
-        "apps.common": {"handlers": ["console"], "level": "INFO", "propagate": False},
-        "celery": {"handlers": ["console"], "level": "INFO", "propagate": False},
+        # Django
+        "django": {
+            "handlers": ["console"],
+            "level": "INFO",
+            "propagate": False,
+        },
+
+        "django.request": {
+            "handlers": ["console"],
+            "level": "WARNING",
+            "propagate": False,
+        },
+
+        "django.security": {
+            "handlers": ["console"],
+            "level": "WARNING",
+            "propagate": False,
+        },
+
+        "django.db.backends": {
+            "handlers": ["console"],
+            "level": "WARNING",
+            "propagate": False,
+        },
+
+        # StockFlow applications
+        "apps": {
+            "handlers": ["console"],
+            "level": LOG_LEVEL,
+            "propagate": False,
+        },
+
+        # Background processing
+        "celery": {
+            "handlers": ["console"],
+            "level": "INFO",
+            "propagate": False,
+        },
     },
 }

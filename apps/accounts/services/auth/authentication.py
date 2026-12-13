@@ -16,7 +16,6 @@ from apps.tenants.access.resolver import resolve_membership
 
 class AuthenticationService:
     @staticmethod
-    @transaction.atomic
     def login(*, email, password, tenant=None, ip_address=None, user_agent="", device_id=""):
         if tenant is None:
             raise TenantContextMissingError()
@@ -59,14 +58,14 @@ class AuthenticationService:
             mfa_token = JWTService.issue_mfa_token(user=user, tenant=tenant)
             AuthenticationService._record_attempt(email=cleaned_email, user=user, result=LoginAttemptResult.SUCCESS, tenant=tenant, ip_address=ip_address, user_agent=user_agent, device_id=device_id, failure_reason="mfa_pending")
             return {"mfa_required": True, "mfa_token": mfa_token, "user": user}
-        session = SessionService.create_session(user=user, tenant=tenant, ip_address=ip_address, user_agent=user_agent, device_id=device_id)
-        tokens = JWTService.issue_tokens(user=user, tenant=tenant, session=session)
-        user.record_login(ip=ip_address)
-        AuthenticationService._record_attempt(email=cleaned_email, user=user, result=LoginAttemptResult.SUCCESS, tenant=tenant, ip_address=ip_address, user_agent=user_agent, device_id=device_id, failure_reason="")
-        return {"mfa_required": False, "tokens": tokens, "session": session, "user": user}
+        with transaction.atomic():
+            session = SessionService.create_session(user=user, tenant=tenant, ip_address=ip_address, user_agent=user_agent, device_id=device_id)
+            tokens = JWTService.issue_tokens(user=user, tenant=tenant, session=session)
+            user.record_login(ip=ip_address)
+            AuthenticationService._record_attempt(email=cleaned_email, user=user, result=LoginAttemptResult.SUCCESS, tenant=tenant, ip_address=ip_address, user_agent=user_agent, device_id=device_id, failure_reason="")
+            return {"mfa_required": False, "tokens": tokens, "session": session, "user": user}
 
     @staticmethod
-    @transaction.atomic
     def login_platform(*, email, password, ip_address=None, user_agent="", device_id=""):
         cleaned_email = (email or "").strip().lower()
         if not cleaned_email or not password:
@@ -86,14 +85,14 @@ class AuthenticationService:
             mfa_token = JWTService.issue_mfa_token(user=user, tenant=None)
             AuthenticationService._record_attempt(email=cleaned_email, user=user, result=LoginAttemptResult.SUCCESS, tenant=None, ip_address=ip_address, user_agent=user_agent, device_id=device_id, failure_reason="mfa_pending")
             return {"mfa_required": True, "mfa_token": mfa_token, "user": user}
-        session = SessionService.create_platform_session(user=user, ip_address=ip_address, user_agent=user_agent, device_id=device_id)
-        tokens = JWTService.issue_platform_tokens(user=user, session=session)
-        user.record_login(ip=ip_address)
-        AuthenticationService._record_attempt(email=cleaned_email, user=user, result=LoginAttemptResult.SUCCESS, tenant=None, ip_address=ip_address, user_agent=user_agent, device_id=device_id, failure_reason="")
-        return {"mfa_required": False, "tokens": tokens, "session": session, "user": user}
+        with transaction.atomic():
+            session = SessionService.create_platform_session(user=user, ip_address=ip_address, user_agent=user_agent, device_id=device_id)
+            tokens = JWTService.issue_platform_tokens(user=user, session=session)
+            user.record_login(ip=ip_address)
+            AuthenticationService._record_attempt(email=cleaned_email, user=user, result=LoginAttemptResult.SUCCESS, tenant=None, ip_address=ip_address, user_agent=user_agent, device_id=device_id, failure_reason="")
+            return {"mfa_required": False, "tokens": tokens, "session": session, "user": user}
 
     @staticmethod
-    @transaction.atomic
     def verify_mfa(*, mfa_token, code, tenant=None, ip_address=None, user_agent="", device_id=""):
         payload = JWTService.decode_mfa_token(mfa_token)
         user = User.objects.filter(pk=payload["user_id"]).first()
@@ -102,9 +101,19 @@ class AuthenticationService:
         if payload.get("scope") == TokenScope.PLATFORM:
             if tenant is not None or not is_platform_operator(user):
                 raise InvalidCredentialsError()
+            AuthenticationService._reject_inactive(
+                user,
+                user.email,
+                tenant=None,
+                ip_address=ip_address,
+                user_agent=user_agent,
+                device_id=device_id,
+            )
             return AuthenticationService._complete_platform_mfa(user=user, code=code, ip_address=ip_address, user_agent=user_agent, device_id=device_id)
         if tenant is None:
             raise TenantContextMissingError()
+        if not user.is_mfa_enabled:
+            raise InvalidCredentialsError()
         if str(payload.get("tenant_id") or "") != str(tenant.id):
             raise InvalidCredentialsError()
         AuthenticationService._reject_inactive(
@@ -122,15 +131,16 @@ class AuthenticationService:
             user_agent=user_agent,
             device_id=device_id,
         )
-        if not MFAService.verify_code(user=user, tenant=tenant, code=code):
-            user.record_failed_login(max_failures=LOGIN_ATTEMPT_MAX_FAILURES, lockout_duration_seconds=LOGIN_ATTEMPT_LOCKOUT_DURATION)
-            AuthenticationService._record_attempt(email=user.email, user=user, result=LoginAttemptResult.INVALID_MFA, tenant=tenant, ip_address=ip_address, user_agent=user_agent, device_id=device_id, failure_reason="invalid_mfa")
-            raise InvalidCredentialsError(message="Invalid MFA code.", code="invalid_mfa")
-        session = SessionService.create_session(user=user, tenant=tenant, ip_address=ip_address, user_agent=user_agent, device_id=device_id)
-        tokens = JWTService.issue_tokens(user=user, tenant=tenant, session=session)
-        user.record_login(ip=ip_address)
-        AuthenticationService._record_attempt(email=user.email, user=user, result=LoginAttemptResult.SUCCESS, tenant=tenant, ip_address=ip_address, user_agent=user_agent, device_id=device_id, failure_reason="")
-        return {"tokens": tokens, "session": session, "user": user}
+        with transaction.atomic():
+            if MFAService.verify_code(user=user, tenant=tenant, code=code):
+                session = SessionService.create_session(user=user, tenant=tenant, ip_address=ip_address, user_agent=user_agent, device_id=device_id)
+                tokens = JWTService.issue_tokens(user=user, tenant=tenant, session=session)
+                user.record_login(ip=ip_address)
+                AuthenticationService._record_attempt(email=user.email, user=user, result=LoginAttemptResult.SUCCESS, tenant=tenant, ip_address=ip_address, user_agent=user_agent, device_id=device_id, failure_reason="")
+                return {"tokens": tokens, "session": session, "user": user}
+        user.record_failed_login(max_failures=LOGIN_ATTEMPT_MAX_FAILURES, lockout_duration_seconds=LOGIN_ATTEMPT_LOCKOUT_DURATION)
+        AuthenticationService._record_attempt(email=user.email, user=user, result=LoginAttemptResult.INVALID_MFA, tenant=tenant, ip_address=ip_address, user_agent=user_agent, device_id=device_id, failure_reason="invalid_mfa")
+        raise InvalidCredentialsError(message="Invalid MFA code.", code="invalid_mfa")
 
     @staticmethod
     @transaction.atomic
@@ -189,17 +199,19 @@ class AuthenticationService:
         raise InvalidCredentialsError()
 
     @staticmethod
-    @transaction.atomic
     def _complete_platform_mfa(*, user, code, ip_address, user_agent, device_id):
-        if not MFAService.verify_code(user=user, tenant=None, code=code):
-            user.record_failed_login(max_failures=LOGIN_ATTEMPT_MAX_FAILURES, lockout_duration_seconds=LOGIN_ATTEMPT_LOCKOUT_DURATION)
-            AuthenticationService._record_attempt(email=user.email, user=user, result=LoginAttemptResult.INVALID_MFA, tenant=None, ip_address=ip_address, user_agent=user_agent, device_id=device_id, failure_reason="invalid_mfa")
-            raise InvalidCredentialsError(message="Invalid MFA code.", code="invalid_mfa")
-        session = SessionService.create_platform_session(user=user, ip_address=ip_address, user_agent=user_agent, device_id=device_id)
-        tokens = JWTService.issue_platform_tokens(user=user, session=session)
-        user.record_login(ip=ip_address)
-        AuthenticationService._record_attempt(email=user.email, user=user, result=LoginAttemptResult.SUCCESS, tenant=None, ip_address=ip_address, user_agent=user_agent, device_id=device_id, failure_reason="")
-        return {"tokens": tokens, "session": session, "user": user}
+        if not user.is_mfa_enabled:
+            raise InvalidCredentialsError()
+        with transaction.atomic():
+            if MFAService.verify_code(user=user, tenant=None, code=code):
+                session = SessionService.create_platform_session(user=user, ip_address=ip_address, user_agent=user_agent, device_id=device_id)
+                tokens = JWTService.issue_platform_tokens(user=user, session=session)
+                user.record_login(ip=ip_address)
+                AuthenticationService._record_attempt(email=user.email, user=user, result=LoginAttemptResult.SUCCESS, tenant=None, ip_address=ip_address, user_agent=user_agent, device_id=device_id, failure_reason="")
+                return {"tokens": tokens, "session": session, "user": user}
+        user.record_failed_login(max_failures=LOGIN_ATTEMPT_MAX_FAILURES, lockout_duration_seconds=LOGIN_ATTEMPT_LOCKOUT_DURATION)
+        AuthenticationService._record_attempt(email=user.email, user=user, result=LoginAttemptResult.INVALID_MFA, tenant=None, ip_address=ip_address, user_agent=user_agent, device_id=device_id, failure_reason="invalid_mfa")
+        raise InvalidCredentialsError(message="Invalid MFA code.", code="invalid_mfa")
 
     @staticmethod
     def _record_attempt(*, email, result, tenant, ip_address=None, user_agent="", device_id="", user=None, failure_reason=""):

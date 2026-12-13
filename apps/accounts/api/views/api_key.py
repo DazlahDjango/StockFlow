@@ -35,21 +35,21 @@ class APIKeyViewSet(GenericViewSet):
             return APIKey.objects.for_tenant(tenant).by_user_id(parent_user_pk).alive()
         return APIKey.objects.for_tenant(tenant).by_user(self.request.user).alive()
 
-    def list(self, request):
+    def list(self, request, *args, **kwargs):
         queryset = self.filter_queryset(self.get_queryset())
         page = self.paginate_queryset(queryset)
         if page is not None:
             return self.get_paginated_response(APIKeySerializer(page, many=True).data)
         return Response({"success": True, "data": APIKeySerializer(queryset, many=True).data}, status=status.HTTP_200_OK)
 
-    def retrieve(self, request, pk=None):
+    def retrieve(self, request, pk=None, *args, **kwargs):
         key = self.get_queryset().filter(pk=pk).first()
         if key is None:
             raise APIKeyNotFoundError()
         return Response({"success": True, "data": APIKeySerializer(key).data}, status=status.HTTP_200_OK)
 
     @transaction.atomic
-    def create(self, request):
+    def create(self, request, *args, **kwargs):
         tenant = getattr(request, "tenant", None)
         if tenant is None:
             raise TenantContextMissingError()
@@ -62,7 +62,7 @@ class APIKeyViewSet(GenericViewSet):
         return Response({"success": True, "data": APIKeyCreateResponseSerializer({**result, "name": data["name"], "scopes": data.get("scopes") or []}).data}, status=status.HTTP_201_CREATED)
 
     @transaction.atomic
-    def destroy(self, request, pk=None):
+    def destroy(self, request, pk=None, *args, **kwargs):
         tenant = getattr(request, "tenant", None)
         if tenant is None:
             raise TenantContextMissingError()

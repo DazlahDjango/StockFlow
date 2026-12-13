@@ -8,8 +8,6 @@ The platform is being developed with a modular architecture, making it easier to
 
 ## Project Status
 
-<text-placeholder/>
-
 StockFlow is currently under active development.
 
 Features and modules are being implemented progressively. Not all planned functionality is available yet.
@@ -91,7 +89,7 @@ StockFlow/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_PRIVATE_REPOSITORY_URL
+git clone https://github.com/DazlahDjango/StockFlow.git
 cd StockFlow
 ```
 
@@ -116,7 +114,8 @@ pip install -r requirements.txt
 
 Create a `.env` file in the project root.
 
-Use `.env.example` as a reference if available.
+Copy `.env.example` to `.env` and replace its local placeholders. Never commit
+the resulting `.env` file or real credentials.
 
 Configure the required settings, including:
 
@@ -144,7 +143,35 @@ py manage.py runserver
 
 ### Frontend Setup
 
-Frontend setup instructions will be maintained in the `frontend/` directory as its implementation progresses.
+```powershell
+npm --prefix frontend ci
+npm --prefix frontend run dev
+```
+
+The development server is normally available at `http://localhost:5173`.
+
+### Tests and checks
+
+Backend tests use the configured PostgreSQL database and create a test database:
+
+```powershell
+pytest
+python manage.py check
+```
+
+Frontend tests and production build:
+
+```powershell
+npm --prefix frontend test
+npm --prefix frontend run build
+```
+
+## Project guidance
+
+- [Contributing](./CONTRIBUTING.md)
+- [Code of Conduct](./CODE_OF_CONDUCT.md)
+- [Security Policy](./SECURITY.md)
+- [Licence](./LICENCE)
 
 ## Development Principles
 

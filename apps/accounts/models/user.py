@@ -1,7 +1,7 @@
 import uuid
 
 from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin
-from django.db import models
+from django.db import models, transaction
 from django.utils import timezone
 
 from apps.accounts.constants import Gender, UserStatus, UserType
@@ -121,12 +121,17 @@ class User(AbstractBaseUser, PermissionsMixin, TimeStampedModel, SoftDeleteModel
         self.locked_until = None
         self.save(update_fields=["last_login_at", "last_login_ip", "failed_login_count", "locked_until", "updated_at"])
 
+    @transaction.atomic
     def record_failed_login(self, max_failures, lockout_duration_seconds):
-        self.failed_login_count += 1
-        if self.failed_login_count >= max_failures:
-            self.locked_until = timezone.now() + timezone.timedelta(seconds=lockout_duration_seconds)
-            self.status = UserStatus.LOCKED
-        self.save(update_fields=["failed_login_count", "locked_until", "status", "updated_at"])
+        user = type(self).objects.select_for_update().get(pk=self.pk)
+        user.failed_login_count += 1
+        if user.failed_login_count >= max_failures:
+            user.locked_until = timezone.now() + timezone.timedelta(seconds=lockout_duration_seconds)
+            user.status = UserStatus.LOCKED
+        user.save(update_fields=["failed_login_count", "locked_until", "status", "updated_at"])
+        self.failed_login_count = user.failed_login_count
+        self.locked_until = user.locked_until
+        self.status = user.status
 
     def unlock(self):
         self.failed_login_count = 0

@@ -61,7 +61,7 @@ class ActivateUserView(APIView):
     permission_classes = [HasTenantContext, IsMemberOfCurrentTenant, IsTenantAdmin]
 
     @transaction.atomic
-    def post(self, request, user_id):
+    def post(self, request, user_id, *args, **kwargs):
         from apps.accounts.exceptions import NotFoundError, TenantContextMissingError
         from apps.accounts.models.user import User
         tenant = getattr(request, "tenant", None)
@@ -83,7 +83,7 @@ class DeactivateUserView(APIView):
     permission_classes = [HasTenantContext, IsMemberOfCurrentTenant, IsTenantAdmin]
 
     @transaction.atomic
-    def post(self, request, user_id):
+    def post(self, request, user_id, *args, **kwargs):
         from django.utils import timezone
         from apps.accounts.constants import SessionRevokeReason, SessionStatus, UserStatus
         from apps.accounts.exceptions import NotFoundError, TenantContextMissingError

@@ -110,14 +110,6 @@ class UserCreateSerializer(serializers.Serializer):
         validate_password_strength(value)
         return value
 
-    def validate(self, attrs):
-        if User.all_objects.by_email(attrs["email"]).exists():
-            raise serializers.ValidationError({"email": "An account with this email already exists."})
-        if User.all_objects.by_username(attrs["username"]).exists():
-            raise serializers.ValidationError({"username": "This username is already taken."})
-        return attrs
-
-
 class UserUpdateSerializer(serializers.Serializer):
     first_name = serializers.CharField(max_length=64, required=False, allow_blank=True)
     last_name = serializers.CharField(max_length=64, required=False, allow_blank=True)
