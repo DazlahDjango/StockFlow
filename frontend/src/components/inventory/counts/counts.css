@@ -1,0 +1,9 @@
+.inv-count-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.inv-count-card .inv-card-body {
+    flex: 1;
+}

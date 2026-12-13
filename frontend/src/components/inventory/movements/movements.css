@@ -1,0 +1,9 @@
+.inv-movement-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.inv-movement-card .inv-quantity-display {
+    font-size: 18px;
+}

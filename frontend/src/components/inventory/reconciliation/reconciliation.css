@@ -1,0 +1,15 @@
+.inv-reconciliation-dashboard .inv-card {
+    border-left: 4px solid var(--sf-border);
+}
+
+.inv-reconciliation-dashboard .inv-border-success {
+    border-left-color: var(--sf-success);
+}
+
+.inv-reconciliation-dashboard .inv-border-warning {
+    border-left-color: var(--sf-warning);
+}
+
+.inv-reconciliation-dashboard .inv-border-danger {
+    border-left-color: var(--sf-danger);
+}

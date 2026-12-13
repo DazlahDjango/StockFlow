@@ -23,7 +23,12 @@ import {
     LuShieldCheck,
     LuListChecks,
     LuHash,
-    LuFileText
+    LuFileText,
+    LuArrowLeftRight,
+    LuTrendingDown,
+    LuMapPin,
+    LuRefreshCw,
+    LuActivity,
 } from "react-icons/lu";
 import { FileBarChart } from "lucide-react";
 import { useActiveTenant } from "@/contexts/tenants";
@@ -36,6 +41,7 @@ import { catalogPaths } from "@/constants/routes/catalog";
 import { suppliersPaths } from "@/constants/routes/suppliers";
 import { salesPaths } from "@/constants/routes/sales";
 import { procurementPaths } from "@/constants/routes/procurement";
+import { inventoryPaths } from "@/constants/routes/inventory";
 import SidebarItem from "./SidebarItem";
 import SidebarGroup from "./SidebarGroup";
 
@@ -65,12 +71,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
 
                 <nav className="sf-sidebar-nav">
                     <SidebarGroup label="Overview">
-                        <SidebarItem
-                            label="Dashboard"
-                            to={tenantPaths.dashboard(tenantSlug)}
-                            icon={LuLayoutDashboard}
-                            end
-                        />
+                        <SidebarItem label="Dashboard" to={tenantPaths.dashboard(tenantSlug)} icon={LuLayoutDashboard} end />
                     </SidebarGroup>
 
                     <SidebarGroup label="Sales">
@@ -84,19 +85,26 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                     </SidebarGroup>
 
                     <SidebarGroup label="Inventory">
-                        {/* Catalog */}
+                        <SidebarItem label="Stock Dashboard" to={inventoryPaths.dashboard(tenantSlug)} icon={LuLayoutDashboard} end />
+                        <SidebarItem label="Movements" to={inventoryPaths.movements(tenantSlug)} icon={LuActivity} />
+                        <SidebarItem label="Balances" to={inventoryPaths.balances(tenantSlug)} icon={LuMapPin} />
+                        <SidebarItem label="Transfers" to={inventoryPaths.transfers(tenantSlug)} icon={LuArrowLeftRight} />
+                        <SidebarItem label="Adjustments" to={inventoryPaths.adjustments(tenantSlug)} icon={LuTrendingDown} />
+                        <SidebarItem label="Counts" to={inventoryPaths.counts(tenantSlug)} icon={LuListChecks} />
+                        <SidebarItem label="Reconciliation" to={inventoryPaths.reconciliation(tenantSlug)} icon={LuRefreshCw} />
+                        <SidebarItem label="Reasons" to={inventoryPaths.reasons(tenantSlug)} icon={LuFileText} />
+                    </SidebarGroup>
+
+                    <SidebarGroup label="Catalog">
                         <SidebarItem label="Products" to={catalogPaths.products(tenantSlug)} icon={LuPackage} />
                         <SidebarItem label="Categories" to={catalogPaths.categories(tenantSlug)} icon={LuTags} />
                         <SidebarItem label="Attributes" to={catalogPaths.productAttributes(tenantSlug)} icon={LuSlidersHorizontal} />
                         <SidebarItem label="Units of Measure" to={catalogPaths.unitsOfMeasure(tenantSlug)} icon={LuRuler} />
+                    </SidebarGroup>
 
-                        {/* Warehouse */}
+                    <SidebarGroup label="Warehouses & Suppliers">
                         <SidebarItem label="Warehouses" to={warehousePaths.warehouses(tenantSlug)} icon={LuWarehouse} />
-
-                        {/* Suppliers */}
                         <SidebarItem label="Suppliers" to={suppliersPaths.root(tenantSlug)} icon={LuTruck} />
-
-                        {/* Optional: Add sub-modules if they need high-level visibility */}
                         {(isOwner || isAdmin || isPlatformStaff) && (
                             <>
                                 <SidebarItem label="Supplier Categories" to={suppliersPaths.categories(tenantSlug)} icon={LuTags} />
@@ -124,43 +132,18 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                         <SidebarItem label="Supplier references" to={procurementPaths.supplierReferences(tenantSlug)} icon={LuFileText} />
                     </SidebarGroup>
 
-                    {/* Admin section visible to Tenant Owners, Admins, or Platform Staff */}
                     {(isOwner || isAdmin || isPlatformStaff) && (
                         <SidebarGroup label="Administration">
-                            <SidebarItem
-                                label="Users"
-                                to={accountsPaths.users(tenantSlug)}
-                                icon={LuUsers}
-                            />
-                            <SidebarItem
-                                label="Roles"
-                                to={accountsPaths.roles(tenantSlug)}
-                                icon={LuShield}
-                            />
-                            <SidebarItem
-                                label="Members"
-                                to={tenantPaths.members(tenantSlug)}
-                                icon={LuUserPlus}
-                            />
-                            <SidebarItem
-                                label="Settings"
-                                to={tenantPaths.settings(tenantSlug)}
-                                icon={LuSettings}
-                            />
+                            <SidebarItem label="Users" to={accountsPaths.users(tenantSlug)} icon={LuUsers} />
+                            <SidebarItem label="Roles" to={accountsPaths.roles(tenantSlug)} icon={LuShield} />
+                            <SidebarItem label="Members" to={tenantPaths.members(tenantSlug)} icon={LuUserPlus} />
+                            <SidebarItem label="Settings" to={tenantPaths.settings(tenantSlug)} icon={LuSettings} />
                         </SidebarGroup>
                     )}
 
                     <SidebarGroup label="My Account">
-                        <SidebarItem
-                            label="Security"
-                            to={accountsPaths.security(tenantSlug)}
-                            icon={LuShield}
-                        />
-                        <SidebarItem
-                            label="Preferences"
-                            to={accountsPaths.preferences(tenantSlug)}
-                            icon={LuSettings}
-                        />
+                        <SidebarItem label="Security" to={accountsPaths.security(tenantSlug)} icon={LuShield} />
+                        <SidebarItem label="Preferences" to={accountsPaths.preferences(tenantSlug)} icon={LuSettings} />
                     </SidebarGroup>
                 </nav>
             </aside>

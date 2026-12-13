@@ -1,0 +1,16 @@
+.inv-transfer-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.inv-transfer-card .inv-card-body {
+    flex: 1;
+}
+
+.inv-transfer-card .inv-flex-items-center>span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100px;
+}

@@ -1,4 +1,4 @@
-export { accountsApiClient, tenantsApiClient, warehouseApiClient, catalogApiClient, salesApiClient, suppliersApiClient, procurementApiClient } from "./clients";
+export { accountsApiClient, tenantsApiClient, warehouseApiClient, catalogApiClient, salesApiClient, suppliersApiClient, procurementApiClient, inventoryApiClient } from "./clients";
 export { createApiClient, type CreateClientOptions } from "./createClient";
 export { env } from "./env";
 export { circuitBreaker, buildBreakerConfig, type BreakerConfig, type BreakerStatus } from "./circuitBreaker";

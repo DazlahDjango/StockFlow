@@ -1,0 +1,231 @@
+frontend/src/
+├── constants/
+│   ├── api/
+│   │   └── inventory.ts
+│   ├── custom/
+│   │   └── inventory.ts
+│   └── routes/
+│       └── inventory.ts
+│
+├── types/
+│   └── inventory/
+│       ├── adjustment.types.ts
+│       ├── balance.types.ts
+│       ├── count.types.ts
+│       ├── index.ts
+│       ├── movement.types.ts
+│       ├── reason.types.ts
+│       ├── reconciliation.types.ts
+│       ├── reservation.types.ts
+│       └── transfer.types.ts
+│
+├── utils/
+│   └── inventory/
+│       ├── adjustment.util.ts
+│       ├── availability.util.ts
+│       ├── balance.util.ts
+│       ├── count.util.ts
+│       ├── index.ts
+│       ├── movement.util.ts
+│       ├── reconciliation.util.ts
+│       ├── status.util.ts
+│       └── transfer.util.ts
+│
+├── services/
+│   └── inventory/
+│       ├── adjustment.service.ts
+│       ├── balance.service.ts
+│       ├── base.service.ts
+│       ├── count.service.ts
+│       ├── errors.ts
+│       ├── index.ts
+│       ├── movement.service.ts
+│       ├── query.service.ts
+│       ├── reason.service.ts
+│       ├── reconciliation.service.ts
+│       ├── reservation.service.ts
+│       └── transfer.service.ts
+│
+├── store/
+│   └── inventory/
+│       ├── middleware/
+│       │   ├── index.ts
+│       │   └── inventory.middleware.ts
+│       ├── selectors/
+│       │   ├── adjustment.selectors.ts
+│       │   ├── balance.selectors.ts
+│       │   ├── base.selectors.ts
+│       │   ├── count.selectors.ts
+│       │   ├── index.ts
+│       │   ├── movement.selectors.ts
+│       │   ├── reason.selectors.ts
+│       │   ├── reservation.selectors.ts
+│       │   └── transfer.selectors.ts
+│       ├── slices/
+│       │   ├── adjustment.slice.ts
+│       │   ├── balance.slice.ts
+│       │   ├── count.slice.ts
+│       │   ├── index.ts
+│       │   ├── movement.slice.ts
+│       │   ├── reason.slice.ts
+│       │   ├── reservation.slice.ts
+│       │   └── transfer.slice.ts
+│       ├── index.ts
+│       └── types.ts
+│
+├── hooks/
+│   └── inventory/
+│       ├── index.ts
+│       ├── useAdjustments.ts
+│       ├── useAvailability.ts
+│       ├── useBalances.ts
+│       ├── useCounts.ts
+│       ├── useInventoryScope.ts
+│       ├── useMovements.ts
+│       ├── useReasons.ts
+│       ├── useReconciliation.ts
+│       ├── useReservations.ts
+│       └── useTransfers.ts
+│
+├── contexts/
+│   └── inventory/
+│       ├── index.ts
+│       ├── InventoryContext.tsx
+│       └── useInventoryContext.ts
+│
+├── providers/
+│   └── inventory/
+│       ├── index.ts
+│       └── InventoryProvider.tsx
+│
+├── components/
+│   └── inventory/
+│       ├── inventory.css
+│       ├── common/
+│       │   ├── common.css
+│       │   ├── AvailabilityBadge.tsx
+│       │   ├── CountStatusBadge.tsx
+│       │   ├── CurrencyAmount.tsx (if shared)
+│       │   ├── InventoryConfirmDialog.tsx
+│       │   ├── InventoryEmptyState.tsx
+│       │   ├── InventoryScopeGuard.tsx
+│       │   ├── MovementDirectionBadge.tsx
+│       │   ├── MovementTypeBadge.tsx
+│       │   ├── QuantityDisplay.tsx
+│       │   ├── ReservationStatusBadge.tsx
+│       │   ├── TransferStatusBadge.tsx
+│       │   └── index.ts
+│       ├── reasons/
+│       │   ├── reasons.css
+│       │   ├── ReasonCard.tsx
+│       │   ├── ReasonCreateForm.tsx
+│       │   ├── ReasonDeleteDialog.tsx
+│       │   ├── ReasonDetail.tsx
+│       │   ├── ReasonEditForm.tsx
+│       │   ├── ReasonFilters.tsx
+│       │   ├── ReasonList.tsx
+│       │   ├── ReasonTable.tsx
+│       │   ├── ReasonToggleDialog.tsx
+│       │   └── index.ts
+│       ├── movements/
+│       │   ├── movements.css
+│       │   ├── MovementCard.tsx
+│       │   ├── MovementDetail.tsx
+│       │   ├── MovementFilters.tsx
+│       │   ├── MovementHistoryTimeline.tsx
+│       │   ├── MovementList.tsx
+│       │   ├── MovementTable.tsx
+│       │   └── index.ts
+│       ├── balances/
+│       │   ├── balances.css
+│       │   ├── BalanceCard.tsx
+│       │   ├── BalanceDetail.tsx
+│       │   ├── BalanceExplanationPanel.tsx
+│       │   ├── BalanceFilters.tsx
+│       │   ├── BalanceList.tsx
+│       │   ├── BalanceTable.tsx
+│       │   ├── StockLookupWidget.tsx
+│       │   └── index.ts
+│       ├── reservations/
+│       │   ├── reservations.css
+│       │   ├── ReservationCard.tsx
+│       │   ├── ReservationCreateForm.tsx
+│       │   ├── ReservationDetail.tsx
+│       │   ├── ReservationFilters.tsx
+│       │   ├── ReservationList.tsx
+│       │   ├── ReservationReleaseDialog.tsx
+│       │   ├── ReservationTable.tsx
+│       │   └── index.ts
+│       ├── transfers/
+│       │   ├── transfers.css
+│       │   ├── TransferApproveDialog.tsx
+│       │   ├── TransferCancelDialog.tsx
+│       │   ├── TransferCard.tsx
+│       │   ├── TransferCompleteDialog.tsx
+│       │   ├── TransferCreateForm.tsx
+│       │   ├── TransferDetail.tsx
+│       │   ├── TransferFilters.tsx
+│       │   ├── TransferLineEditor.tsx
+│       │   ├── TransferList.tsx
+│       │   ├── TransferTable.tsx
+│       │   └── index.ts
+│       ├── adjustments/
+│       │   ├── adjustments.css
+│       │   ├── AdjustmentApproveDialog.tsx
+│       │   ├── AdjustmentCard.tsx
+│       │   ├── AdjustmentCreateForm.tsx
+│       │   ├── AdjustmentDetail.tsx
+│       │   ├── AdjustmentFilters.tsx
+│       │   ├── AdjustmentLineEditor.tsx
+│       │   ├── AdjustmentList.tsx
+│       │   ├── AdjustmentPostDialog.tsx
+│       │   ├── AdjustmentRejectDialog.tsx
+│       │   ├── AdjustmentTable.tsx
+│       │   └── index.ts
+│       ├── counts/
+│       │   ├── counts.css
+│       │   ├── CountCancelDialog.tsx
+│       │   ├── CountCard.tsx
+│       │   ├── CountCreateForm.tsx
+│       │   ├── CountDetail.tsx
+│       │   ├── CountEntryForm.tsx
+│       │   ├── CountFilters.tsx
+│       │   ├── CountLineEditor.tsx
+│       │   ├── CountList.tsx
+│       │   ├── CountPostDialog.tsx
+│       │   ├── CountReviewDialog.tsx
+│       │   ├── CountTable.tsx
+│       │   ├── VarianceReportPanel.tsx
+│       │   └── index.ts
+│       └── reconciliation/
+│           ├── reconciliation.css
+│           ├── ReconciliationDashboard.tsx
+│           ├── ReconciliationRunButton.tsx
+│           ├── ViolationList.tsx
+│           └── index.ts
+│
+├── pages/
+│   └── inventory/
+│       ├── AdjustmentCreatePage.tsx
+│       ├── AdjustmentDetailPage.tsx
+│       ├── AdjustmentsPage.tsx
+│       ├── BalancesPage.tsx
+│       ├── CountCreatePage.tsx
+│       ├── CountDetailPage.tsx
+│       ├── CountsPage.tsx
+│       ├── InventoryDashboardPage.tsx
+│       ├── MovementHistoryPage.tsx
+│       ├── MovementsPage.tsx
+│       ├── ReasonCreatePage.tsx
+│       ├── ReasonDetailPage.tsx
+│       ├── ReasonsPage.tsx
+│       ├── ReconciliationPage.tsx
+│       ├── ReservationCreatePage.tsx
+│       ├── ReservationsPage.tsx
+│       ├── TransferCreatePage.tsx
+│       ├── TransferDetailPage.tsx
+│       ├── TransfersPage.tsx
+│       └── index.ts
+│
+└── routes/
+    └── inventory.routes.tsx

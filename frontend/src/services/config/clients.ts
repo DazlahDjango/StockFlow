@@ -7,3 +7,4 @@ export const catalogApiClient = createApiClient();
 export const salesApiClient = createApiClient();
 export const suppliersApiClient = createApiClient();
 export const procurementApiClient = createApiClient();
+export const inventoryApiClient = createApiClient();

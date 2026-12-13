@@ -1,11 +1,11 @@
 frontend/src/
 ├── constants/
 │   ├── api/
-│   │   └── procurement.ts                    # Procurement API endpoint URLs
+│   │   └── procurement.ts
 │   ├── custom/
-│   │   └── procurement.ts                    # Status labels, priority colors, receipt line states, approval decisions, sequence scopes
+│   │   └── procurement.ts
 │   └── routes/
-│       └── procurement.ts                    # Procurement route path strings
+│       └── procurement.ts
 │
 ├── types/
 │   └── procurement/
@@ -22,18 +22,18 @@ frontend/src/
 │
 ├── utils/
 │   └── procurement/
-│       ├── approval.util.ts                  # Step ordering, overdue calc, next-action hints
+│       ├── approval.util.ts
 │       ├── index.ts
-│       ├── lineTotal.util.ts                 # Discount/tax line math matching backend
-│       ├── outstanding.util.ts               # Outstanding quantity, receipt status derivation
-│       ├── status.util.ts                    # Status → tone, transition map, allowed actions
-│       └── workflow.util.ts                  # Next step resolver per entity status
+│       ├── lineTotal.util.ts
+│       ├── outstanding.util.ts
+│       ├── status.util.ts
+│       └── workflow.util.ts
 │
 ├── services/
-│   └── procurement/                          # Procurement API Services
+│   └── procurement/
 │       ├── approval.service.ts
-│       ├── base.service.ts                   # Extends accounts/warehouse base for envelope unwrapping + tenant prefix
-│       ├── errors.ts                         # Procurement-specific ApiError subclasses
+│       ├── base.service.ts
+│       ├── errors.ts
 │       ├── goodsReceipt.service.ts
 │       ├── index.ts
 │       ├── purchaseOrder.service.ts
@@ -45,17 +45,16 @@ frontend/src/
 │   └── procurement/
 │       ├── middleware/
 │       │   ├── index.ts
-│       │   └── procurement.middleware.ts     # Handles tenant/procurement scope sync, API errors
-│       │
+│       │   └── procurement.middleware.ts
 │       ├── selectors/
 │       │   ├── approval.selectors.ts
+│       │   ├── base.selectors.ts
 │       │   ├── goodsReceipt.selectors.ts
 │       │   ├── index.ts
 │       │   ├── purchaseOrder.selectors.ts
 │       │   ├── purchaseRequest.selectors.ts
 │       │   ├── sequence.selectors.ts
 │       │   └── supplierOrderReference.selectors.ts
-│       │
 │       ├── slices/
 │       │   ├── approval.slice.ts
 │       │   ├── goodsReceipt.slice.ts
@@ -64,49 +63,54 @@ frontend/src/
 │       │   ├── purchaseRequest.slice.ts
 │       │   ├── sequence.slice.ts
 │       │   └── supplierOrderReference.slice.ts
-│       │
-│       ├── index.ts                          # Exports procurementReducer, thunks, selectors, middleware
-│       └── types.ts                          # ProcurementState interface
+│       ├── index.ts
+│       └── types.ts
 │
 ├── hooks/
 │   └── procurement/
-│       ├── index.ts                          # Barrel export
+│       ├── index.ts
 │       ├── useApprovals.ts
 │       ├── useGoodsReceipts.ts
-│       ├── useProcurementScope.ts            # Permission + tenant guard for procurement routes
+│       ├── useProcurementScope.ts
 │       ├── usePurchaseOrders.ts
 │       ├── usePurchaseRequests.ts
 │       ├── useSequences.ts
 │       └── useSupplierOrderReferences.ts
 │
+├── contexts/
+│   └── procurement/
+│       ├── index.ts
+│       ├── ProcurementContext.tsx
+│       └── useProcurementContext.ts
+│
 ├── providers/
 │   └── procurement/
-│       └── ProcurementProvider.tsx           # Wraps procurement routes, bootstraps scope + reference data
+│       ├── index.ts
+│       └── ProcurementProvider.tsx
 │
 ├── components/
 │   └── procurement/
-│       ├── procurement.css                   # Global procurement module styles (tokens import)
-│       │
-│       ├── common/                           # Reusable UI primitives for procurement
-│       │   ├── index.ts
+│       ├── procurement.css
+│       ├── common/
 │       │   ├── common.css
-│       │   ├── ApprovalStatusBadge.tsx       # Pending, Approved, Rejected, Escalated, Withdrawn, Expired
-│       │   ├── CurrencyAmount.tsx            # Tenant currency-aware amount display
-│       │   ├── GoodsReceiptStatusBadge.tsx   # Draft, Posted, Partially Posted, Cancelled, Reversed
-│       │   ├── LineItemsTable.tsx            # Shared read-only line grid (requests/orders/receipts)
-│       │   ├── OutstandingQuantityBadge.tsx  # Ordered − received
+│       │   ├── ApprovalStatusBadge.tsx
+│       │   ├── CurrencyAmount.tsx
+│       │   ├── GoodsReceiptStatusBadge.tsx
+│       │   ├── LineItemsTable.tsx
+│       │   ├── OutstandingQuantityBadge.tsx
 │       │   ├── ProcurementConfirmDialog.tsx
 │       │   ├── ProcurementEmptyState.tsx
-│       │   ├── ProcurementScopeGuard.tsx     # Wrapper checking permission + tenant scope
-│       │   ├── PurchaseOrderStatusBadge.tsx  # Draft, Submitted, Pending Approval, Approved, Rejected, Partially/ Fully Received, Closed, Cancelled
+│       │   ├── ProcurementScopeGuard.tsx
+│       │   ├── PurchaseOrderStatusBadge.tsx
 │       │   ├── PurchaseRequestStatusBadge.tsx
-│       │   ├── ReferenceCell.tsx             # Monospace reference renderer + copy
-│       │   └── SupplierReferenceBadge.tsx
-│       │
+│       │   ├── ReferenceCell.tsx
+│       │   ├── SupplierReferenceBadge.tsx
+│       │   └── index.ts
 │       ├── purchaseRequests/
-│       │   ├── index.ts
 │       │   ├── purchaseRequests.css
+│       │   ├── PurchaseRequestCancelDialog.tsx
 │       │   ├── PurchaseRequestCard.tsx
+│       │   ├── PurchaseRequestConvertDialog.tsx
 │       │   ├── PurchaseRequestCreateForm.tsx
 │       │   ├── PurchaseRequestDeleteDialog.tsx
 │       │   ├── PurchaseRequestDetail.tsx
@@ -114,15 +118,16 @@ frontend/src/
 │       │   ├── PurchaseRequestFilters.tsx
 │       │   ├── PurchaseRequestLineEditor.tsx
 │       │   ├── PurchaseRequestList.tsx
+│       │   ├── PurchaseRequestStatusBadge.tsx
 │       │   ├── PurchaseRequestSubmitDialog.tsx
-│       │   ├── PurchaseRequestCancelDialog.tsx
-│       │   ├── PurchaseRequestConvertDialog.tsx
-│       │   └── PurchaseRequestTable.tsx
-│       │
+│       │   ├── PurchaseRequestTable.tsx
+│       │   └── index.ts
 │       ├── purchaseOrders/
-│       │   ├── index.ts
 │       │   ├── purchaseOrders.css
+│       │   ├── PurchaseOrderApproveDialog.tsx
+│       │   ├── PurchaseOrderCancelDialog.tsx
 │       │   ├── PurchaseOrderCard.tsx
+│       │   ├── PurchaseOrderCloseDialog.tsx
 │       │   ├── PurchaseOrderCreateForm.tsx
 │       │   ├── PurchaseOrderDeleteDialog.tsx
 │       │   ├── PurchaseOrderDetail.tsx
@@ -130,17 +135,15 @@ frontend/src/
 │       │   ├── PurchaseOrderFilters.tsx
 │       │   ├── PurchaseOrderLineEditor.tsx
 │       │   ├── PurchaseOrderList.tsx
-│       │   ├── PurchaseOrderSubmitDialog.tsx
-│       │   ├── PurchaseOrderApproveDialog.tsx
 │       │   ├── PurchaseOrderRejectDialog.tsx
-│       │   ├── PurchaseOrderCancelDialog.tsx
-│       │   ├── PurchaseOrderCloseDialog.tsx
+│       │   ├── PurchaseOrderStatusBadge.tsx
+│       │   ├── PurchaseOrderSubmitDialog.tsx
 │       │   ├── PurchaseOrderSupplierReferencesPanel.tsx
-│       │   └── PurchaseOrderTable.tsx
-│       │
+│       │   ├── PurchaseOrderTable.tsx
+│       │   └── index.ts
 │       ├── goodsReceipts/
-│       │   ├── index.ts
 │       │   ├── goodsReceipts.css
+│       │   ├── GoodsReceiptCancelDialog.tsx
 │       │   ├── GoodsReceiptCard.tsx
 │       │   ├── GoodsReceiptCreateForm.tsx
 │       │   ├── GoodsReceiptDeleteDialog.tsx
@@ -150,25 +153,24 @@ frontend/src/
 │       │   ├── GoodsReceiptLineEditor.tsx
 │       │   ├── GoodsReceiptList.tsx
 │       │   ├── GoodsReceiptPostDialog.tsx
-│       │   ├── GoodsReceiptCancelDialog.tsx
+│       │   ├── GoodsReceiptReconciliationPanel.tsx
 │       │   ├── GoodsReceiptReverseDialog.tsx
-│       │   ├── GoodsReceiptReconciliationPanel.tsx   # Posted / draft / cancelled / reversed quantities
-│       │   └── GoodsReceiptTable.tsx
-│       │
+│       │   ├── GoodsReceiptStatusBadge.tsx
+│       │   ├── GoodsReceiptTable.tsx
+│       │   └── index.ts
 │       ├── approvals/
-│       │   ├── index.ts
 │       │   ├── approvals.css
 │       │   ├── ApprovalCard.tsx
+│       │   ├── ApprovalDecisionDialog.tsx
 │       │   ├── ApprovalDetail.tsx
-│       │   ├── ApprovalDecisionDialog.tsx    # Approve / Reject / Escalate / Withdraw + note
 │       │   ├── ApprovalFilters.tsx
 │       │   ├── ApprovalList.tsx
-│       │   ├── ApprovalQueueSummary.tsx      # Pending count, overdue count
-│       │   ├── ApprovalStepTimeline.tsx      # Step-ordered visual
-│       │   └── ApprovalTable.tsx
-│       │
+│       │   ├── ApprovalQueueSummary.tsx
+│       │   ├── ApprovalStatusBadge.tsx
+│       │   ├── ApprovalStepTimeline.tsx
+│       │   ├── ApprovalTable.tsx
+│       │   └── index.ts
 │       ├── sequences/
-│       │   ├── index.ts
 │       │   ├── sequences.css
 │       │   ├── SequenceCard.tsx
 │       │   ├── SequenceCreateForm.tsx
@@ -177,13 +179,12 @@ frontend/src/
 │       │   ├── SequenceEditForm.tsx
 │       │   ├── SequenceFilters.tsx
 │       │   ├── SequenceList.tsx
-│       │   ├── SequencePreview.tsx           # Shows peek result using current config
+│       │   ├── SequencePreview.tsx
 │       │   ├── SequenceResetDialog.tsx
-│       │   ├── SequenceToggleDialog.tsx      # Activate / deactivate
-│       │   └── SequenceTable.tsx
-│       │
+│       │   ├── SequenceTable.tsx
+│       │   ├── SequenceToggleDialog.tsx
+│       │   └── index.ts
 │       └── supplierReferences/
-│           ├── index.ts
 │           ├── supplierReferences.css
 │           ├── SupplierReferenceCard.tsx
 │           ├── SupplierReferenceCreateForm.tsx
@@ -192,23 +193,35 @@ frontend/src/
 │           ├── SupplierReferenceEditForm.tsx
 │           ├── SupplierReferenceFilters.tsx
 │           ├── SupplierReferenceList.tsx
-│           └── SupplierReferenceTable.tsx
+│           ├── SupplierReferenceTable.tsx
+│           └── index.ts
 │
 ├── pages/
-│   └── procurement/                          # "Smart" container pages
-│       ├── ApprovalsPage.tsx                 # Map to <Route path=".../approvals" />
-│       ├── ApprovalDetailPage.tsx            # Map to <Route path=".../approvals/:id" />
-│       ├── GoodsReceiptsPage.tsx             # Map to <Route path=".../receipts" />
-│       ├── GoodsReceiptDetailPage.tsx        # Map to <Route path=".../receipts/:id" />
-│       ├── ProcurementDashboardPage.tsx      # Map to <Route path="..." />
-│       ├── PurchaseOrdersPage.tsx            # Map to <Route path=".../orders" />
-│       ├── PurchaseOrderDetailPage.tsx       # Map to <Route path=".../orders/:id" />
-│       ├── PurchaseRequestsPage.tsx          # Map to <Route path=".../requests" />
-│       ├── PurchaseRequestDetailPage.tsx     # Map to <Route path=".../requests/:id" />
-│       ├── SequencesPage.tsx                 # Map to <Route path=".../sequences" />
-│       ├── SequenceDetailPage.tsx            # Map to <Route path=".../sequences/:id" />
-│       ├── SupplierReferencesPage.tsx        # Map to <Route path=".../supplier-references" />
-│       └── SupplierReferenceDetailPage.tsx   # Map to <Route path=".../supplier-references/:id" />
+│   └── procurement/
+│       ├── ApprovalDetailPage.tsx
+│       ├── ApprovalsPage.tsx
+│       ├── GoodsReceiptCreatePage.tsx
+│       ├── GoodsReceiptDetailPage.tsx
+│       ├── GoodsReceiptEditPage.tsx
+│       ├── GoodsReceiptsPage.tsx
+│       ├── ProcurementDashboardPage.tsx
+│       ├── PurchaseOrderCreatePage.tsx
+│       ├── PurchaseOrderDetailPage.tsx
+│       ├── PurchaseOrderEditPage.tsx
+│       ├── PurchaseOrdersPage.tsx
+│       ├── PurchaseRequestCreatePage.tsx
+│       ├── PurchaseRequestDetailPage.tsx
+│       ├── PurchaseRequestEditPage.tsx
+│       ├── PurchaseRequestsPage.tsx
+│       ├── SequenceCreatePage.tsx
+│       ├── SequenceDetailPage.tsx
+│       ├── SequenceEditPage.tsx
+│       ├── SequencesPage.tsx
+│       ├── SupplierReferenceCreatePage.tsx
+│       ├── SupplierReferenceDetailPage.tsx
+│       ├── SupplierReferenceEditPage.tsx
+│       ├── SupplierReferencesPage.tsx
+│       └── index.ts
 │
 └── routes/
-    └── procurement.routes.tsx                # Route definitions mapping paths to pages
+    └── procurement.routes.tsx

@@ -1,0 +1,11 @@
+.inv-reason-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.inv-reason-card .inv-card-header {
+    border-bottom: 1px solid var(--sf-border);
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+}

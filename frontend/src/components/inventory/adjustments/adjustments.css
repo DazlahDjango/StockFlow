@@ -1,0 +1,9 @@
+.inv-adjustment-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.inv-adjustment-card .inv-card-body {
+    flex: 1;
+}

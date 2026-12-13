@@ -1,0 +1,9 @@
+.inv-reservation-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.inv-reservation-card .inv-card-body {
+    flex: 1;
+}

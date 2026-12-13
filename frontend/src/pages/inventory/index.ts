@@ -1,0 +1,9 @@
+export { default as InventoryDashboardPage } from "./InventoryDashboardPage";
+export { default as ReasonsPage } from "./ReasonsPage";
+export { default as MovementsPage } from "./MovementsPage";
+export { default as BalancesPage } from "./BalancesPage";
+export { default as ReservationsPage } from "./ReservationsPage";
+export { default as TransfersPage } from "./TransfersPage";
+export { default as AdjustmentsPage } from "./AdjustmentsPage";
+export { default as CountsPage } from "./CountsPage";
+export { default as ReconciliationPage } from "./ReconciliationPage";

@@ -1,0 +1,31 @@
+export const INVENTORY_ROUTES = {
+    root: "inventory",
+    dashboard: "",
+    reasons: "reasons",
+    movements: "movements",
+    balances: "balances",
+    reservations: "reservations",
+    transfers: "transfers",
+    adjustments: "adjustments",
+    counts: "counts",
+    reconciliation: "reconciliation",
+} as const;
+
+export const inventoryPaths = {
+    root: (slug: string) => `/t/${slug}/inventory`,
+    dashboard: (slug: string) => `/t/${slug}/inventory`,
+    reasons: (slug: string) => `/t/${slug}/inventory/reasons`,
+    movements: (slug: string) => `/t/${slug}/inventory/movements`,
+    movementDetail: (slug: string, id: string) => `/t/${slug}/inventory/movements/${id}`,
+    balances: (slug: string) => `/t/${slug}/inventory/balances`,
+    balanceDetail: (slug: string, id: string) => `/t/${slug}/inventory/balances/${id}`,
+    reservations: (slug: string) => `/t/${slug}/inventory/reservations`,
+    reservationDetail: (slug: string, id: string) => `/t/${slug}/inventory/reservations/${id}`,
+    transfers: (slug: string) => `/t/${slug}/inventory/transfers`,
+    transferDetail: (slug: string, id: string) => `/t/${slug}/inventory/transfers/${id}`,
+    adjustments: (slug: string) => `/t/${slug}/inventory/adjustments`,
+    adjustmentDetail: (slug: string, id: string) => `/t/${slug}/inventory/adjustments/${id}`,
+    counts: (slug: string) => `/t/${slug}/inventory/counts`,
+    countDetail: (slug: string, id: string) => `/t/${slug}/inventory/counts/${id}`,
+    reconciliation: (slug: string) => `/t/${slug}/inventory/reconciliation`,
+} as const;

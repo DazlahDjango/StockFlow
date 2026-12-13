@@ -1,0 +1,17 @@
+.inv-balance-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.inv-balance-card .inv-card-body {
+    flex: 1;
+}
+
+.inv-balance-card .inv-grid-3>div {
+    border-right: 1px solid var(--sf-border);
+}
+
+.inv-balance-card .inv-grid-3>div:last-child {
+    border-right: none;
+}
