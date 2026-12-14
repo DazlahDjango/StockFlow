@@ -1,0 +1,86 @@
+# apps/reporting/managers/__init__.py
+from apps.reporting.managers.base import (
+    ReportManager,
+    TenantScopedReportManager,
+    WarehouseScopedReportManager,
+)
+from apps.reporting.managers.snapshot import (
+    DailyMovementAggregateManager,
+    DailyMovementAggregateTenantManager,
+    DailyProcurementAggregateManager,
+    DailyProcurementAggregateTenantManager,
+    DailySalesAggregateManager,
+    DailySalesAggregateTenantManager,
+    DailyStockSnapshotManager,
+    DailyStockSnapshotTenantManager,
+    DailySupplierAggregateManager,
+    DailySupplierAggregateTenantManager,
+    DailyWarehouseAggregateManager,
+    DailyWarehouseAggregateTenantManager,
+)
+from apps.reporting.managers.aggregate import (
+    MovementAggregateManager,
+    MovementAggregateTenantManager,
+    ProcurementAggregateManager,
+    ProcurementAggregateTenantManager,
+    SalesAggregateManager,
+    SalesAggregateTenantManager,
+    StockAggregateManager,
+    StockAggregateTenantManager,
+    SupplierAggregateManager,
+    SupplierAggregateTenantManager,
+    WarehouseAggregateManager,
+    WarehouseAggregateTenantManager,
+)
+from apps.reporting.managers.export_job import (
+    ReportExportJobManager,
+    ReportExportJobTenantManager,
+)
+from apps.reporting.managers.saved_report import (
+    SavedReportDefinitionManager,
+    SavedReportDefinitionTenantManager,
+)
+from apps.reporting.managers.activity_feed import (
+    AuditActivityManager,
+    AuditActivityTenantManager,
+    RecentActivityManager,
+    RecentActivityTenantManager,
+)
+
+__all__ = [
+    "ReportManager",
+    "TenantScopedReportManager",
+    "WarehouseScopedReportManager",
+    "DailyStockSnapshotManager",
+    "DailyStockSnapshotTenantManager",
+    "DailyMovementAggregateManager",
+    "DailyMovementAggregateTenantManager",
+    "DailySalesAggregateManager",
+    "DailySalesAggregateTenantManager",
+    "DailyProcurementAggregateManager",
+    "DailyProcurementAggregateTenantManager",
+    "DailySupplierAggregateManager",
+    "DailySupplierAggregateTenantManager",
+    "DailyWarehouseAggregateManager",
+    "DailyWarehouseAggregateTenantManager",
+    "StockAggregateManager",
+    "StockAggregateTenantManager",
+    "MovementAggregateManager",
+    "MovementAggregateTenantManager",
+    "SalesAggregateManager",
+    "SalesAggregateTenantManager",
+    "ProcurementAggregateManager",
+    "ProcurementAggregateTenantManager",
+    "SupplierAggregateManager",
+    "SupplierAggregateTenantManager",
+    "WarehouseAggregateManager",
+    "WarehouseAggregateTenantManager",
+    "ReportExportJobManager",
+    "ReportExportJobTenantManager",
+    "SavedReportDefinitionManager",
+    "SavedReportDefinitionTenantManager",
+    "RecentActivityManager",
+    "RecentActivityTenantManager",
+    "AuditActivityManager",
+    "AuditActivityTenantManager",
+]

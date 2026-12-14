@@ -32,4 +32,6 @@ MIDDLEWARE = [
     "apps.inventory.middleware.WarehouseScopeMiddleware",
     "apps.procurement.middleware.procurement_context.ProcurementContextMiddleware",
     "apps.sales.middleware.SalesContextMiddleware",
+    "apps.reporting.middleware.report_scope.ReportScopeMiddleware",
+    "apps.reporting.middleware.report_timing.ReportTimingMiddleware",
 ]

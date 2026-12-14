@@ -16,6 +16,7 @@ class StockBalanceViewSet(InventoryReadOnlyViewSet):
     serializer_class = StockBalanceSerializer
     filterset_class = StockBalanceFilter
     pagination_class = InventoryPageNumberPagination
+    ordering = ("product_id", "warehouse_id", "pk")
     permission_classes = (IsAuthenticated,)
     required_inventory_permissions = frozenset({"inventory.stock_balance.view"})
 

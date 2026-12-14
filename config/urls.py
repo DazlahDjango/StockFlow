@@ -18,6 +18,7 @@ urlpatterns = [
     path("api/t/<slug:tenant_slug>/procurement/", include((tenant_procurement_urlpatterns, "procurement"), namespace="procurement")),
     path("api/t/<slug:tenant_slug>/sales/", include(("apps.sales.api.urls", "sales"), namespace="sales")),
     path("api/t/<slug:tenant_slug>/suppliers/", include((tenant_supplier_urlpatterns, "suppliers"), namespace="suppliers")),
+    path("api/t/<slug:tenant_slug>/reporting/", include(("apps.reporting.api.urls", "reporting"), namespace="reporting")),
     path("api/tenants/", include("apps.tenants.api.urls", namespace="tenants")),
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
     path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema"), name="docs"),

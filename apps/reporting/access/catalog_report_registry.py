@@ -1,0 +1,65 @@
+# apps/reporting/access/<app>_report_registry.py
+from apps.reporting.access.report_registry import ReportDefinition, ReportRegistry
+
+__all__ = ["CATALOG_REPORT_REGISTRY", "register_<app>_report_definitions"]
+
+CATALOG_REPORT_REGISTRY = {
+    # Catalog — Categories
+    "catalog.categories.list": ReportDefinition(key="catalog.categories.list", permission="catalog.categories.view", provider="apps.reporting.services.data.catalog:get_categories", warehouse_scope=False, label="Categories", category="catalog"),
+    "catalog.categories.by_status": ReportDefinition(key="catalog.categories.by_status", permission="catalog.categories.view", provider="apps.reporting.services.data.catalog:get_categories_by_status", warehouse_scope=False, label="Categories by status", category="catalog"),
+    "catalog.categories.roots": ReportDefinition(key="catalog.categories.roots", permission="catalog.categories.view", provider="apps.reporting.services.data.catalog:get_root_categories", warehouse_scope=False, label="Root categories", category="catalog"),
+    "catalog.categories.leaves": ReportDefinition(key="catalog.categories.leaves", permission="catalog.categories.view", provider="apps.reporting.services.data.catalog:get_leaf_categories", warehouse_scope=False, label="Leaf categories", category="catalog"),
+    "catalog.categories.depth_distribution": ReportDefinition(key="catalog.categories.depth_distribution", permission="catalog.categories.view", provider="apps.reporting.services.data.catalog:get_category_depth_distribution", warehouse_scope=False, label="Category depth distribution", category="catalog"),
+    "catalog.categories.empty": ReportDefinition(key="catalog.categories.empty", permission="catalog.categories.view", provider="apps.reporting.services.data.catalog:get_empty_categories", warehouse_scope=False, label="Empty categories", category="catalog"),
+    "catalog.categories.recent": ReportDefinition(key="catalog.categories.recent", permission="catalog.categories.view", provider="apps.reporting.services.data.catalog:get_recent_categories", warehouse_scope=False, label="Recent categories", category="catalog"),
+    "catalog.categories.summary": ReportDefinition(key="catalog.categories.summary", permission="catalog.categories.view", provider="apps.reporting.services.data.catalog:get_categories_summary", warehouse_scope=False, label="Categories summary", category="catalog"),
+    # Catalog — Units of measure
+    "catalog.uoms.list": ReportDefinition(key="catalog.uoms.list", permission="catalog.uoms.view", provider="apps.reporting.services.data.catalog:get_uoms", warehouse_scope=False, label="Units of measure", category="catalog"),
+    "catalog.uoms.by_type": ReportDefinition(key="catalog.uoms.by_type", permission="catalog.uoms.view", provider="apps.reporting.services.data.catalog:get_uoms_by_type", warehouse_scope=False, label="UoMs by type", category="catalog"),
+    "catalog.uoms.base": ReportDefinition(key="catalog.uoms.base", permission="catalog.uoms.view", provider="apps.reporting.services.data.catalog:get_base_uoms", warehouse_scope=False, label="Base UoMs", category="catalog"),
+    "catalog.uoms.default": ReportDefinition(key="catalog.uoms.default", permission="catalog.uoms.view", provider="apps.reporting.services.data.catalog:get_default_uoms", warehouse_scope=False, label="Default UoMs", category="catalog"),
+    "catalog.uoms.unused": ReportDefinition(key="catalog.uoms.unused", permission="catalog.uoms.view", provider="apps.reporting.services.data.catalog:get_unused_uoms", warehouse_scope=False, label="Unused UoMs", category="catalog"),
+    "catalog.uoms.summary": ReportDefinition(key="catalog.uoms.summary", permission="catalog.uoms.view", provider="apps.reporting.services.data.catalog:get_uoms_summary", warehouse_scope=False, label="UoMs summary", category="catalog"),
+    # Catalog — Products
+    "catalog.products.list": ReportDefinition(key="catalog.products.list", permission="catalog.products.view", provider="apps.reporting.services.data.catalog:get_products", warehouse_scope=False, label="Products", category="catalog"),
+    "catalog.products.by_status": ReportDefinition(key="catalog.products.by_status", permission="catalog.products.view", provider="apps.reporting.services.data.catalog:get_products_by_status", warehouse_scope=False, label="Products by status", category="catalog"),
+    "catalog.products.by_type": ReportDefinition(key="catalog.products.by_type", permission="catalog.products.view", provider="apps.reporting.services.data.catalog:get_products_by_type", warehouse_scope=False, label="Products by type", category="catalog"),
+    "catalog.products.by_lifecycle_stage": ReportDefinition(key="catalog.products.by_lifecycle_stage", permission="catalog.products.view", provider="apps.reporting.services.data.catalog:get_products_by_lifecycle_stage", warehouse_scope=False, label="Products by lifecycle stage", category="catalog"),
+    "catalog.products.stock_tracked": ReportDefinition(key="catalog.products.stock_tracked", permission="catalog.products.view", provider="apps.reporting.services.data.catalog:get_stock_tracked_products", warehouse_scope=False, label="Stock-tracked products", category="catalog"),
+    "catalog.products.purchasable": ReportDefinition(key="catalog.products.purchasable", permission="catalog.products.view", provider="apps.reporting.services.data.catalog:get_purchasable_products", warehouse_scope=False, label="Purchasable products", category="catalog"),
+    "catalog.products.sellable": ReportDefinition(key="catalog.products.sellable", permission="catalog.products.view", provider="apps.reporting.services.data.catalog:get_sellable_products", warehouse_scope=False, label="Sellable products", category="catalog"),
+    "catalog.products.missing_sku": ReportDefinition(key="catalog.products.missing_sku", permission="catalog.products.view", provider="apps.reporting.services.data.catalog:get_products_missing_sku", warehouse_scope=False, label="Products missing SKU", category="catalog"),
+    "catalog.products.missing_category": ReportDefinition(key="catalog.products.missing_category", permission="catalog.products.view", provider="apps.reporting.services.data.catalog:get_products_missing_category", warehouse_scope=False, label="Products missing category", category="catalog"),
+    "catalog.products.without_images": ReportDefinition(key="catalog.products.without_images", permission="catalog.products.view", provider="apps.reporting.services.data.catalog:get_products_without_images", warehouse_scope=False, label="Products without images", category="catalog"),
+    "catalog.products.without_variants": ReportDefinition(key="catalog.products.without_variants", permission="catalog.products.view", provider="apps.reporting.services.data.catalog:get_products_without_variants", warehouse_scope=False, label="Products without variants", category="catalog"),
+    "catalog.products.by_category": ReportDefinition(key="catalog.products.by_category", permission="catalog.products.view", provider="apps.reporting.services.data.catalog:get_products_by_category", warehouse_scope=False, label="Products by category", category="catalog"),
+    "catalog.products.recent": ReportDefinition(key="catalog.products.recent", permission="catalog.products.view", provider="apps.reporting.services.data.catalog:get_recent_products", warehouse_scope=False, label="Recent products", category="catalog"),
+    "catalog.products.summary": ReportDefinition(key="catalog.products.summary", permission="catalog.products.view", provider="apps.reporting.services.data.catalog:get_products_summary", warehouse_scope=False, label="Products summary", category="catalog"),
+    # Catalog — Attributes
+    "catalog.attributes.list": ReportDefinition(key="catalog.attributes.list", permission="catalog.attributes.view", provider="apps.reporting.services.data.catalog:get_attributes", warehouse_scope=False, label="Attributes", category="catalog"),
+    "catalog.attributes.by_scope": ReportDefinition(key="catalog.attributes.by_scope", permission="catalog.attributes.view", provider="apps.reporting.services.data.catalog:get_attributes_by_scope", warehouse_scope=False, label="Attributes by scope", category="catalog"),
+    "catalog.attributes.by_value_type": ReportDefinition(key="catalog.attributes.by_value_type", permission="catalog.attributes.view", provider="apps.reporting.services.data.catalog:get_attributes_by_value_type", warehouse_scope=False, label="Attributes by value type", category="catalog"),
+    "catalog.attributes.required": ReportDefinition(key="catalog.attributes.required", permission="catalog.attributes.view", provider="apps.reporting.services.data.catalog:get_required_attributes", warehouse_scope=False, label="Required attributes", category="catalog"),
+    "catalog.attributes.filterable": ReportDefinition(key="catalog.attributes.filterable", permission="catalog.attributes.view", provider="apps.reporting.services.data.catalog:get_filterable_attributes", warehouse_scope=False, label="Filterable attributes", category="catalog"),
+    "catalog.attributes.unused": ReportDefinition(key="catalog.attributes.unused", permission="catalog.attributes.view", provider="apps.reporting.services.data.catalog:get_unused_attributes", warehouse_scope=False, label="Unused attributes", category="catalog"),
+    "catalog.attributes.summary": ReportDefinition(key="catalog.attributes.summary", permission="catalog.attributes.view", provider="apps.reporting.services.data.catalog:get_attributes_summary", warehouse_scope=False, label="Attributes summary", category="catalog"),
+    # Catalog — Variants
+    "catalog.variants.list": ReportDefinition(key="catalog.variants.list", permission="catalog.variants.view", provider="apps.reporting.services.data.catalog:get_variants", warehouse_scope=False, label="Variants", category="catalog"),
+    "catalog.variants.by_status": ReportDefinition(key="catalog.variants.by_status", permission="catalog.variants.view", provider="apps.reporting.services.data.catalog:get_variants_by_status", warehouse_scope=False, label="Variants by status", category="catalog"),
+    "catalog.variants.by_product": ReportDefinition(key="catalog.variants.by_product", permission="catalog.variants.view", provider="apps.reporting.services.data.catalog:get_variants_by_product", warehouse_scope=False, label="Variants by product", category="catalog"),
+    "catalog.variants.default": ReportDefinition(key="catalog.variants.default", permission="catalog.variants.view", provider="apps.reporting.services.data.catalog:get_default_variants", warehouse_scope=False, label="Default variants", category="catalog"),
+    "catalog.variants.stock_tracked": ReportDefinition(key="catalog.variants.stock_tracked", permission="catalog.variants.view", provider="apps.reporting.services.data.catalog:get_stock_tracked_variants", warehouse_scope=False, label="Stock-tracked variants", category="catalog"),
+    "catalog.variants.without_sku": ReportDefinition(key="catalog.variants.without_sku", permission="catalog.variants.view", provider="apps.reporting.services.data.catalog:get_variants_without_sku", warehouse_scope=False, label="Variants without SKU", category="catalog"),
+    "catalog.variants.recent": ReportDefinition(key="catalog.variants.recent", permission="catalog.variants.view", provider="apps.reporting.services.data.catalog:get_recent_variants", warehouse_scope=False, label="Recent variants", category="catalog"),
+    "catalog.variants.summary": ReportDefinition(key="catalog.variants.summary", permission="catalog.variants.view", provider="apps.reporting.services.data.catalog:get_variants_summary", warehouse_scope=False, label="Variants summary", category="catalog"),
+    # Catalog — Images
+    "catalog.images.list": ReportDefinition(key="catalog.images.list", permission="catalog.images.view", provider="apps.reporting.services.data.catalog:get_images", warehouse_scope=False, label="Images", category="catalog"),
+    "catalog.images.by_role": ReportDefinition(key="catalog.images.by_role", permission="catalog.images.view", provider="apps.reporting.services.data.catalog:get_images_by_role", warehouse_scope=False, label="Images by role", category="catalog"),
+    "catalog.images.primary": ReportDefinition(key="catalog.images.primary", permission="catalog.images.view", provider="apps.reporting.services.data.catalog:get_primary_images", warehouse_scope=False, label="Primary images", category="catalog"),
+    "catalog.images.gallery": ReportDefinition(key="catalog.images.gallery", permission="catalog.images.view", provider="apps.reporting.services.data.catalog:get_gallery_images", warehouse_scope=False, label="Gallery images", category="catalog"),
+    "catalog.images.summary": ReportDefinition(key="catalog.images.summary", permission="catalog.images.view", provider="apps.reporting.services.data.catalog:get_images_summary", warehouse_scope=False, label="Images summary", category="catalog"),
+}
+
+def register_catalog_report_definitions() -> None:
+    for definition in CATALOG_REPORT_REGISTRY.values():
+        ReportRegistry.register(definition)

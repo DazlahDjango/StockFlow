@@ -1,0 +1,460 @@
+apps/reporting/
+│   admin.py
+│   apps.py
+│   celery.py
+│   constants.py
+│   exceptions.py
+│   signals.py
+│   urls.py
+│   utils.py
+│   validators.py
+│   views.py
+│   __init__.py
+│
+├───access
+│       report_scope.py          # ReportScope dataclass/context: tenant + warehouse_ids + date range + tz (fail-closed)
+│       assertions.py            # assert_report_scope(), assert_tenant_context(), warehouse-scope assertions
+│       permissions.py           # reporting-specific permission checks (view/export per report key)
+│       registry.py              # report key -> permission + scope requirements registry
+│       policies.py              # report visibility policy per role/plan
+│       __init__.py
+│
+├───api
+│       exceptions.py
+│       pagination.py            # deterministic pagination (ordered querysets) — addresses UnorderedObjectListWarning
+│       throttles.py             # report/export rate throttles
+│       urls.py
+│       __init__.py
+│
+│   ├───filters
+│   │       base.py              # common report filter base (date range, warehouse, category, status)
+│   │       date_range.py
+│   │       warehouse.py
+│   │       product.py
+│   │       category.py
+│   │       supplier.py
+│   │       procurement.py
+│   │       sales.py
+│   │       activity.py
+│   │       export.py
+│   │       __init__.py
+│   │
+│   ├───permissions
+│   │       base.py
+│   │       tenant.py
+│   │       warehouse_scope.py   # second isolation axis (matches warehouse middleware/scope)
+│   │       report_key.py        # permission per report key
+│   │       export.py
+│   │       __init__.py
+│   │
+│   ├───serializers
+│   │       dashboard.py         # composite dashboard response
+│   │       kpi.py
+│   │       inventory_overview.py
+│   │       stock_by_location.py
+│   │       stock_by_category.py
+│   │       low_stock.py
+│   │       top_moving.py
+│   │       purchase_order_summary.py
+│   │       stock_summary.py
+│   │       recent_activity.py
+│   │       movement_history.py
+│   │       sales_summary.py
+│   │       supplier_summary.py
+│   │       warehouse_utilization.py
+│   │       export.py
+│   │       saved_report.py
+│   │       __init__.py
+│   │
+│   └───views
+│           dashboard.py         # composite endpoint (one scope resolution, one round trip)
+│           kpi.py
+│           inventory_overview.py
+│           stock_by_location.py
+│           stock_by_category.py
+│           low_stock.py
+│           top_moving.py
+│           purchase_order_summary.py
+│           stock_summary.py
+│           recent_activity.py
+│           movement_history.py
+│           sales_summary.py
+│           supplier_summary.py
+│           warehouse_utilization.py
+│           export.py            # create export job, poll status, download
+│           saved_report.py
+│           __init__.py
+│
+├───management
+│       utils.py
+│       __init__.py
+│   └───commands
+│           rebuild_daily_snapshots.py
+│           backfill_reporting_data.py
+│           verify_snapshot_reconciliation.py
+│           prune_report_exports.py
+│           __init__.py
+│
+
+├───managers
+│       base.py
+│       snapshot.py              # DailyStockSnapshot manager (tenant-scoped, fail-closed)
+│       aggregate.py
+│       export_job.py
+│       saved_report.py
+│       activity_feed.py
+│       __init__.py
+│
+├───middleware
+│       report_scope.py          # resolve ReportScope (tenant + warehouse scope + tz) into request
+│       report_timing.py         # optional: capture report query timing/metrics
+│       __init__.py
+│
+├───migrations
+│       0001_initial.py
+│       __init__.py
+│
+├───models
+│       snapshot.py              # DailyStockSnapshot, DailyMovementAggregate (reporting-owned read models)
+│       aggregate.py             # DailySalesAggregate, DailyProcurementAggregate, DailySupplierAggregate
+│       activity_feed.py         # ActivityFeedEntry (cross-app recent activity projection)
+│       export_job.py            # ReportExportJob (async export state: pending/running/done/failed)
+│       saved_report.py          # SavedReportDefinition (optional: saved filter presets)
+│       report_run.py            # ReportRun / report execution record (optional audit of report access)
+│       __init__.py
+│
+├───querysets
+│       base.py                  # TenantScoped + WarehouseScoped fail-closed queryset base
+│       snapshot.py
+│       aggregate.py
+│       activity_feed.py
+│       export_job.py
+│       saved_report.py
+│       __init__.py
+│
+├───services
+│       __init__.py
+│
+│   ├───audit
+│   │       report_access_audit.py   # who viewed/exported which report (tenant-scoped)
+│   │       __init__.py
+│   │
+│   ├───snapshot
+│   │       daily_stock_snapshot.py      # build/upsert (tenant, warehouse, product, date) bucket
+│   │       daily_movement_aggregate.py  # opening/in/out/closing per day
+│   │       daily_sales_aggregate.py
+│   │       daily_procurement_aggregate.py
+│   │       daily_supplier_aggregate.py
+│   │       snapshot_reconciliation.py    # reconcile snapshot vs ledger (mirrors inventory reconciliation)
+│   │       __init__.py
+│   │
+│   ├───dashboard
+│   │       kpi_service.py
+│   │       inventory_overview_service.py
+│   │       stock_by_location_service.py
+│   │       stock_by_category_service.py
+│   │       low_stock_service.py
+│   │       top_moving_service.py
+│   │       purchase_order_summary_service.py
+│   │       stock_summary_service.py
+│   │       recent_activity_service.py
+│   │       warehouse_utilization_service.py
+│   │       dashboard_composite_service.py   # orchestrates all panels under one ReportScope
+│   │       __init__.py
+│   │
+│   ├───detail
+│   │       movement_history_service.py
+│   │       sales_summary_service.py
+│   │       supplier_summary_service.py
+│   │       __init__.py
+│   │
+│   ├───export
+│   │       export_job_service.py        # create/track/cancel export jobs (tenant-scoped)
+│   │       export_renderers.py          # CSV / XLSX / PDF renderers
+│   │       export_dispatch.py           # enqueue Celery task; pass tenant id from trusted data
+│   │       __init__.py
+│   │
+│   ├───saved_report
+│   │       saved_report_service.py
+│   │       __init__.py
+│   │
+│   ├───activity
+│   │       activity_feed_service.py     # build/query cross-app recent activity projection
+│   │       __init__.py
+│   │
+│   └───data                        # <── source-app data providers (stubs now; each app fills its __init__.py)
+│       ├───accounts
+│       │       __init__.py          # accounts supplies: users, actors, audit events, sessions/activity
+│       ├───tenants
+│       │       __init__.py          # tenants supplies: tenant, membership, settings (currency/tz), quota
+│       ├───catalog
+│       │       __init__.py          # catalog supplies: product, variant, category, UoM, attributes, SKU registry
+│       ├───warehouse
+│       │       __init__.py          # warehouse supplies: warehouse, location hierarchy, capacity, assignment, settings
+│       ├───suppliers
+│       │       __init__.py          # suppliers supplies: supplier, category, contact, document, quota, audit events
+│       ├───procurement
+│       │       __init__.py          # procurement supplies: PR, PO, approvals, goods receipts, outstanding qty, sequences
+│       ├───inventory
+│       │       __init__.py          # inventory supplies: StockMovement ledger, StockBalance, reasons, reservations, transfers, counts, adjustments
+│       ├───sales
+│       │       __init__.py          # sales supplies: customers, orders/lines, approvals, confirmations, cancellations, reservations, fulfilment, dispatch, returns
+│       └───reporting
+│               __init__.py          # reporting's own read-model hooks (snapshots/aggregates), self-registration
+│
+├───tasks
+│       base.py
+│       __init__.py
+│   ├───snapshots
+│   │       rollup_daily_stock.py        # Celery beat: roll up day buckets per tenant/warehouse
+│   │       rollup_daily_movements.py
+│   │       rollup_daily_sales.py
+│   │       rollup_daily_procurement.py
+│   │       rollup_daily_suppliers.py
+│   │       rollup_reconciliation.py     # verify snapshots vs ledger; alert on drift
+│   │       __init__.py
+│   ├───exports
+│   │       generate_report_export.py    # async export job; carries explicit tenant id, re-validates scope
+│   │       cleanup_expired_exports.py
+│   │       __init__.py
+│   ├───activity
+│   │       build_activity_feed.py       # fold per-app audit events into ActivityFeedEntry
+│   │       __init__.py
+│   └───maintenance
+│           prune_old_snapshots.py
+│           refresh_materialized_views.py
+│           __init__.py
+│
+└───tests
+        │   conftest.py
+        │   test_smoke.py
+        │   __init__.py
+        │
+        ├───api
+        │       conftest.py
+        │       test_500_guards.py
+        │       test_dashboard_views.py
+        │       test_detail_views.py
+        │       test_exception_envelope.py
+        │       test_execution_views.py
+        │       test_export_views.py
+        │       test_panel_views.py
+        │       test_permissions.py
+        │       test_saved_report_views.py
+        │       test_throttles_api.py
+        │       __init__.py
+        │
+        ├───concurrency
+        │       test_activity_feed_unique_race.py
+        │       test_export_job_idempotency_race.py
+        │       test_export_state_transition_race.py
+        │       test_saved_report_set_default_race.py
+        │       test_snapshot_upsert_race.py
+        │       __init__.py
+        │
+        ├───data
+        │       conftest.py
+        │       test_accounts_provider.py
+        │       test_catalog_provider.py
+        │       test_inventory_provider.py
+        │       test_procurement_provider.py
+        │       test_reporting_provider.py
+        │       test_sales_provider.py
+        │       test_suppliers_provider.py
+        │       test_tenants_provider.py
+        │       test_warehouse_provider.py
+        │       __init__.py
+        │
+        ├───factories
+        │       models.py
+        │       providers.py
+        │       scope.py
+        │       tenancy.py
+        │       __init__.py
+        │
+        ├───integration
+        │       conftest.py
+        │       test_accounts_mfa_to_reporting.py
+        │       test_end_to_end_dashboard.py
+        │       test_inventory_to_reporting.py
+        │       test_procurement_to_reporting.py
+        │       test_sales_to_reporting.py
+        │       test_snapshot_roundtrip.py
+        │       test_suppliers_to_reporting.py
+        │       test_warehouse_to_reporting.py
+        │       __init__.py
+        │
+        ├───isolation
+        │       test_activity_feed_isolation.py
+        │       test_export_isolation.py
+        │       test_ignored_tenant_headers.py
+        │       test_scope_fail_closed.py
+        │       test_snapshot_isolation.py
+        │       test_tenant_isolation.py
+        │       test_url_manipulation.py
+        │       test_warehouse_scope_isolation.py
+        │       __init__.py
+        │
+        ├───services
+        │   │   conftest.py
+        │   │   __init__.py
+        │   │
+        │   ├───activity
+        │   │       test_activity_feed_service.py
+        │   │       test_activity_ingest.py
+        │   │
+        │   ├───audit
+        │   │       test_reporting_audit.py
+        │   │
+        │   ├───dashboard
+        │   │       test_dashboard_composite_service.py
+        │   │       test_inventory_overview_service.py
+        │   │       test_kpi_service.py
+        │   │       test_low_stock_service.py
+        │   │       test_purchase_order_summary_service.py
+        │   │       test_recent_activity_service.py
+        │   │       test_stock_by_category_service.py
+        │   │       test_stock_by_location_service.py
+        │   │       test_stock_summary_service.py
+        │   │       test_top_moving_service.py
+        │   │       test_warehouse_utilization_service.py
+        │   │
+        │   ├───detail
+        │   │       test_inventory_overview_service.py
+        │   │       test_movement_history_service.py
+        │   │       test_procurement_overview_service.py
+        │   │       test_sales_summary_service.py
+        │   │       test_supplier_summary_service.py
+        │   │
+        │   ├───execution
+        │   │       test_report_executor.py
+        │   │
+        │   ├───export
+        │   │       test_export_dispatch.py
+        │   │       test_export_job_service.py
+        │   │       test_export_renderers.py
+        │   │
+        │   ├───report_run
+        │   │       test_report_run_service.py
+        │   │
+        │   ├───saved_report
+        │   │       test_saved_report_service.py
+        │   │
+        │   └───snapshot
+        │           test_daily_movement_aggregate.py
+        │           test_daily_procurement_aggregate.py
+        │           test_daily_sales_aggregate.py
+        │           test_daily_stock_snapshot.py
+        │           test_daily_supplier_aggregate.py
+        │           test_daily_warehouse_aggregate.py
+        │           test_snapshot_reconciliation.py
+        │
+        ├───tasks
+        │       conftest.py
+        │       test_build_activity_feed.py
+        │       test_cleanup_expired_exports.py
+        │       test_fanout_tasks.py
+        │       test_generate_report_export.py
+        │       test_prune_old_snapshots.py
+        │       test_rollup_daily_movements.py
+        │       test_rollup_daily_procurement.py
+        │       test_rollup_daily_sales.py
+        │       test_rollup_daily_stock.py
+        │       test_rollup_daily_suppliers.py
+        │       test_rollup_daily_warehouse.py
+        │       test_rollup_reconciliation.py
+        │       __init__.py
+        │
+        └───unit
+                test_guard.py
+                test_pagination.py
+                test_registry.py
+                test_report_definition.py
+                test_report_scope.py
+                test_resolver.py
+                test_throttles.py
+                test_utils.py
+                test_validators.py
+                __init__.py
+
+
+apps/reporting/services/
+│   __init__.py                         # re-exports only (no logic)
+│   _context.py                         # resolve_actor/tenant/scope context helpers (stand-alone)
+│
+├── audit/
+│   ├── __init__.py
+│   └── reporting_audit.py              # ReportingAudit (exists already — no change)
+│
+├── access/
+│   ├── __init__.py
+│   ├── guard.py                        # assert/require guard helpers wrapping ReportingAssertions + policy registry
+│   └── resolver.py                     # resolve_report_definition + resolve_provider (thin wrapper over registry)
+│
+├── snapshot/
+│   ├── __init__.py
+│   ├── daily_stock_snapshot.py         # build/upsert/reconcile daily stock snapshot buckets
+│   ├── daily_movement_aggregate.py     # build/upsert daily movement buckets
+│   ├── daily_sales_aggregate.py        # build/upsert daily sales buckets
+│   ├── daily_procurement_aggregate.py  # build/upsert daily procurement buckets
+│   ├── daily_supplier_aggregate.py     # build/upsert daily supplier buckets
+│   ├── daily_warehouse_aggregate.py    # build/upsert daily warehouse buckets
+│   └── snapshot_reconciliation.py      # reconcile snapshot ↔ ledger; drift report
+│
+├── activity/
+│   ├── __init__.py
+│   ├── activity_feed_service.py        # build/query ActivityFeedEntry projection
+│   └── activity_ingest.py              # per-source ingestion (accounts/sales/inventory/...) — one function per source
+│
+├── dashboard/
+│   ├── __init__.py
+│   ├── kpi_service.py
+│   ├── inventory_overview_service.py
+│   ├── stock_by_location_service.py
+│   ├── stock_by_category_service.py
+│   ├── low_stock_service.py
+│   ├── top_moving_service.py
+│   ├── purchase_order_summary_service.py
+│   ├── stock_summary_service.py
+│   ├── recent_activity_service.py
+│   ├── warehouse_utilization_service.py
+│   └── dashboard_composite_service.py  # the chain: calls every panel service under one scope
+│
+├── detail/
+│   ├── __init__.py
+│   ├── movement_history_service.py
+│   ├── sales_summary_service.py
+│   ├── supplier_summary_service.py
+│   ├── procurement_overview_service.py
+│   └── inventory_overview_service.py   # detail-version (different shape from dashboard panel)
+│
+├── export/
+│   ├── __init__.py
+│   ├── export_job_service.py           # create / list / cancel / delete / mark states
+│   ├── export_renderers.py             # CSV / XLSX / PDF renderers (pure functions)
+│   └── export_dispatch.py              # enqueue Celery task with trusted tenant id
+│
+├── saved_report/
+│   ├── __init__.py
+│   └── saved_report_service.py         # CRUD + share + run
+│
+├── report_run/
+│   ├── __init__.py
+│   └── report_run_service.py           # record every report execution (duration, rows, success)
+│
+├── execution/
+│   ├── __init__.py
+│   └── report_executor.py              # run_report(key, scope, params) — the single entry point for any report
+│
+└── data/
+    ├── __init__.py
+    ├── _common.py
+    ├── accounts.py
+    ├── tenants.py
+    ├── catalog.py
+    ├── warehouse.py
+    ├── suppliers.py
+    ├── procurement.py
+    ├── inventory.py
+    ├── sales.py
+    └── reporting.py

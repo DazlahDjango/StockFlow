@@ -17,6 +17,7 @@ class StockMovementReasonViewSet(ListModelMixin, RetrieveModelMixin, InventoryBa
     serializer_class = StockMovementReasonSerializer
     filterset_class = StockMovementReasonFilter
     pagination_class = InventoryPageNumberPagination
+    ordering = ("code", "pk")
     permission_classes = (IsAuthenticated,)
     required_inventory_permissions = frozenset({"inventory.reason.view"})
 
