@@ -1,6 +1,6 @@
 # apps/reporting/api/views/inventory_overview.py
 from rest_framework.response import Response
-from rest_framework.views import APIView
+from apps.reporting.api.views.base import ReportingAPIView
 
 from apps.reporting.api.permissions import IsReportingAuthenticated, ReportingDashboardPermission
 from apps.reporting.api.serializers.inventory_overview import InventoryOverviewSerializer
@@ -10,7 +10,7 @@ from apps.reporting.services.dashboard import inventory_overview_service
 __all__ = ["InventoryOverviewView"]
 
 
-class InventoryOverviewView(APIView):
+class InventoryOverviewView(ReportingAPIView):
     permission_classes = [IsReportingAuthenticated, ReportingDashboardPermission]
     throttle_classes = [ReportingPanelThrottle]
 

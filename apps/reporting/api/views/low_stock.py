@@ -1,6 +1,6 @@
 # apps/reporting/api/views/low_stock.py
 from rest_framework.response import Response
-from rest_framework.views import APIView
+from apps.reporting.api.views.base import ReportingAPIView
 
 from apps.reporting.api.permissions import IsReportingAuthenticated, ReportingDashboardPermission
 from apps.reporting.api.serializers.low_stock import LowStockSerializer
@@ -10,7 +10,7 @@ from apps.reporting.services.dashboard import low_stock_service
 __all__ = ["LowStockView"]
 
 
-class LowStockView(APIView):
+class LowStockView(ReportingAPIView):
     permission_classes = [IsReportingAuthenticated, ReportingDashboardPermission]
     throttle_classes = [ReportingPanelThrottle]
 

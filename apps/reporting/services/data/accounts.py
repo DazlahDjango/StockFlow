@@ -80,7 +80,8 @@ def _login_attempt_qs(scope):
     tenant = tenant_or_none(scope)
     if tenant is None:
         return LoginAttempt.objects.none()
-    return LoginAttempt.objects.filter(tenant=tenant).alive()
+    user_ids = _user_qs(scope).values_list("id", flat=True)
+    return LoginAttempt.objects.filter(user_id__in=user_ids).alive()
 
 
 def _mfa_device_qs(scope):

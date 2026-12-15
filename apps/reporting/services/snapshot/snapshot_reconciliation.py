@@ -22,9 +22,10 @@ def _ledger_totals(scope):
     return totals
 
 
-def reconcile_for_date(scope, snapshot_date, *, actor=None, tolerance=0):
+def reconcile_for_date(scope, snapshot_date, *, actor=None, tolerance=0, system: bool = False):
     ReportingGuard.assert_scope(scope)
-    ReportingGuard.assert_actor_can_view(actor or current_actor(), scope)
+    if not system:
+        ReportingGuard.assert_actor_can_view(actor or current_actor(), scope)
     ledger = _ledger_totals(scope)
     snapshots = DailyStockSnapshot.objects.for_scope(scope).for_snapshot_date(snapshot_date).ordered_for_read()
     reconciled = 0
@@ -64,14 +65,14 @@ def reconcile_for_date(scope, snapshot_date, *, actor=None, tolerance=0):
     return {"snapshot_date": snapshot_date.isoformat(), "reconciled": reconciled, "drifted": drifted, "drift_rows": drift_rows}
 
 
-def reconcile_range(scope, start_date, end_date, *, actor=None, tolerance=0):
+def reconcile_range(scope, start_date, end_date, *, actor=None, tolerance=0, system: bool = False):
     ReportingGuard.assert_scope(scope)
     if end_date < start_date:
         raise ValueError("end_date must not be before start_date.")
     results = []
     cursor = start_date
     while cursor <= end_date:
-        results.append(reconcile_for_date(scope, cursor, actor=actor, tolerance=tolerance))
+        results.append(reconcile_for_date(scope, cursor, actor=actor, tolerance=tolerance, system=system))
         cursor += timedelta(days=1)
     return {
         "start_date": start_date.isoformat(),
@@ -95,9 +96,10 @@ def drift_report(scope, *, days=30):
     }
 
 
-def mark_reconciled(scope, snapshot_date, *, actor=None):
+def mark_reconciled(scope, snapshot_date, *, actor=None, system: bool = False):
     ReportingGuard.assert_scope(scope)
-    ReportingGuard.assert_actor_can_view(actor or current_actor(), scope)
+    if not system:
+        ReportingGuard.assert_actor_can_view(actor or current_actor(), scope)
     updated = DailyStockSnapshot.objects.for_scope(scope).for_snapshot_date(snapshot_date).update(
         is_reconciled=True,
         reconciled_at=timezone.now(),

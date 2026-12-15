@@ -1,7 +1,8 @@
 # apps/reporting/services/data/procurement.py
 from datetime import timedelta
+from decimal import Decimal
 
-from django.db.models import Count, F, Q, Sum
+from django.db.models import Count, DecimalField, F, Q, Sum
 from django.db.models.functions import Coalesce, TruncDay, TruncHour
 from django.utils import timezone
 
@@ -105,6 +106,18 @@ def _order_qs(scope):
             return qs.none()
         qs = qs.filter(destination_warehouse_id__in=ids)
     return qs
+
+
+def _decimal_sum(expression):
+    return Coalesce(
+        Sum(expression),
+        Decimal("0"),
+        output_field=DecimalField(max_digits=20, decimal_places=4),
+    )
+
+
+def _order_line_total_value():
+    return _decimal_sum("lines__line_total")
 
 
 def _order_line_qs(scope):
@@ -370,7 +383,7 @@ def get_purchase_orders_summary(scope, *, days=30):
         created_last_period=Count("id", filter=Q(created_at__gte=start, created_at__lte=end)),
     )
     result = {k: (v or 0) for k, v in agg.items()}
-    totals = qs.aggregate(total_value=Coalesce(Sum("lines__line_total"), 0))
+    totals = qs.aggregate(total_value=_order_line_total_value())
     result["total_value"] = str(totals["total_value"] or 0)
     return result
 
@@ -378,19 +391,19 @@ def get_purchase_orders_summary(scope, *, days=30):
 def get_purchase_orders_value_by_currency(scope, *, days=30):
     start, end = date_bounds(scope, days=days)
     qs = _order_qs(scope).filter(created_at__gte=start, created_at__lte=end)
-    return list(qs.values("currency").annotate(orders=Count("id", distinct=True), total_value=Coalesce(Sum("lines__line_total"), 0)).order_by("-total_value"))
+    return list(qs.values("currency").annotate(orders=Count("id", distinct=True), total_value=_order_line_total_value()).order_by("-total_value"))
 
 
 def get_purchase_orders_value_by_supplier(scope, *, days=30, limit=10):
     start, end = date_bounds(scope, days=days)
     qs = _order_qs(scope).filter(created_at__gte=start, created_at__lte=end)
-    return list(qs.values("supplier_id", "supplier__name").annotate(orders=Count("id", distinct=True), total_value=Coalesce(Sum("lines__line_total"), 0)).order_by("-total_value")[:limit])
+    return list(qs.values("supplier_id", "supplier__name").annotate(orders=Count("id", distinct=True), total_value=_order_line_total_value()).order_by("-total_value")[:limit])
 
 
 def get_purchase_orders_value_by_status(scope, *, days=30):
     start, end = date_bounds(scope, days=days)
     qs = _order_qs(scope).filter(created_at__gte=start, created_at__lte=end)
-    return list(qs.values("status").annotate(orders=Count("id", distinct=True), total_value=Coalesce(Sum("lines__line_total"), 0)).order_by("status"))
+    return list(qs.values("status").annotate(orders=Count("id", distinct=True), total_value=_order_line_total_value()).order_by("status"))
 
 
 def _lead_time_rows(qs):
@@ -439,7 +452,7 @@ def get_purchase_order_lines(scope, *, order_id=None, product_id=None):
 
 
 def get_purchase_order_lines_by_product(scope):
-    return list(_order_line_qs(scope).values("product_sku", "product_name").annotate(lines=Count("id"), total_quantity=Sum("quantity"), total_received=Sum("received_quantity"), total_value=Coalesce(Sum("line_total"), 0)).order_by("-total_quantity"))
+    return list(_order_line_qs(scope).values("product_sku", "product_name").annotate(lines=Count("id"), total_quantity=Sum("quantity"), total_received=Sum("received_quantity"), total_value=_decimal_sum("line_total")).order_by("-total_quantity"))
 
 
 def get_purchase_order_lines_outstanding(scope):
@@ -457,11 +470,11 @@ def get_purchase_order_lines_partially_received(scope):
 def get_top_ordered_products(scope, *, limit=10, days=30):
     start, end = date_bounds(scope, days=days)
     qs = _order_line_qs(scope).filter(purchase_order__created_at__gte=start, purchase_order__created_at__lte=end)
-    return list(qs.values("product_sku", "product_name").annotate(lines=Count("id"), total_quantity=Sum("quantity"), total_value=Coalesce(Sum("line_total"), 0), orders=Count("purchase_order_id", distinct=True)).order_by("-total_quantity")[:limit])
+    return list(qs.values("product_sku", "product_name").annotate(lines=Count("id"), total_quantity=Sum("quantity"), total_value=_decimal_sum("line_total"), orders=Count("purchase_order_id", distinct=True)).order_by("-total_quantity")[:limit])
 
 
 def get_outstanding_quantity_by_product(scope):
-    return list(_order_line_qs(scope).filter(received_quantity__lt=F("quantity")).values("product_sku", "product_name").annotate(lines=Count("id"), total_outstanding=Coalesce(Sum(F("quantity") - F("received_quantity")), 0)).order_by("-total_outstanding"))
+    return list(_order_line_qs(scope).filter(received_quantity__lt=F("quantity")).values("product_sku", "product_name").annotate(lines=Count("id"), total_outstanding=_decimal_sum(F("quantity") - F("received_quantity"))).order_by("-total_outstanding"))
 
 
 def get_goods_receipts(scope, *, status=None, order_id=None, supplier=None, search=None):
@@ -532,7 +545,7 @@ def get_goods_receipts_summary(scope, *, days=30):
         posted_last_period=Count("id", filter=Q(status="posted", posted_at__gte=start, posted_at__lte=end)),
     )
     result = {k: (v or 0) for k, v in agg.items()}
-    totals = qs.aggregate(total_quantity=Coalesce(Sum("lines__quantity"), 0))
+    totals = qs.aggregate(total_quantity=_decimal_sum("lines__quantity"))
     result["total_quantity"] = str(totals["total_quantity"] or 0)
     return result
 
@@ -933,7 +946,7 @@ def get_goods_receipts_trend(scope, *, days=30, bucket="day"):
 def get_purchase_orders_value_trend(scope, *, days=30, bucket="day"):
     start, end = date_bounds(scope, days=days)
     qs = _order_line_qs(scope).filter(purchase_order__created_at__gte=start, purchase_order__created_at__lte=end)
-    return list(qs.annotate(bucket=_trunc(bucket)("purchase_order__created_at")).values("bucket").annotate(total_value=Coalesce(Sum("line_total"), 0)).order_by("bucket"))
+    return list(qs.annotate(bucket=_trunc(bucket)("purchase_order__created_at")).values("bucket").annotate(total_value=_decimal_sum("line_total")).order_by("bucket"))
 
 
 def get_supplier_lead_time(scope, *, days=90, limit=10):
@@ -1001,17 +1014,17 @@ def get_supplier_performance_summary(scope, *, days=90, limit=10):
 
 def get_warehouse_throughput(scope, *, days=30, limit=10):
     qs = _posted_receipt_lines(scope, days)
-    return list(qs.values("goods_receipt__warehouse_id", "goods_receipt__warehouse__name").annotate(receipts=Count("goods_receipt_id", distinct=True), total_quantity=Coalesce(Sum("quantity"), 0)).order_by("-total_quantity")[:limit])
+    return list(qs.values("goods_receipt__warehouse_id", "goods_receipt__warehouse__name").annotate(receipts=Count("goods_receipt_id", distinct=True), total_quantity=_decimal_sum("quantity")).order_by("-total_quantity")[:limit])
 
 
 def get_product_procurement_frequency(scope, *, days=90, limit=20):
     start, end = date_bounds(scope, days=days)
     qs = _order_line_qs(scope).filter(purchase_order__created_at__gte=start, purchase_order__created_at__lte=end)
-    return list(qs.values("product_sku", "product_name").annotate(orders=Count("purchase_order_id", distinct=True), lines=Count("id"), total_quantity=Coalesce(Sum("quantity"), 0)).order_by("-orders", "-total_quantity")[:limit])
+    return list(qs.values("product_sku", "product_name").annotate(orders=Count("purchase_order_id", distinct=True), lines=Count("id"), total_quantity=_decimal_sum("quantity")).order_by("-orders", "-total_quantity")[:limit])
 
 
 def get_outstanding_quantity_summary(scope):
-    agg = _order_line_qs(scope).filter(received_quantity__lt=F("quantity")).aggregate(lines=Count("id"), total_outstanding=Coalesce(Sum(F("quantity") - F("received_quantity")), 0))
+    agg = _order_line_qs(scope).filter(received_quantity__lt=F("quantity")).aggregate(lines=Count("id"), total_outstanding=_decimal_sum(F("quantity") - F("received_quantity")))
     return {"lines": agg["lines"] or 0, "total_outstanding": str(agg["total_outstanding"] or 0)}
 
 

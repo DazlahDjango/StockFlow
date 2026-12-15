@@ -36,7 +36,7 @@ def record(scope, *, report_key, duration_ms=0, row_count=0, succeeded=True, err
         actor=_resolve_user(actor or current_actor()),
         warehouse=warehouse,
         scope_payload=scope.to_payload(),
-        parameters=parameters or None,
+        parameters=parameters if parameters is not None else None,
         duration_ms=max(int(duration_ms or 0), 0),
         row_count=max(int(row_count or 0), 0),
         succeeded=bool(succeeded),

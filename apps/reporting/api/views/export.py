@@ -1,7 +1,7 @@
 # apps/reporting/api/views/export.py
 from rest_framework import status
 from rest_framework.response import Response
-from rest_framework.views import APIView
+from apps.reporting.api.views.base import ReportingAPIView
 
 from apps.reporting.api.permissions import (
     IsReportingAuthenticated,
@@ -29,7 +29,7 @@ __all__ = [
 ]
 
 
-class ExportJobCreateView(APIView):
+class ExportJobCreateView(ReportingAPIView):
     permission_classes = [IsReportingAuthenticated, ReportingExportCreatePermission]
     throttle_classes = [ReportingExportThrottle]
 
@@ -50,7 +50,7 @@ class ExportJobCreateView(APIView):
         return Response(ExportJobSerializer(job).data, status=status.HTTP_202_ACCEPTED)
 
 
-class ExportJobListView(APIView):
+class ExportJobListView(ReportingAPIView):
     permission_classes = [IsReportingAuthenticated, ReportingExportViewPermission]
     throttle_classes = [ReportingExportStatusThrottle]
 
@@ -61,7 +61,7 @@ class ExportJobListView(APIView):
         return Response(ExportJobSerializer(jobs, many=True).data)
 
 
-class ExportJobDetailView(APIView):
+class ExportJobDetailView(ReportingAPIView):
     permission_classes = [IsReportingAuthenticated, ReportingExportViewPermission]
     throttle_classes = [ReportingExportStatusThrottle]
 
@@ -70,7 +70,7 @@ class ExportJobDetailView(APIView):
         return Response(ExportJobSerializer(job).data)
 
 
-class ExportJobStatusView(APIView):
+class ExportJobStatusView(ReportingAPIView):
     permission_classes = [IsReportingAuthenticated, ReportingExportViewPermission]
     throttle_classes = [ReportingExportStatusThrottle]
 
@@ -80,7 +80,7 @@ class ExportJobStatusView(APIView):
         return Response(ExportJobStatusSerializer(payload).data)
 
 
-class ExportJobDownloadView(APIView):
+class ExportJobDownloadView(ReportingAPIView):
     permission_classes = [IsReportingAuthenticated, ReportingExportDownloadPermission]
     throttle_classes = [ReportingExportStatusThrottle]
 
@@ -96,7 +96,7 @@ class ExportJobDownloadView(APIView):
         return response
 
 
-class ExportJobCancelView(APIView):
+class ExportJobCancelView(ReportingAPIView):
     permission_classes = [IsReportingAuthenticated, ReportingExportOwnerPermission]
     throttle_classes = [ReportingExportStatusThrottle]
 
@@ -106,7 +106,7 @@ class ExportJobCancelView(APIView):
         return Response(ExportJobSerializer(job).data)
 
 
-class ExportJobDeleteView(APIView):
+class ExportJobDeleteView(ReportingAPIView):
     permission_classes = [IsReportingAuthenticated, ReportingExportOwnerPermission]
     throttle_classes = [ReportingExportStatusThrottle]
 

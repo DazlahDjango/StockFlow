@@ -17,7 +17,7 @@ def rollup_reconciliation(self, tenant_id, start_date_iso=None, end_date_iso=Non
         else:
             start_date, end_date = current_date_window(days=1)
         scope = resolve_scope_for_tenant(tenant_id, start_date=start_date, end_date=end_date)
-        result = snapshot_reconciliation.reconcile_range(scope, start_date, end_date)
+        result = snapshot_reconciliation.reconcile_range(scope, start_date, end_date, system=True)
         return {"tenant_id": str(tenant_id), "reconciled": result["reconciled"], "drifted": result["drifted"], "start_date": start_date.isoformat(), "end_date": end_date.isoformat()}
     except Exception as exc:
         try:

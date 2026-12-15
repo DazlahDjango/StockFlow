@@ -1,6 +1,6 @@
 # apps/reporting/api/views/recent_activity.py
 from rest_framework.response import Response
-from rest_framework.views import APIView
+from apps.reporting.api.views.base import ReportingAPIView
 
 from apps.reporting.api.permissions import IsReportingAuthenticated, ReportingDashboardPermission
 from apps.reporting.api.serializers.recent_activity import RecentActivitySerializer
@@ -10,7 +10,7 @@ from apps.reporting.services.dashboard import recent_activity_service
 __all__ = ["RecentActivityPanelView"]
 
 
-class RecentActivityPanelView(APIView):
+class RecentActivityPanelView(ReportingAPIView):
     permission_classes = [IsReportingAuthenticated, ReportingDashboardPermission]
     throttle_classes = [ReportingPanelThrottle]
 

@@ -10,6 +10,7 @@ from apps.reporting.exceptions import (
     ReportingTenantRequired,
     ReportingWarehouseScopeDenied,
 )
+from apps.reporting.services.access.warehouse_scope import resolve_actor_warehouse_ids
 
 __all__ = [
     "ReportingGuard",
@@ -49,7 +50,7 @@ class ReportingGuard:
     @staticmethod
     def assert_warehouse_match(actor, scope):
         ReportingGuard.assert_scope(scope)
-        assigned = getattr(actor, "warehouse_ids", None)
+        assigned = resolve_actor_warehouse_ids(actor, scope.tenant_id)
         if assigned is None:
             return scope
         allowed = frozenset(int(w) for w in assigned)

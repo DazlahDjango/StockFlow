@@ -23,6 +23,7 @@ MIDDLEWARE = [
     "apps.tenants.middleware.TenantContextMiddleware",
     "apps.accounts.middleware.AccountAuthenticationMiddleware",
     "apps.tenants.middleware.TenantAccessMiddleware",
+    "apps.common.middleware.RequestContextMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "apps.accounts.middleware.MFAGateMiddleware",
     "apps.accounts.middleware.SessionActivityMiddleware",

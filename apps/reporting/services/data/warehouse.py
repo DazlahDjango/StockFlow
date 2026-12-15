@@ -363,14 +363,12 @@ def get_assignments_summary(scope):
     return {k: (v or 0) for k, v in agg.items()}
 
 
-def _capacity_classes():
-    from apps.warehouse.models import WarehouseCapacity, LocationCapacity
-    return WarehouseCapacity, LocationCapacity
-
-
-def _capacity_filters(scope, model, *, unit=None, is_enabled=None):
+def _capacity_filters(scope, *, unit=None, is_enabled=None, location_level=None):
+    from apps.warehouse.models import WarehouseCapacity
     tenant = tenant_or_none(scope)
-    qs = model.objects.filter(tenant=tenant, is_deleted=False)
+    if tenant is None:
+        return WarehouseCapacity.objects.none()
+    qs = WarehouseCapacity.objects.filter(tenant=tenant, is_deleted=False)
     ids = _warehouse_ids(scope)
     if ids is not None:
         if not ids:
@@ -378,43 +376,34 @@ def _capacity_filters(scope, model, *, unit=None, is_enabled=None):
         qs = qs.filter(warehouse_id__in=ids)
     if unit: qs = qs.filter(unit=unit)
     if is_enabled is not None: qs = qs.filter(is_enabled=is_enabled)
+    if location_level is not None:
+        qs = qs.filter(location__isnull=not location_level)
     return qs
 
 
 def get_capacities(scope, *, unit=None, is_enabled=None, location_level=None):
-    tenant = tenant_or_none(scope)
-    if tenant is None:
-        return []
-    WarehouseCapacity, LocationCapacity = _capacity_classes()
-    results = []
-    if location_level is None or location_level is False:
-        results.extend(_capacity_filters(scope, WarehouseCapacity, unit=unit, is_enabled=is_enabled).order_by("-created_at"))
-    if location_level is None or location_level is True:
-        results.extend(_capacity_filters(scope, LocationCapacity, unit=unit, is_enabled=is_enabled).order_by("-created_at"))
-    return results
+    return list(
+        _capacity_filters(
+            scope, unit=unit, is_enabled=is_enabled, location_level=location_level
+        ).order_by("-created_at")
+    )
 
 
 def get_capacities_by_unit(scope):
-    tenant = tenant_or_none(scope)
-    if tenant is None:
-        return []
-    WarehouseCapacity, LocationCapacity = _capacity_classes()
-    wqs = _capacity_filters(scope, WarehouseCapacity)
-    lqs = _capacity_filters(scope, LocationCapacity)
+    warehouse_qs = _capacity_filters(scope, location_level=False)
+    location_qs = _capacity_filters(scope, location_level=True)
     return {
-        "warehouse_level": list(wqs.values("unit").annotate(count=Count("id"), total_capacity=Sum("capacity")).order_by("unit")),
-        "location_level": list(lqs.values("unit").annotate(count=Count("id"), total_capacity=Sum("capacity")).order_by("unit")),
+        "warehouse_level": list(warehouse_qs.values("unit").annotate(count=Count("id"), total_capacity=Sum("capacity")).order_by("unit")),
+        "location_level": list(location_qs.values("unit").annotate(count=Count("id"), total_capacity=Sum("capacity")).order_by("unit")),
     }
 
 
 def get_warehouse_level_capacities(scope):
-    WarehouseCapacity, _ = _capacity_classes()
-    return _capacity_filters(scope, WarehouseCapacity).order_by("warehouse_id", "-created_at")
+    return _capacity_filters(scope, location_level=False).order_by("warehouse_id", "-created_at")
 
 
 def get_location_level_capacities(scope):
-    _, LocationCapacity = _capacity_classes()
-    return _capacity_filters(scope, LocationCapacity).order_by("warehouse_id", "location_id")
+    return _capacity_filters(scope, location_level=True).order_by("warehouse_id", "location_id")
 
 
 def get_enabled_capacities(scope):
@@ -443,13 +432,19 @@ def _utilization_rows(queryset, scope_name):
 
 
 def get_capacity_utilization(scope):
-    tenant = tenant_or_none(scope)
-    if tenant is None:
-        return []
-    WarehouseCapacity, LocationCapacity = _capacity_classes()
     rows = []
-    rows.extend(_utilization_rows(_capacity_filters(scope, WarehouseCapacity, is_enabled=True), "warehouse"))
-    rows.extend(_utilization_rows(_capacity_filters(scope, LocationCapacity, is_enabled=True), "location"))
+    rows.extend(
+        _utilization_rows(
+            _capacity_filters(scope, is_enabled=True, location_level=False),
+            "warehouse",
+        )
+    )
+    rows.extend(
+        _utilization_rows(
+            _capacity_filters(scope, is_enabled=True, location_level=True),
+            "location",
+        )
+    )
     return rows
 
 
@@ -457,14 +452,13 @@ def get_capacities_summary(scope):
     tenant = tenant_or_none(scope)
     if tenant is None:
         return {"warehouse_level": 0, "location_level": 0, "enabled": 0, "disabled": 0}
-    WarehouseCapacity, LocationCapacity = _capacity_classes()
-    wqs = _capacity_filters(scope, WarehouseCapacity)
-    lqs = _capacity_filters(scope, LocationCapacity)
+    warehouse_qs = _capacity_filters(scope, location_level=False)
+    location_qs = _capacity_filters(scope, location_level=True)
     return {
-        "warehouse_level": wqs.count(),
-        "location_level": lqs.count(),
-        "enabled": wqs.filter(is_enabled=True).count() + lqs.filter(is_enabled=True).count(),
-        "disabled": wqs.filter(is_enabled=False).count() + lqs.filter(is_enabled=False).count(),
+        "warehouse_level": warehouse_qs.count(),
+        "location_level": location_qs.count(),
+        "enabled": warehouse_qs.filter(is_enabled=True).count() + location_qs.filter(is_enabled=True).count(),
+        "disabled": warehouse_qs.filter(is_enabled=False).count() + location_qs.filter(is_enabled=False).count(),
     }
 
 
@@ -493,7 +487,7 @@ def get_settings_by_capacity_enforcement(scope):
 
 
 def get_settings_by_code_strategy(scope):
-    return list(_settings_qs(scope).values("code_strategy").annotate(count=Count("id")).order_by("code_strategy"))
+    return list(_settings_qs(scope).values("location_code_strategy").annotate(count=Count("id")).order_by("location_code_strategy"))
 
 
 def get_settings_with_custom_labels(scope):

@@ -9,6 +9,7 @@ from apps.reporting.services.access.guard import ReportingGuard
 from apps.reporting.services.audit import ReportingAudit
 from apps.reporting.services.data import inventory as inventory_data
 from apps.reporting.services.data import warehouse as warehouse_data
+from apps.reporting.services.snapshot._upsert import upsert_rows
 
 __all__ = ["build_for_date", "upsert_for_tenant", "build_range", "latest_for_scope", "delete_for_date"]
 
@@ -45,22 +46,23 @@ def _aggregate_rows(scope, snapshot_date):
 
 
 @transaction.atomic
-def upsert_for_tenant(scope, snapshot_date, *, actor=None):
+def upsert_for_tenant(scope, snapshot_date, *, actor=None, system: bool = False):
     ReportingGuard.assert_scope(scope)
-    ReportingGuard.assert_actor_can_view(actor or current_actor(), scope)
+    if not system:
+        ReportingGuard.assert_actor_can_view(actor or current_actor(), scope)
     rows = _aggregate_rows(scope, snapshot_date)
     if not rows:
         return 0
-    DailyWarehouseAggregate.objects.bulk_create(
-        [DailyWarehouseAggregate(**row) for row in rows],
-        update_conflicts=True,
+    upsert_rows(
+        DailyWarehouseAggregate,
+        rows,
         unique_fields=["tenant", "warehouse", "snapshot_date", "granularity"],
-        update_fields=[
+        update_fields={
             "stock_in_quantity", "stock_out_quantity", "closing_quantity",
             "reserved_quantity", "available_quantity", "inventory_value",
             "used_capacity", "total_capacity", "capacity_utilization_percent",
             "movement_count", "metadata", "updated_at",
-        ],
+        },
     )
     ReportingAudit.record_snapshot(
         snapshot=None,
@@ -72,18 +74,18 @@ def upsert_for_tenant(scope, snapshot_date, *, actor=None):
     return len(rows)
 
 
-def build_for_date(scope, snapshot_date, *, actor=None):
-    return upsert_for_tenant(scope, snapshot_date, actor=actor)
+def build_for_date(scope, snapshot_date, *, actor=None, system: bool = False):
+    return upsert_for_tenant(scope, snapshot_date, actor=actor, system=system)
 
 
-def build_range(scope, start_date, end_date, *, actor=None):
+def build_range(scope, start_date, end_date, *, actor=None, system: bool = False):
     ReportingGuard.assert_scope(scope)
     if end_date < start_date:
         raise ValueError("end_date must not be before start_date.")
     total = 0
     cursor = start_date
     while cursor <= end_date:
-        total += upsert_for_tenant(scope, cursor, actor=actor)
+        total += upsert_for_tenant(scope, cursor, actor=actor, system=system)
         cursor += timedelta(days=1)
     return total
 
@@ -93,9 +95,10 @@ def latest_for_scope(scope):
     return DailyWarehouseAggregate.objects.for_scope(scope).ordered_for_read().order_by("-snapshot_date", "warehouse_id", "id")
 
 
-def delete_for_date(scope, snapshot_date, *, actor=None):
+def delete_for_date(scope, snapshot_date, *, actor=None, system: bool = False):
     ReportingGuard.assert_scope(scope)
-    ReportingGuard.assert_actor_can_view(actor or current_actor(), scope)
+    if not system:
+        ReportingGuard.assert_actor_can_view(actor or current_actor(), scope)
     qs = DailyWarehouseAggregate.objects.for_scope(scope).for_snapshot_date(snapshot_date)
     count = qs.count()
     qs.delete()

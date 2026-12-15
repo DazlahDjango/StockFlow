@@ -2,7 +2,9 @@
 import time
 
 from rest_framework.response import Response
-from rest_framework.views import APIView
+
+from apps.accounts.access.actor import ActorResolver
+from apps.reporting.api.views.base import ReportingAPIView
 
 from apps.reporting.api.permissions import IsReportingAuthenticated, ReportingReportKeyPermission
 from apps.reporting.api.serializers.execution import ReportRunSerializer
@@ -13,7 +15,7 @@ from apps.reporting.services.execution import report_executor
 __all__ = ["ReportRunView"]
 
 
-class ReportRunView(APIView):
+class ReportRunView(ReportingAPIView):
     permission_classes = [IsReportingAuthenticated, ReportingReportKeyPermission]
     throttle_classes = [ReportingMetadataThrottle]
 
@@ -28,7 +30,7 @@ class ReportRunView(APIView):
             request.report_scope,
             report_key,
             params=params,
-            actor=request.reporting_actor if hasattr(request, "reporting_actor") else None,
+            actor=ActorResolver.resolve(request),
         )
         body = {"report_key": report_key, "result": result}
         if payload.get("include_meta"):

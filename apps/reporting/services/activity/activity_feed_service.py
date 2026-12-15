@@ -1,5 +1,6 @@
 # apps/reporting/services/activity/activity_feed_service.py
 from django.db import transaction
+from django.db.models import QuerySet
 from django.utils import timezone
 
 from apps.reporting.models import ActivityFeedEntry, AuditActivityEntry
@@ -88,8 +89,12 @@ def summary(scope, *, days=30):
     ReportingGuard.assert_scope(scope)
     ReportingGuard.assert_actor_can_view(current_actor(), scope)
     qs = reporting_data.get_activity_feed_entries(scope, days=days)
-    total = qs.count() if hasattr(qs, "count") else len(list(qs))
-    entries = list(qs)
+    if isinstance(qs, QuerySet):
+        total = qs.count()
+        entries = list(qs)
+    else:
+        entries = list(qs)
+        total = len(entries)
     by_source = {}
     by_action = {}
     for entry in entries:

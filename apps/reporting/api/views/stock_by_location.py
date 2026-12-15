@@ -1,6 +1,6 @@
 # apps/reporting/api/views/stock_by_location.py
 from rest_framework.response import Response
-from rest_framework.views import APIView
+from apps.reporting.api.views.base import ReportingAPIView
 
 from apps.reporting.api.permissions import IsReportingAuthenticated, ReportingDashboardPermission
 from apps.reporting.api.serializers.stock_by_location import StockByLocationSerializer
@@ -10,7 +10,7 @@ from apps.reporting.services.dashboard import stock_by_location_service
 __all__ = ["StockByLocationView"]
 
 
-class StockByLocationView(APIView):
+class StockByLocationView(ReportingAPIView):
     permission_classes = [IsReportingAuthenticated, ReportingDashboardPermission]
     throttle_classes = [ReportingPanelThrottle]
 

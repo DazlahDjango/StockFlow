@@ -58,6 +58,8 @@ def to_datetime_bounds(scope, *, days=30):
 def row_count(result):
     if result is None:
         return 0
+    if isinstance(result, (str, bytes)):
+        return 1
     if isinstance(result, dict):
         for key in ("rows", "items", "results", "series", "segments", "data"):
             value = result.get(key)
@@ -89,6 +91,8 @@ def safe_filename(name, *, fallback="export", max_length=255):
 
 def export_filename(report_key, export_format, *, prefix="report", timestamp=None):
     ts = timestamp or timezone.now().strftime("%Y%m%d_%H%M%S")
+    if isinstance(ts, datetime):
+        ts = ts.strftime("%Y%m%d_%H%M%S")
     key = safe_filename(report_key.replace(".", "_") if report_key else "report", fallback="report")
     fmt = str(export_format or "csv").lower()
     return f"{prefix}_{key}_{ts}.{fmt}"

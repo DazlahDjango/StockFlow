@@ -1,8 +1,7 @@
 # apps/reporting/access/report_registry.py
 from dataclasses import dataclass
+from importlib import import_module
 from typing import Optional
-
-from django.utils.module_loading import import_string
 
 __all__ = [
     "ReportDefinition",
@@ -33,6 +32,14 @@ class ReportDefinition:
         module_path, callable_name = self.provider.split(":", 1)
         if not module_path or not callable_name:
             raise ValueError(f"Report {self.key!r} provider is malformed: {self.provider!r}.")
+
+    @property
+    def module_path(self) -> str:
+        return self.provider.split(":", 1)[0]
+
+    @property
+    def callable_name(self) -> str:
+        return self.provider.split(":", 1)[1]
 
 
 class ReportRegistry:
@@ -79,7 +86,8 @@ def list_report_definitions(*, category: Optional[str] = None, permission: Optio
 
 def resolve_report_provider(key: str):
     definition = ReportRegistry.get(key)
-    return import_string(definition.provider)
+    module = import_module(definition.module_path)
+    return getattr(module, definition.callable_name)
 
 
 def register_all_report_definitions() -> None:

@@ -197,7 +197,7 @@ def delete(scope, job_id, *, actor=None):
 
 @transaction.atomic
 def mark_running(job_id, *, task_id=None, actor=None):
-    job = ReportExportJob.objects.filter(pk=job_id).first()
+    job = ReportExportJob.objects.select_for_update().filter(pk=job_id).first()
     if job is None:
         raise ReportingExportJobNotFound("Export job not found.", details={"job_id": str(job_id)})
     if job.status not in (EXPORT_STATUS_PENDING,):

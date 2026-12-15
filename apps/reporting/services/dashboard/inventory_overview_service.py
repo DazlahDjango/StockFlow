@@ -1,4 +1,8 @@
 # apps/reporting/services/dashboard/inventory_overview_service.py
+from datetime import date
+
+from django.db.models import QuerySet
+
 from apps.reporting.services._context import current_actor
 from apps.reporting.services.access.guard import ReportingGuard
 from apps.reporting.services.data import inventory as inventory_data
@@ -11,8 +15,24 @@ def build(scope, *, days=30):
     ReportingGuard.assert_scope(scope)
     ReportingGuard.assert_report_access(current_actor(), scope, "reporting.dashboard.view")
     snapshots = reporting_data.get_daily_stock_snapshots(scope)
-    if hasattr(snapshots, "count") and snapshots.count() > 0:
+    if isinstance(snapshots, QuerySet):
         rows = list(snapshots.order_by("snapshot_date", "warehouse_id", "product_id")[:2000])
+    elif callable(getattr(snapshots, "count", None)) and callable(getattr(snapshots, "order_by", None)):
+        rows = (
+            list(snapshots.order_by("snapshot_date", "warehouse_id", "product_id")[:2000])
+            if snapshots.count()
+            else []
+        )
+    else:
+        rows = sorted(
+            list(snapshots),
+            key=lambda snapshot: (
+                getattr(snapshot, "snapshot_date", None) or date.min,
+                str(getattr(snapshot, "warehouse_id", "")),
+                str(getattr(snapshot, "product_id", "")),
+            ),
+        )[:2000]
+    if rows:
         series = []
         for snap in rows:
             series.append({

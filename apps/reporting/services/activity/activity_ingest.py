@@ -75,9 +75,10 @@ def _ingest_audit_events(scope, events, *, source, target_type_fallback=""):
 
 
 @transaction.atomic
-def ingest_from_accounts(scope, *, days=30, limit=500, actor=None):
+def ingest_from_accounts(scope, *, days=30, limit=500, actor=None, system: bool = False):
     ReportingGuard.assert_scope(scope)
-    ReportingGuard.assert_actor_can_view(actor or current_actor(), scope)
+    if not system:
+        ReportingGuard.assert_actor_can_view(actor or current_actor(), scope)
     events = accounts_data.get_audit_events(scope, since=None)[:limit]
     result = _ingest_audit_events(scope, events, source="accounts", target_type_fallback="accounts")
     ReportingAudit.record(
@@ -92,9 +93,10 @@ def ingest_from_accounts(scope, *, days=30, limit=500, actor=None):
 
 
 @transaction.atomic
-def ingest_from_tenants(scope, *, days=30, limit=500, actor=None):
+def ingest_from_tenants(scope, *, days=30, limit=500, actor=None, system: bool = False):
     ReportingGuard.assert_scope(scope)
-    ReportingGuard.assert_actor_can_view(actor or current_actor(), scope)
+    if not system:
+        ReportingGuard.assert_actor_can_view(actor or current_actor(), scope)
     events = tenants_data.get_tenant_audit_events(scope)[:limit]
     result = _ingest_audit_events(scope, events, source="tenants", target_type_fallback="tenants")
     ReportingAudit.record(
@@ -109,9 +111,10 @@ def ingest_from_tenants(scope, *, days=30, limit=500, actor=None):
 
 
 @transaction.atomic
-def ingest_from_warehouse(scope, *, days=30, limit=500, actor=None):
+def ingest_from_warehouse(scope, *, days=30, limit=500, actor=None, system: bool = False):
     ReportingGuard.assert_scope(scope)
-    ReportingGuard.assert_actor_can_view(actor or current_actor(), scope)
+    if not system:
+        ReportingGuard.assert_actor_can_view(actor or current_actor(), scope)
     events = warehouse_data.get_warehouse_audit_events(scope)[:limit]
     result = _ingest_audit_events(scope, events, source="warehouse", target_type_fallback="warehouse")
     ReportingAudit.record(
@@ -126,9 +129,10 @@ def ingest_from_warehouse(scope, *, days=30, limit=500, actor=None):
 
 
 @transaction.atomic
-def ingest_from_suppliers(scope, *, days=30, limit=500, actor=None):
+def ingest_from_suppliers(scope, *, days=30, limit=500, actor=None, system: bool = False):
     ReportingGuard.assert_scope(scope)
-    ReportingGuard.assert_actor_can_view(actor or current_actor(), scope)
+    if not system:
+        ReportingGuard.assert_actor_can_view(actor or current_actor(), scope)
     events = suppliers_data.get_audit_events(scope)[:limit]
     result = _ingest_audit_events(scope, events, source="suppliers", target_type_fallback="suppliers")
     ReportingAudit.record(
@@ -143,9 +147,10 @@ def ingest_from_suppliers(scope, *, days=30, limit=500, actor=None):
 
 
 @transaction.atomic
-def ingest_from_procurement(scope, *, days=30, limit=500, actor=None):
+def ingest_from_procurement(scope, *, days=30, limit=500, actor=None, system: bool = False):
     ReportingGuard.assert_scope(scope)
-    ReportingGuard.assert_actor_can_view(actor or current_actor(), scope)
+    if not system:
+        ReportingGuard.assert_actor_can_view(actor or current_actor(), scope)
     events = procurement_data.get_procurement_activity(scope, days=days, limit=limit)
     result = _ingest_audit_events(scope, events, source="procurement", target_type_fallback="procurement")
     ReportingAudit.record(
@@ -160,9 +165,10 @@ def ingest_from_procurement(scope, *, days=30, limit=500, actor=None):
 
 
 @transaction.atomic
-def ingest_from_inventory(scope, *, days=30, limit=500, actor=None):
+def ingest_from_inventory(scope, *, days=30, limit=500, actor=None, system: bool = False):
     ReportingGuard.assert_scope(scope)
-    ReportingGuard.assert_actor_can_view(actor or current_actor(), scope)
+    if not system:
+        ReportingGuard.assert_actor_can_view(actor or current_actor(), scope)
     events = inventory_data.get_reconciliation_reports(scope, days=days)[:limit]
     result = _ingest_audit_events(scope, events, source="inventory", target_type_fallback="inventory")
     ReportingAudit.record(
@@ -177,9 +183,10 @@ def ingest_from_inventory(scope, *, days=30, limit=500, actor=None):
 
 
 @transaction.atomic
-def ingest_from_sales(scope, *, days=30, limit=500, actor=None):
+def ingest_from_sales(scope, *, days=30, limit=500, actor=None, system: bool = False):
     ReportingGuard.assert_scope(scope)
-    ReportingGuard.assert_actor_can_view(actor or current_actor(), scope)
+    if not system:
+        ReportingGuard.assert_actor_can_view(actor or current_actor(), scope)
     events = sales_data.get_sales_audit_events(scope)[:limit]
     result = _ingest_audit_events(scope, events, source="sales", target_type_fallback="sales")
     ReportingAudit.record(
@@ -193,15 +200,16 @@ def ingest_from_sales(scope, *, days=30, limit=500, actor=None):
     return result
 
 
-def ingest_all(scope, *, days=30, limit=500, actor=None):
+def ingest_all(scope, *, days=30, limit=500, actor=None, system: bool = False):
     ReportingGuard.assert_scope(scope)
-    ReportingGuard.assert_actor_can_view(actor or current_actor(), scope)
+    if not system:
+        ReportingGuard.assert_actor_can_view(actor or current_actor(), scope)
     return {
-        "accounts": ingest_from_accounts(scope, days=days, limit=limit, actor=actor),
-        "tenants": ingest_from_tenants(scope, days=days, limit=limit, actor=actor),
-        "warehouse": ingest_from_warehouse(scope, days=days, limit=limit, actor=actor),
-        "suppliers": ingest_from_suppliers(scope, days=days, limit=limit, actor=actor),
-        "procurement": ingest_from_procurement(scope, days=days, limit=limit, actor=actor),
-        "inventory": ingest_from_inventory(scope, days=days, limit=limit, actor=actor),
-        "sales": ingest_from_sales(scope, days=days, limit=limit, actor=actor),
+        "accounts": ingest_from_accounts(scope, days=days, limit=limit, actor=actor, system=system),
+        "tenants": ingest_from_tenants(scope, days=days, limit=limit, actor=actor, system=system),
+        "warehouse": ingest_from_warehouse(scope, days=days, limit=limit, actor=actor, system=system),
+        "suppliers": ingest_from_suppliers(scope, days=days, limit=limit, actor=actor, system=system),
+        "procurement": ingest_from_procurement(scope, days=days, limit=limit, actor=actor, system=system),
+        "inventory": ingest_from_inventory(scope, days=days, limit=limit, actor=actor, system=system),
+        "sales": ingest_from_sales(scope, days=days, limit=limit, actor=actor, system=system),
     }

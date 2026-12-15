@@ -76,13 +76,14 @@ class TenantAwareJWTAuthentication(JWTAuthentication):
 def bind_tenant_user(request, user, tenant, *, session=None, auth_method="jwt"):
     membership = resolve_membership(user, tenant)
     role = getattr(membership, "role", "") or ""
+    permission_codes = _resolve_membership_permission_codes(tenant, role)
     is_owner = bool(membership is not None and (role in OWNER_ROLES or getattr(tenant, "owner_id", None) == user.id))
     context = AccessContext(
         user_id=str(user.id),
         tenant_id=str(tenant.id),
         membership_id=str(membership.id) if membership is not None else "",
         role_codes=frozenset({role}) if role else frozenset(),
-        permission_codes=frozenset(),
+        permission_codes=permission_codes,
         is_tenant_owner=is_owner,
         is_tenant_admin=bool(is_owner or (membership is not None and role in ADMIN_ROLES)),
         is_platform_admin=False,
@@ -92,6 +93,26 @@ def bind_tenant_user(request, user, tenant, *, session=None, auth_method="jwt"):
     request.tenant_membership = membership
     attach_access(request, user=user, context=context, session=session, auth_method=auth_method)
     return user
+
+
+def _resolve_membership_permission_codes(tenant, role_code):
+    if tenant is None or not role_code:
+        return frozenset()
+
+    from apps.accounts.models.role import Role
+
+    role = (
+        Role.objects.for_tenant(tenant)
+        .by_code(role_code)
+        .active()
+        .alive()
+        .first()
+    )
+    if role is None:
+        return frozenset()
+    return frozenset(
+        role.permissions.filter(is_active=True, is_deleted=False).values_list("code", flat=True)
+    )
 
 
 def load_user(user_id):

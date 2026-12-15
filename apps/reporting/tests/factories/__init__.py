@@ -1,0 +1,51 @@
+# apps/reporting/tests/factories/__init__.py
+from apps.reporting.tests.factories.models import (
+    ActivityFeedEntryFactory,
+    AuditActivityEntryFactory,
+    DailyMovementAggregateFactory,
+    DailyProcurementAggregateFactory,
+    DailySalesAggregateFactory,
+    DailyStockSnapshotFactory,
+    DailySupplierAggregateFactory,
+    DailyWarehouseAggregateFactory,
+    MovementAggregateFactory,
+    ProcurementAggregateFactory,
+    ReportExportJobFactory,
+    ReportRunFactory,
+    SalesAggregateFactory,
+    SavedReportDefinitionFactory,
+    StockAggregateFactory,
+    SupplierAggregateFactory,
+    WarehouseAggregateFactory,
+)
+from apps.reporting.tests.factories.scope import make_scope, make_scope_for
+from apps.reporting.tests.factories.tenancy import (
+    TenantFactory,
+    TenantMembershipFactory,
+    UserFactory,
+)
+
+__all__ = [
+    "UserFactory",
+    "TenantFactory",
+    "TenantMembershipFactory",
+    "make_scope",
+    "make_scope_for",
+    "DailyStockSnapshotFactory",
+    "DailyMovementAggregateFactory",
+    "DailySalesAggregateFactory",
+    "DailyProcurementAggregateFactory",
+    "DailySupplierAggregateFactory",
+    "DailyWarehouseAggregateFactory",
+    "StockAggregateFactory",
+    "MovementAggregateFactory",
+    "SalesAggregateFactory",
+    "ProcurementAggregateFactory",
+    "SupplierAggregateFactory",
+    "WarehouseAggregateFactory",
+    "ActivityFeedEntryFactory",
+    "AuditActivityEntryFactory",
+    "ReportExportJobFactory",
+    "SavedReportDefinitionFactory",
+    "ReportRunFactory",
+]

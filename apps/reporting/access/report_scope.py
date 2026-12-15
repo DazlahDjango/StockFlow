@@ -142,9 +142,14 @@ def build_report_scope(*, tenant, actor=None, membership=None, warehouse_ids=Non
         today = timezone.localdate()
         end_date = end_date or today
         start_date = start_date or (end_date - timedelta(days=REPORT_PERIOD_DEFAULT_DAYS - 1))
-    validate_date_range(start_date, end_date)
-    if (end_date - start_date).days + 1 > REPORT_PERIOD_MAX_DAYS:
+    if (
+        isinstance(start_date, date)
+        and isinstance(end_date, date)
+        and start_date <= end_date
+        and (end_date - start_date).days + 1 > REPORT_PERIOD_MAX_DAYS
+    ):
         raise ReportScopeError("Date window exceeds the maximum allowed period.")
+    validate_date_range(start_date, end_date)
     tz_name = resolve_report_timezone(tenant=tenant, explicit=timezone_name)
     normalized_warehouses = None
     if warehouse_ids is not None:

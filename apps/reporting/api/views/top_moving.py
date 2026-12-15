@@ -1,6 +1,6 @@
 # apps/reporting/api/views/top_moving.py
 from rest_framework.response import Response
-from rest_framework.views import APIView
+from apps.reporting.api.views.base import ReportingAPIView
 
 from apps.reporting.api.permissions import IsReportingAuthenticated, ReportingDashboardPermission
 from apps.reporting.api.serializers.top_moving import TopMovingSerializer
@@ -10,7 +10,7 @@ from apps.reporting.services.dashboard import top_moving_service
 __all__ = ["TopMovingView"]
 
 
-class TopMovingView(APIView):
+class TopMovingView(ReportingAPIView):
     permission_classes = [IsReportingAuthenticated, ReportingDashboardPermission]
     throttle_classes = [ReportingPanelThrottle]
 

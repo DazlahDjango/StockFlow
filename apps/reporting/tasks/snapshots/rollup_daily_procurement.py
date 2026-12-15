@@ -17,7 +17,7 @@ def rollup_daily_procurement(self, tenant_id, start_date_iso=None, end_date_iso=
         else:
             start_date, end_date = current_date_window(days=1)
         scope = resolve_scope_for_tenant(tenant_id, start_date=start_date, end_date=end_date, warehouse_ids=warehouse_ids)
-        count = daily_procurement_aggregate.build_range(scope, start_date, end_date)
+        count = daily_procurement_aggregate.build_range(scope, start_date, end_date, system=True)
         return {"tenant_id": str(tenant_id), "rows": count, "start_date": start_date.isoformat(), "end_date": end_date.isoformat()}
     except Exception as exc:
         try:

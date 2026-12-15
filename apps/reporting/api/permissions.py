@@ -1,13 +1,14 @@
 # apps/reporting/api/permissions.py
 from apps.accounts.api.permissions import BaseAPIPermission, IsAuthenticated
 from apps.accounts.access.assertions import Assertions as AccountAssertions
-from apps.reporting.access.assertions import ReportingAssertions
 from apps.reporting.exceptions import (
     ReportingPermissionDenied,
+    ReportingReportNotFound,
     ReportingScopeDenied,
     ReportingTenantMismatch,
     ReportingWarehouseScopeDenied,
 )
+from apps.reporting.services.access.warehouse_scope import resolve_actor_warehouse_ids
 
 __all__ = [
     "IsReportingAuthenticated",
@@ -32,10 +33,10 @@ __all__ = [
     "ReportingExportViewPermission",
     "ReportingExportDownloadPermission",
     "ReportingExportOwnerPermission",
+    "ReportingExportJobOwnerPermission",
     "ReportingSnapshotPermission",
     "ReportingAggregatePermission",
     "ReportingAdminPermission",
-    "ReportingExportJobOwnerPermission",
 ]
 
 
@@ -74,7 +75,7 @@ class ReportingBasePermission(BaseAPIPermission):
         actor_tenant_id = getattr(actor, "tenant_id", None)
         if actor_tenant_id is not None and str(actor_tenant_id) != str(scope.tenant_id):
             return self.deny(code="reporting_tenant_mismatch", message="Actor tenant does not match report scope tenant.")
-        assigned = getattr(actor, "warehouse_ids", None)
+        assigned = resolve_actor_warehouse_ids(actor, scope.tenant_id)
         if assigned is not None:
             allowed = frozenset(int(w) for w in assigned)
             scope_ids = getattr(scope, "warehouse_ids", None)
@@ -99,8 +100,7 @@ class ReportingPolicyPermission(ReportingBasePermission):
         self.policy_code = policy_code
 
     def get_policy_code(self, view):
-        code = self.policy_code or getattr(view, "reporting_policy_code", None)
-        return code
+        return self.policy_code or getattr(view, "reporting_policy_code", None)
 
 
 class ReportingReportKeyPermission(ReportingBasePermission):
@@ -115,7 +115,10 @@ class ReportingReportKeyPermission(ReportingBasePermission):
             return True
         from apps.reporting.access.report_registry import ReportRegistry
         if not ReportRegistry.has(report_key):
-            return self.deny(code="reporting_report_not_found", message=f"Unknown report key: {report_key!r}.")
+            raise ReportingReportNotFound(
+                f"Unknown report key: {report_key!r}.",
+                details={"report_key": report_key},
+            )
         definition = ReportRegistry.get(report_key)
         actor = self.resolve_actor(request)
         try:
@@ -125,12 +128,21 @@ class ReportingReportKeyPermission(ReportingBasePermission):
         return True
 
     def get_report_key(self, request, view):
-        return (
-            getattr(view, "report_key", None)
-            or request.query_params.get("report_key")
-            or request.data.get("report_key") if hasattr(request, "data") else None
-            or request.parser_context.get("kwargs", {}).get("report_key") if hasattr(request, "parser_context") else None
-        )
+        view_key = getattr(view, "report_key", None)
+        if view_key:
+            return view_key
+        query_key = request.query_params.get("report_key")
+        if query_key:
+            return query_key
+        data = getattr(request, "data", None)
+        if isinstance(data, dict) and data.get("report_key"):
+            return data["report_key"]
+        parser_context = getattr(request, "parser_context", None)
+        if isinstance(parser_context, dict):
+            kwargs = parser_context.get("kwargs") or {}
+            if kwargs.get("report_key"):
+                return kwargs["report_key"]
+        return None
 
 
 class ReportingDashboardPermission(ReportingBasePermission):

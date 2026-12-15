@@ -84,6 +84,13 @@ class ReportingAudit:
             payload.update(metadata)
         return payload
 
+    @staticmethod
+    def _target_id(instance, metadata, event_code):
+        target_id = getattr(instance, "pk", None)
+        if target_id is None:
+            target_id = (metadata or {}).get("target_id") or (metadata or {}).get("snapshot_date")
+        return str(target_id or event_code)
+
     @classmethod
     def record(cls, *, event_code, actor=None, tenant=None, target_type=None, target_id=None, before=None, after=None, metadata=None, request=None):
         return record_audit(
@@ -119,7 +126,7 @@ class ReportingAudit:
             actor=actor,
             tenant=tenant or getattr(snapshot, "tenant", None),
             target_type=cls.TARGET_SNAPSHOT,
-            target_id=str(getattr(snapshot, "pk", "")),
+            target_id=cls._target_id(snapshot, metadata, event_code),
             before=before,
             after=snapshot,
             metadata=metadata,
@@ -133,7 +140,7 @@ class ReportingAudit:
             actor=actor,
             tenant=tenant or getattr(aggregate, "tenant", None),
             target_type=cls.TARGET_AGGREGATE,
-            target_id=str(getattr(aggregate, "pk", "")),
+            target_id=cls._target_id(aggregate, metadata, event_code),
             before=before,
             after=aggregate,
             metadata=metadata,
@@ -147,7 +154,7 @@ class ReportingAudit:
             actor=actor,
             tenant=tenant or getattr(entry, "tenant", None),
             target_type=cls.TARGET_ACTIVITY_FEED,
-            target_id=str(getattr(entry, "pk", "")),
+            target_id=cls._target_id(entry, metadata, event_code),
             before=before,
             after=entry,
             metadata=metadata,
@@ -161,7 +168,7 @@ class ReportingAudit:
             actor=actor,
             tenant=tenant or getattr(export_job, "tenant", None),
             target_type=cls.TARGET_EXPORT_JOB,
-            target_id=str(getattr(export_job, "pk", "")),
+            target_id=cls._target_id(export_job, metadata, event_code),
             before=before,
             after=export_job,
             metadata=metadata,
@@ -175,7 +182,7 @@ class ReportingAudit:
             actor=actor,
             tenant=tenant or getattr(saved_report, "tenant", None),
             target_type=cls.TARGET_SAVED_REPORT,
-            target_id=str(getattr(saved_report, "pk", "")),
+            target_id=cls._target_id(saved_report, metadata, event_code),
             before=before,
             after=saved_report,
             metadata=metadata,
@@ -189,7 +196,7 @@ class ReportingAudit:
             actor=actor,
             tenant=tenant or getattr(report_run, "tenant", None),
             target_type=cls.TARGET_REPORT_RUN,
-            target_id=str(getattr(report_run, "pk", "")),
+            target_id=cls._target_id(report_run, metadata, event_code),
             before=before,
             after=report_run,
             metadata=metadata,
@@ -203,7 +210,7 @@ class ReportingAudit:
             actor=actor,
             tenant=tenant or getattr(settings, "tenant", None),
             target_type=cls.TARGET_SETTINGS,
-            target_id=str(getattr(settings, "pk", "")),
+            target_id=cls._target_id(settings, metadata, event_code),
             before=before,
             after=settings,
             metadata=metadata,
@@ -217,7 +224,7 @@ class ReportingAudit:
             actor=actor,
             tenant=tenant or getattr(quota, "tenant", None),
             target_type=cls.TARGET_QUOTA,
-            target_id=str(getattr(quota, "pk", "")),
+            target_id=cls._target_id(quota, metadata, event_code),
             before=before,
             after=quota,
             metadata=metadata,

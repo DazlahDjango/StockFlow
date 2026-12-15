@@ -88,7 +88,7 @@ class ReportExportJob(TenantScopedModel):
         if self.retention_days:
             self.expires_at = now + timezone.timedelta(days=self.retention_days)
         self.error_message = ""
-        self.save(update_fields=["status", "completed_at", "file_name", "file_size", "content_type", "row_count", "expires_at", "error_message", "updated_at"])
+        self.save(update_fields=["status", "completed_at", "file", "file_name", "file_size", "content_type", "row_count", "expires_at", "error_message", "updated_at"])
 
     def mark_failed(self, error_message=""):
         self.status = "failed"

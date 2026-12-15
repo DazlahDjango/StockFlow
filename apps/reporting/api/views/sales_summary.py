@@ -1,6 +1,6 @@
 # apps/reporting/api/views/sales_summary.py
 from rest_framework.response import Response
-from rest_framework.views import APIView
+from apps.reporting.api.views.base import ReportingAPIView
 
 from apps.reporting.api.permissions import IsReportingAuthenticated, ReportingSalesPermission
 from apps.reporting.api.serializers.sales_summary import SalesPipelineSerializer, SalesSummarySerializer
@@ -10,7 +10,7 @@ from apps.reporting.services.detail import sales_summary_service
 __all__ = ["SalesSummaryView", "SalesPipelineView"]
 
 
-class SalesSummaryView(APIView):
+class SalesSummaryView(ReportingAPIView):
     permission_classes = [IsReportingAuthenticated, ReportingSalesPermission]
     throttle_classes = [ReportingDetailThrottle]
 
@@ -24,7 +24,7 @@ class SalesSummaryView(APIView):
         return Response(SalesSummarySerializer(data).data)
 
 
-class SalesPipelineView(APIView):
+class SalesPipelineView(ReportingAPIView):
     permission_classes = [IsReportingAuthenticated, ReportingSalesPermission]
     throttle_classes = [ReportingDetailThrottle]
 

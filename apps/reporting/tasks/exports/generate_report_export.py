@@ -78,6 +78,7 @@ def generate_report_export(self, job_id, tenant_id):
             actor=None,
             record=False,
             audit=False,
+            system=True,
         )
         rendered = export_renderers.render(
             job.format,

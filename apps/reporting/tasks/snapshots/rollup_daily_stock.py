@@ -2,6 +2,7 @@
 from celery import shared_task
 from django.utils import timezone
 
+from apps.reporting.exceptions import ReportingTenantRequired
 from apps.reporting.services.snapshot import daily_stock_snapshot
 from apps.reporting.tasks.base import current_date_window, resolve_scope_for_tenant
 
@@ -18,8 +19,10 @@ def rollup_daily_stock(self, tenant_id, start_date_iso=None, end_date_iso=None, 
         else:
             start_date, end_date = current_date_window(days=1)
         scope = resolve_scope_for_tenant(tenant_id, start_date=start_date, end_date=end_date, warehouse_ids=warehouse_ids)
-        count = daily_stock_snapshot.build_range(scope, start_date, end_date)
+        count = daily_stock_snapshot.build_range(scope, start_date, end_date, system=True)
         return {"tenant_id": str(tenant_id), "rows": count, "start_date": start_date.isoformat(), "end_date": end_date.isoformat()}
+    except ReportingTenantRequired as exc:
+        return {"tenant_id": str(tenant_id), "rows": 0, "error": f"{exc.__class__.__name__}: {exc}"}
     except Exception as exc:
         try:
             raise self.retry(exc=exc)

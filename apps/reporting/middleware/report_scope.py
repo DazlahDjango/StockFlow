@@ -1,18 +1,17 @@
 # apps/reporting/middleware/report_scope.py
-from dataclasses import replace
 from datetime import date
 
 from django.http import JsonResponse
 from django.utils import timezone
 
 from apps.accounts.access.actor import ActorResolver
-from apps.reporting.access.report_scope import ReportScope, ReportScopeError, build_report_scope
+from apps.reporting.access.report_scope import ReportScopeError, build_report_scope
 from apps.reporting.constants import REPORT_PERIOD_DEFAULT_DAYS, REPORT_TIMEZONE_FALLBACK
+from apps.reporting.services.access.warehouse_scope import resolve_actor_warehouse_ids
 
 __all__ = ["ReportScopeMiddleware"]
 
 
-_DATE_PARAMS = ("start_date", "end_date")
 _WAREHOUSE_HEADERS = ("HTTP_X_WAREHOUSE_IDS", "HTTP_X_WAREHOUSE_ID")
 _SCOPE_EXEMPT_PREFIXES = (
     "/admin/",
@@ -83,10 +82,8 @@ def _resolve_date_window(request):
     return start, end
 
 
-def _intersect_with_actor_warehouses(warehouse_ids, actor):
-    if actor is None:
-        return warehouse_ids
-    assigned = getattr(actor, "warehouse_ids", None)
+def _intersect_with_actor_warehouses(warehouse_ids, actor, tenant_id):
+    assigned = resolve_actor_warehouse_ids(actor, tenant_id)
     if assigned is None:
         return warehouse_ids
     allowed = frozenset(int(w) for w in assigned)
@@ -107,8 +104,9 @@ class ReportScopeMiddleware:
         if tenant is None:
             return self.get_response(request)
         actor = ActorResolver.resolve(request)
+        request.reporting_actor = actor
         start_date, end_date = _resolve_date_window(request)
-        warehouse_ids = _intersect_with_actor_warehouses(_parse_warehouse_ids(request), actor)
+        warehouse_ids = _intersect_with_actor_warehouses(_parse_warehouse_ids(request), actor, tenant.pk)
         timezone_name = _resolve_timezone_name(tenant, request)
         try:
             scope = build_report_scope(

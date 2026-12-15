@@ -1,7 +1,7 @@
 # apps/reporting/api/views/saved_report.py
 from rest_framework import status
 from rest_framework.response import Response
-from rest_framework.views import APIView
+from apps.reporting.api.views.base import ReportingAPIView
 
 from apps.reporting.api.permissions import (
     IsReportingAuthenticated,
@@ -27,7 +27,7 @@ __all__ = [
 ]
 
 
-class SavedReportListCreateView(APIView):
+class SavedReportListCreateView(ReportingAPIView):
     permission_classes = [IsReportingAuthenticated, ReportingSavedReportPermission]
     throttle_classes = [ReportingSavedReportThrottle]
 
@@ -62,7 +62,7 @@ class SavedReportListCreateView(APIView):
         return Response(SavedReportSerializer(saved).data, status=status.HTTP_201_CREATED)
 
 
-class SavedReportDetailView(APIView):
+class SavedReportDetailView(ReportingAPIView):
     permission_classes = [IsReportingAuthenticated, ReportingSavedReportOwnerPermission]
     throttle_classes = [ReportingSavedReportThrottle]
 
@@ -81,7 +81,7 @@ class SavedReportDetailView(APIView):
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
-class SavedReportShareView(APIView):
+class SavedReportShareView(ReportingAPIView):
     permission_classes = [IsReportingAuthenticated, ReportingSavedReportOwnerPermission]
     throttle_classes = [ReportingSavedReportThrottle]
 
@@ -92,7 +92,7 @@ class SavedReportShareView(APIView):
         return Response(SavedReportSerializer(saved).data)
 
 
-class SavedReportUnshareView(APIView):
+class SavedReportUnshareView(ReportingAPIView):
     permission_classes = [IsReportingAuthenticated, ReportingSavedReportOwnerPermission]
     throttle_classes = [ReportingSavedReportThrottle]
 
@@ -101,7 +101,7 @@ class SavedReportUnshareView(APIView):
         return Response(SavedReportSerializer(saved).data)
 
 
-class SavedReportSetDefaultView(APIView):
+class SavedReportSetDefaultView(ReportingAPIView):
     permission_classes = [IsReportingAuthenticated, ReportingSavedReportOwnerPermission]
     throttle_classes = [ReportingSavedReportThrottle]
 
@@ -110,7 +110,7 @@ class SavedReportSetDefaultView(APIView):
         return Response(SavedReportSerializer(saved).data)
 
 
-class SavedReportRunView(APIView):
+class SavedReportRunView(ReportingAPIView):
     permission_classes = [IsReportingAuthenticated, ReportingSavedReportOwnerPermission]
     throttle_classes = [ReportingSavedReportThrottle]
 

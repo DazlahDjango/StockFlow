@@ -1,16 +1,16 @@
 # apps/reporting/api/views/dashboard.py
 from rest_framework.response import Response
-from rest_framework.views import APIView
 
 from apps.reporting.api.permissions import IsReportingAuthenticated, ReportingDashboardPermission
 from apps.reporting.api.serializers.dashboard import DashboardCompositeSerializer
 from apps.reporting.api.throttles import ReportingDashboardThrottle
+from apps.reporting.api.views.base import ReportingAPIView
 from apps.reporting.services.dashboard import dashboard_composite_service
 
 __all__ = ["DashboardCompositeView"]
 
 
-class DashboardCompositeView(APIView):
+class DashboardCompositeView(ReportingAPIView):
     permission_classes = [IsReportingAuthenticated, ReportingDashboardPermission]
     throttle_classes = [ReportingDashboardThrottle]
 

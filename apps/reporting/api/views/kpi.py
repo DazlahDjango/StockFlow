@@ -1,6 +1,6 @@
 # apps/reporting/api/views/kpi.py
 from rest_framework.response import Response
-from rest_framework.views import APIView
+from apps.reporting.api.views.base import ReportingAPIView
 
 from apps.reporting.api.permissions import IsReportingAuthenticated, ReportingDashboardPermission
 from apps.reporting.api.serializers.kpi import KpiSerializer
@@ -10,7 +10,7 @@ from apps.reporting.services.dashboard import kpi_service
 __all__ = ["KpiView"]
 
 
-class KpiView(APIView):
+class KpiView(ReportingAPIView):
     permission_classes = [IsReportingAuthenticated, ReportingDashboardPermission]
     throttle_classes = [ReportingPanelThrottle]
 

@@ -1,6 +1,6 @@
 # apps/reporting/api/views/supplier_summary.py
 from rest_framework.response import Response
-from rest_framework.views import APIView
+from apps.reporting.api.views.base import ReportingAPIView
 
 from apps.reporting.api.permissions import IsReportingAuthenticated, ReportingSuppliersPermission
 from apps.reporting.api.serializers.supplier_summary import SupplierPerformanceSerializer, SupplierSummarySerializer
@@ -10,7 +10,7 @@ from apps.reporting.services.detail import supplier_summary_service
 __all__ = ["SupplierSummaryView", "SupplierPerformanceView"]
 
 
-class SupplierSummaryView(APIView):
+class SupplierSummaryView(ReportingAPIView):
     permission_classes = [IsReportingAuthenticated, ReportingSuppliersPermission]
     throttle_classes = [ReportingDetailThrottle]
 
@@ -24,7 +24,7 @@ class SupplierSummaryView(APIView):
         return Response(SupplierSummarySerializer(data).data)
 
 
-class SupplierPerformanceView(APIView):
+class SupplierPerformanceView(ReportingAPIView):
     permission_classes = [IsReportingAuthenticated, ReportingSuppliersPermission]
     throttle_classes = [ReportingDetailThrottle]
 

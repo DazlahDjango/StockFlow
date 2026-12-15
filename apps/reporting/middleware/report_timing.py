@@ -1,12 +1,11 @@
 # apps/reporting/middleware/report_timing.py
+import logging
 import time
-
-from django.utils.log import getLogger
 
 __all__ = ["ReportTimingMiddleware"]
 
 
-logger = getLogger("apps.reporting.timing")
+logger = logging.getLogger("apps.reporting.timing")
 _SLOW_THRESHOLD_MS = 1000
 _HEADER_NAME = "HTTP_X_REPORT_TIMING"
 

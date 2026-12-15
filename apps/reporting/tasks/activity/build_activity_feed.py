@@ -12,7 +12,7 @@ def build_activity_feed(self, tenant_id, days=30, limit=500, warehouse_ids=None)
     try:
         start_date, end_date = current_date_window(days=days)
         scope = resolve_scope_for_tenant(tenant_id, start_date=start_date, end_date=end_date, warehouse_ids=warehouse_ids)
-        result = activity_ingest.ingest_all(scope, days=days, limit=limit)
+        result = activity_ingest.ingest_all(scope, days=days, limit=limit, system=True)
         return {"tenant_id": str(tenant_id), **result}
     except Exception as exc:
         try:

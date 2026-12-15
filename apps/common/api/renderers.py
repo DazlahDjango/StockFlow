@@ -13,7 +13,7 @@ class EnvelopeJSONRenderer(JSONRenderer):
 
         if status_code >= 400:
             payload = data if isinstance(data, dict) and "error" in data else {"error": {"code": "error", "message": "An error occurred.", "status": status_code, "details": data}}
-        elif isinstance(data, dict) and ("data" in data or "meta" in data):
+        elif isinstance(data, dict) and "data" in data:
             payload = data
         else:
             payload = {"data": data}

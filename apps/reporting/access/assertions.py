@@ -1,6 +1,5 @@
 # apps/reporting/access/assertions.py
 from apps.accounts.access.assertions import Assertions as AccountAssertions
-from apps.accounts.access.actor import ActorResolver
 
 from apps.reporting.access.report_scope import ReportScope, ReportScopeError
 from apps.reporting.exceptions import ReportingPermissionDenied
@@ -33,8 +32,9 @@ class ReportingAssertions:
 
     @staticmethod
     def assert_warehouse_scope(actor, scope):
+        from apps.reporting.services.access.warehouse_scope import resolve_actor_warehouse_ids
         ReportingAssertions.assert_scope(scope)
-        assigned_ids = getattr(actor, "warehouse_ids", None) if actor is not None else None
+        assigned_ids = resolve_actor_warehouse_ids(actor, scope.tenant_id) if actor is not None else None
         if assigned_ids is not None:
             allowed = frozenset(int(w) for w in assigned_ids)
             if scope.warehouse_ids is None:
