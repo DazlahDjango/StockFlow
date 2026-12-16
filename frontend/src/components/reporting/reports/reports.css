@@ -1,0 +1,228 @@
+/* frontend/src/components/reporting/reports/reports.css */
+
+.rpt-report-key-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 6px;
+    background: var(--sf-surface-hover);
+    border-radius: 6px;
+    font-size: 10px;
+    color: var(--sf-text-muted);
+    font-family: ui-monospace, SFMono-Regular, monospace;
+}
+
+.rpt-report-key-badge__label {
+    color: var(--sf-text-secondary);
+}
+
+.rpt-report-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+}
+
+.rpt-report-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px;
+    background: var(--sf-surface);
+    border: 1px solid var(--sf-border);
+    border-radius: 10px;
+    text-align: left;
+    color: var(--sf-text);
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.rpt-report-card--clickable {
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.rpt-report-card--clickable:hover {
+    background: var(--sf-surface-hover);
+    border-color: var(--sf-primary);
+}
+
+.rpt-report-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.rpt-report-card__label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--sf-text);
+}
+
+.rpt-report-card__description {
+    font-size: 11px;
+    color: var(--sf-text-muted);
+    margin: 0;
+}
+
+.rpt-report-card__tag {
+    align-self: flex-start;
+    font-size: 10px;
+    padding: 1px 6px;
+    background: rgba(96, 165, 250, 0.15);
+    color: var(--sf-info);
+    border-radius: 999px;
+}
+
+.rpt-category-tabs {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--sf-border);
+}
+
+.rpt-category-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--sf-text-secondary);
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+.rpt-category-tab:hover {
+    color: var(--sf-text);
+}
+
+.rpt-category-tab--active {
+    color: var(--sf-primary);
+    border-bottom-color: var(--sf-primary);
+}
+
+.rpt-category-tab__count {
+    font-size: 10px;
+    color: var(--sf-text-muted);
+}
+
+.rpt-catalog-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.rpt-catalog-search__count {
+    font-size: 12px;
+    color: var(--sf-text-muted);
+}
+
+.rpt-report-picker {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.rpt-runner {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.rpt-runner-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.rpt-runner-header__left {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.rpt-runner-header__title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--sf-text);
+    margin: 0;
+}
+
+.rpt-runner-header__meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.rpt-runner-header__category {
+    font-size: 11px;
+    color: var(--sf-text-muted);
+    text-transform: capitalize;
+}
+
+.rpt-runner-header__tag {
+    font-size: 10px;
+    padding: 1px 6px;
+    background: rgba(96, 165, 250, 0.15);
+    color: var(--sf-info);
+    border-radius: 999px;
+}
+
+.rpt-runner-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.rpt-runner-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.rpt-runner-body__meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    color: var(--sf-text-muted);
+    padding-top: 8px;
+    border-top: 1px solid var(--sf-border);
+}
+
+.rpt-generic-table__note {
+    font-size: 11px;
+    color: var(--sf-text-muted);
+    margin: 8px 0 0;
+}
+
+.rpt-generic-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.rpt-generic-summary__empty,
+.rpt-generic-summary__scalar {
+    font-size: 13px;
+    color: var(--sf-text-muted);
+    margin: 0;
+}
+
+.rpt-runner-skeleton {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}

@@ -2,12 +2,12 @@ import { useCallback, useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { fetchWarehouses, fetchWarehouse, createWarehouse, updateWarehouse, deleteWarehouse, activateWarehouse, deactivateWarehouse, suspendWarehouse, resumeWarehouse, archiveWarehouse, restoreWarehouse, setDefaultWarehouse, unsetDefaultWarehouse } from "@/store/warehouse/slices/warehouse.slice";
 import { selectWarehouseList, selectWarehouseEntity, selectWarehouseListLoading, selectWarehouseEntityLoading, selectWarehouseSubmitting, selectWarehouseListError, selectWarehouseEntityError } from "@/store/warehouse/selectors/warehouse.selectors";
-import type { WarehouseCreatePayload, WarehouseUpdatePayload } from "@/types/warehouse";
+import type { Warehouse, WarehouseCreatePayload, WarehouseUpdatePayload } from "@/types/warehouse";
 import type { WarehouseListParams } from "@/services/warehouse/warehouse.service";
 
 export const useWarehouses = (slug: string, autoFetch = true) => {
     const dispatch = useAppDispatch();
-    const items = useAppSelector(selectWarehouseList);
+    const items = useAppSelector(selectWarehouseList) as Warehouse[];
     const loading = useAppSelector(selectWarehouseListLoading);
     const error = useAppSelector(selectWarehouseListError);
 

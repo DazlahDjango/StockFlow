@@ -1,0 +1,10 @@
+/* frontend/src/components/reporting/reporting.css */
+
+@import "./common/common.css";
+@import "./charts/charts.css";
+@import "./dashboard/dashboard.css";
+@import "./detail/detail.css";
+@import "./reports/reports.css";
+@import "./exports/exports.css";
+@import "./savedReports/savedReports.css";
+@import "./activity/activity.css";

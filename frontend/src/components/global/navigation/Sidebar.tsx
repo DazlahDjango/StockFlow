@@ -30,7 +30,7 @@ import {
     LuRefreshCw,
     LuActivity,
 } from "react-icons/lu";
-import { FileBarChart } from "lucide-react";
+import { FileBarChart, Bookmark, Download, BarChart3, LineChart, Search, Warehouse, Activity, ClipboardList, Truck } from "lucide-react";
 import { useActiveTenant } from "@/contexts/tenants";
 import { useTenantSlug } from "@/hooks/tenants";
 import { useCurrentUser } from "@/hooks/accounts/useCurrentUser";
@@ -42,6 +42,7 @@ import { suppliersPaths } from "@/constants/routes/suppliers";
 import { salesPaths } from "@/constants/routes/sales";
 import { procurementPaths } from "@/constants/routes/procurement";
 import { inventoryPaths } from "@/constants/routes/inventory";
+import { reportingPaths } from "@/constants/routes/reporting";
 import SidebarItem from "./SidebarItem";
 import SidebarGroup from "./SidebarGroup";
 
@@ -113,6 +114,28 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                         )}
                     </SidebarGroup>
 
+                    <SidebarGroup label="Procurement">
+                        <SidebarItem label="Requests" to={procurementPaths.requests(tenantSlug)} icon={LuClipboardList} />
+                        <SidebarItem label="Orders" to={procurementPaths.orders(tenantSlug)} icon={LuShoppingCart} />
+                        <SidebarItem label="Receipts" to={procurementPaths.receipts(tenantSlug)} icon={LuTruck} />
+                        <SidebarItem label="Approvals" to={procurementPaths.approvals(tenantSlug)} icon={LuListChecks} />
+                        <SidebarItem label="Sequences" to={procurementPaths.sequences(tenantSlug)} icon={LuHash} />
+                        <SidebarItem label="Supplier references" to={procurementPaths.supplierReferences(tenantSlug)} icon={LuFileText} />
+                    </SidebarGroup>
+
+                    <SidebarGroup label="Reporting & Analytics">
+                        <SidebarItem label="Dashboard" to={reportingPaths.dashboard(tenantSlug)} icon={BarChart3} />
+                        <SidebarItem label="Reports" to={reportingPaths.reports(tenantSlug)} icon={Search} />
+                        <SidebarItem label="Movements" to={reportingPaths.movements(tenantSlug)} icon={Activity} />
+                        <SidebarItem label="Sales Analytics" to={reportingPaths.salesAnalytics(tenantSlug)} icon={LineChart} />
+                        <SidebarItem label="Supplier Analytics" to={reportingPaths.supplierAnalytics(tenantSlug)} icon={Truck} />
+                        <SidebarItem label="Procurement Analytics" to={reportingPaths.procurementAnalytics(tenantSlug)} icon={ClipboardList} />
+                        <SidebarItem label="Inventory Analytics" to={reportingPaths.inventoryAnalytics(tenantSlug)} icon={Warehouse} />
+                        <SidebarItem label="Activity" to={reportingPaths.activity(tenantSlug)} icon={Activity} />
+                        <SidebarItem label="Exports" to={reportingPaths.exports(tenantSlug)} icon={Download} />
+                        <SidebarItem label="Saved Reports" to={reportingPaths.savedReports(tenantSlug)} icon={Bookmark} />
+                    </SidebarGroup>
+
                     <SidebarGroup label="Analytics">
                         <SidebarItem label="Sales Reports" to={salesPaths.reports(tenantSlug)} icon={FileBarChart} />
                         <SidebarItem label="Sales Analytics" to={salesPaths.reports(tenantSlug)} icon={LuChartNoAxesCombined} />
@@ -121,15 +144,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                     <SidebarGroup label="Operations">
                         <SidebarItem label="Sales Policies" to={salesPaths.policies(tenantSlug)} icon={LuShieldCheck} />
                         <SidebarItem label="Sales Notes" to={salesPaths.notes(tenantSlug)} icon={LuStickyNote} />
-                    </SidebarGroup>
-
-                    <SidebarGroup label="Procurement">
-                        <SidebarItem label="Requests" to={procurementPaths.requests(tenantSlug)} icon={LuClipboardList} />
-                        <SidebarItem label="Orders" to={procurementPaths.orders(tenantSlug)} icon={LuShoppingCart} />
-                        <SidebarItem label="Receipts" to={procurementPaths.receipts(tenantSlug)} icon={LuTruck} />
-                        <SidebarItem label="Approvals" to={procurementPaths.approvals(tenantSlug)} icon={LuListChecks} />
-                        <SidebarItem label="Sequences" to={procurementPaths.sequences(tenantSlug)} icon={LuHash} />
-                        <SidebarItem label="Supplier references" to={procurementPaths.supplierReferences(tenantSlug)} icon={LuFileText} />
                     </SidebarGroup>
 
                     {(isOwner || isAdmin || isPlatformStaff) && (

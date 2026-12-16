@@ -1,13 +1,58 @@
 
-# Default text files to LF
+# ============================================================
+# DEFAULT TEXT FILES
+# ============================================================
 * text=auto eol=lf
 
-# Windows-specific scripts
+# ============================================================
+# PYTHON BACKEND
+# ============================================================
+*.py text eol=lf
+*.pyi text eol=lf
+
+# ============================================================
+# FRONTEND - REACT / TYPESCRIPT
+# ============================================================
+*.ts text eol=lf
+*.tsx text eol=lf
+*.js text eol=lf
+*.jsx text eol=lf
+*.mjs text eol=lf
+*.cjs text eol=lf
+*.css text eol=lf
+*.scss text eol=lf
+*.html text eol=lf
+*.json text eol=lf
+*.jsonc text eol=lf
+
+# ============================================================
+# CONFIGURATION
+# ============================================================
+*.yml text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+*.ini text eol=lf
+*.cfg text eol=lf
+*.env text eol=lf
+*.sh text eol=lf
+
+# ============================================================
+# DOCUMENTATION
+# ============================================================
+*.md text eol=lf
+*.txt text eol=lf
+*.rst text eol=lf
+
+# ============================================================
+# WINDOWS SCRIPTS
+# ============================================================
+*.ps1 text eol=crlf
 *.bat text eol=crlf
 *.cmd text eol=crlf
-*.ps1 text eol=crlf
 
-# Binary files
+# ============================================================
+# BINARY FILES
+# ============================================================
 *.png binary
 *.jpg binary
 *.jpeg binary
@@ -16,3 +61,8 @@
 *.pdf binary
 *.woff binary
 *.woff2 binary
+*.ttf binary
+*.eot binary
+*.mp4 binary
+*.zip binary
+*.gz binary

@@ -1,0 +1,299 @@
+frontend/src/
+│
+├── constants/
+│   ├── api/
+│   │   └── reporting.ts                       # Reporting API endpoint URLs, enums, defaults, storage keys
+│   └── routes/
+│       └── reporting.ts                       # REPORTING_ROUTES + reportingPaths
+│
+├── types/
+│   └── reporting/
+│       ├── index.ts                           # Barrel export
+│       ├── common.types.ts                    # Pagination, envelope, scope params, ReportMeta
+│       ├── kpi.types.ts
+│       ├── inventoryOverview.types.ts
+│       ├── stockByLocation.types.ts
+│       ├── stockByCategory.types.ts
+│       ├── lowStock.types.ts
+│       ├── topMoving.types.ts
+│       ├── purchaseOrderSummary.types.ts
+│       ├── stockSummary.types.ts
+│       ├── recentActivity.types.ts
+│       ├── warehouseUtilization.types.ts
+│       ├── dashboard.types.ts                 # DashboardCompositeData + params
+│       ├── detail.types.ts                    # MovementHistory, SalesSummary, SalesPipeline, SupplierSummary, SupplierPerformance
+│       ├── execution.types.ts                 # ReportRunRequest / ReportRunResponse
+│       ├── export.types.ts                    # ExportJob, CreateRequest, Status, DownloadPayload
+│       └── savedReport.types.ts               # SavedReport, Create/Update/Share requests
+│
+├── utils/
+│   └── reporting/
+│       ├── index.ts                           # Barrel export
+│       ├── format.util.ts                     # toNumber, formatNumber/Currency/Percent/Quantity, dates, fileSizeLabel
+│       ├── scope.util.ts                      # DateRange, defaultDateRange, validateDateRange, paramsToQueryString, warehouse header parsing
+│       ├── dashboard.util.ts                  # kpiCards, stockSummaryDelta, reservationRateLabel, windowLabel
+│       ├── chart.util.ts                      # toInventoryOverviewSeries/DeltaSeries, toCategoryDonut, toPurchaseOrderDonut, groupWarehouseUtilization, utilizationTone
+│       ├── export.util.ts                     # formatLabel, statusLabel, exportJobSummary, canDownload/Cancel/Delete, isExpired, exportJobDetails, suggestedFileName
+│       └── savedReport.util.ts                # visibilityLabel, isShared, serializeParameters, savedReportSummary/Meta, shareRoles, sortedSavedReports
+│
+├── services/
+│   ├── config/
+│   │   └── clients.ts                         # + reportingApiClient export
+│   └── reporting/
+│       ├── index.ts                           # Barrel export
+│       ├── errors.ts                          # ReportingApiError hierarchy + ReportingErrors guards
+│       ├── base.service.ts                    # ReportingBaseService (request/requestPaginated/requestVoid/requestBlob)
+│       ├── dashboard.service.ts               # Composite + 10 panel endpoints
+│       ├── detail.service.ts                  # Movements, movementsSummary, salesSummary, salesPipeline, supplierSummary, supplierPerformance
+│       ├── execution.service.ts               # POST /run/
+│       ├── export.service.ts                  # list/create/detail/status/download/cancel/remove
+│       ├── savedReport.service.ts             # list/create/detail/update/remove/share/unshare/setDefault/run
+│       └── metadata.service.ts                # Static report catalog (ReportCatalogEntry[]) for the picker
+│
+├── store/
+│   ├── reporting/
+│   │   ├── index.ts                           # reportingReducer (combineReducers) + exports
+│   │   ├── types.ts                           # ReportingState (dashboard/detail/execution/exports/savedReports)
+│   │   ├── middleware/
+│   │   │   ├── index.ts
+│   │   │   └── reporting.middleware.ts        # Observes rejected actions → CustomEvent + dev log + classifier
+│   │   ├── selectors/
+│   │   │   ├── index.ts
+│   │   │   ├── base.selectors.ts              # selectReportingState, selectHasAnyError, selectAnyMutationLoading
+│   │   │   ├── dashboard.selectors.ts         # Per-panel data/loading/error/lastFetchedAt
+│   │   │   ├── detail.selectors.ts            # Per-detail-section data/loading/error
+│   │   │   ├── execution.selectors.ts         # Result, resultData, meta, loading, error, runningKeys
+│   │   │   ├── export.selectors.ts            # List/current/status/loading/error per action
+│   │   │   └── savedReport.selectors.ts       # List/current/filters/loading/error per action
+│   │   └── slices/
+│   │       ├── index.ts
+│   │       ├── dashboard.slice.ts             # Composite + 10 panel thunks + DashboardState
+│   │       ├── detail.slice.ts                # 6 detail thunks + DetailState
+│   │       ├── execution.slice.ts             # runReport thunk + ExecutionState
+│   │       ├── export.slice.ts                # 7 export thunks + ExportState
+│   │       └── savedReport.slice.ts           # 9 savedReport thunks + SavedReportState
+│   ├── rootReducer.ts                         # + reporting: reportingReducer
+│   └── store.ts                               # + reportingMiddleware in chain, + reporting ignored actions/paths
+│
+├── hooks/
+│   └── reporting/
+│       ├── index.ts
+│       ├── useDashboard.ts                    # useDashboard (composite) + useDashboardPanels (per-panel)
+│       ├── useDetailReports.ts                # All 6 detail sections + loaders
+│       ├── useDashboardDateRange.ts           # Persisted date range (localStorage) + validation
+│       ├── useWarehouseScope.ts               # Persisted warehouseIds + X-Warehouse-Ids header builder
+│       ├── useReportDefinitions.ts            # Static catalog access (all/categories/search/byKey)
+│       ├── useReportExecution.ts              # run() / runCurrent() / isRunning(key)
+│       ├── useExports.ts                      # List/create/cancel/remove/download + polling status
+│       ├── useSavedReports.ts                 # CRUD + share/unshare/setDefault/run
+│       ├── useReportExport.ts                 # Convenience "export this report now"
+│       ├── useRecentActivity.ts               # Activity rows with relative_time + unreadCount
+│       ├── useReportingFilters.ts             # useMovementFilters + useSupplierPerformanceFilters
+│       └── useReportPolling.ts                # Poll a job until terminal status
+│
+├── contexts/
+│   └── reporting/
+│       ├── index.ts
+│       └── ReportingContext.tsx               # ReportingContext + Provider + useReportingContext
+│
+├── providers/
+│   ├── reporting/
+│   │   ├── index.ts
+│   │   └── ReportingProvider.tsx              # Wraps ReportingContext — date range, warehouse scope, catalog, lastReportKey
+│   └── TenantScopedLayout.tsx                 # + ReportingProvider nested inside InventoryProvider
+│
+├── components/
+│   ├── reporting/
+│   │   ├── index.ts                           # Top-level barrel (re-exports all 8 tiers)
+│   │   ├── reporting.css                      # @imports all 8 tier CSS files
+│   │   │
+│   │   ├── common/
+│   │   │   ├── index.ts
+│   │   │   ├── common.css
+│   │   │   ├── ReportPanel.tsx
+│   │   │   ├── ReportHeader.tsx
+│   │   │   ├── ReportEmptyState.tsx
+│   │   │   ├── ReportErrorState.tsx
+│   │   │   ├── ReportSkeleton.tsx
+│   │   │   ├── ReportLoadingOverlay.tsx
+│   │   │   ├── ReportErrorBanner.tsx
+│   │   │   ├── DeltaBadge.tsx
+│   │   │   ├── KpiCard.tsx
+│   │   │   ├── StatTile.tsx
+│   │   │   ├── MetricRow.tsx
+│   │   │   ├── StatusPill.tsx
+│   │   │   ├── PeriodLabel.tsx
+│   │   │   ├── SourceBadge.tsx
+│   │   │   ├── WarehouseTag.tsx
+│   │   │   ├── WarehouseScopeSelector.tsx
+│   │   │   ├── DateRangePicker.tsx
+│   │   │   ├── ReportScopeBar.tsx
+│   │   │   ├── ExportButton.tsx
+│   │   │   ├── ReportRefreshButton.tsx
+│   │   │   ├── CopyReportLinkButton.tsx
+│   │   │   ├── SearchInput.tsx
+│   │   │   ├── FilterChip.tsx
+│   │   │   ├── FilterChipGroup.tsx
+│   │   │   ├── ConfirmActionDialog.tsx
+│   │   │   └── PaginationBar.tsx
+│   │   │
+│   │   ├── charts/
+│   │   │   ├── index.ts
+│   │   │   ├── charts.css
+│   │   │   ├── ChartTooltip.tsx
+│   │   │   ├── ChartLegend.tsx
+│   │   │   ├── ChartEmptyState.tsx
+│   │   │   ├── ChartLoadingState.tsx
+│   │   │   ├── LineChartPanel.tsx
+│   │   │   ├── AreaChartPanel.tsx
+│   │   │   ├── DonutChartPanel.tsx
+│   │   │   ├── BarChartPanel.tsx
+│   │   │   ├── HorizontalBarPanel.tsx
+│   │   │   ├── Sparkline.tsx
+│   │   │   └── MiniBarChart.tsx
+│   │   │
+│   │   ├── dashboard/
+│   │   │   ├── index.ts
+│   │   │   ├── dashboard.css
+│   │   │   ├── DashboardHeader.tsx
+│   │   │   ├── KpiStrip.tsx
+│   │   │   ├── InventoryOverviewPanel.tsx
+│   │   │   ├── StockByLocationPanel.tsx
+│   │   │   ├── StockByLocationMap.tsx
+│   │   │   ├── StockByCategoryPanel.tsx
+│   │   │   ├── LowStockAlertPanel.tsx
+│   │   │   ├── LowStockRow.tsx
+│   │   │   ├── TopMovingProductsPanel.tsx
+│   │   │   ├── TopMovingRow.tsx
+│   │   │   ├── PurchaseOrderSummaryPanel.tsx
+│   │   │   ├── StockSummaryPanel.tsx
+│   │   │   ├── RecentActivityPanel.tsx
+│   │   │   ├── RecentActivityRow.tsx
+│   │   │   ├── WarehouseUtilizationPanel.tsx
+│   │   │   ├── WarehouseUtilizationRow.tsx
+│   │   │   ├── QuickActionsPanel.tsx
+│   │   │   ├── QuickActionButton.tsx
+│   │   │   ├── AutomationCard.tsx
+│   │   │   └── DashboardSkeleton.tsx
+│   │   │
+│   │   ├── detail/
+│   │   │   ├── index.ts
+│   │   │   ├── detail.css
+│   │   │   ├── DetailReportShell.tsx
+│   │   │   ├── DetailReportSkeleton.tsx
+│   │   │   ├── MovementHistoryPanel.tsx
+│   │   │   ├── MovementHistoryTable.tsx
+│   │   │   ├── MovementHistoryFilters.tsx
+│   │   │   ├── MovementHistoryRow.tsx
+│   │   │   ├── MovementHistorySummaryCards.tsx
+│   │   │   ├── MovementSummaryPanel.tsx
+│   │   │   ├── MovementByTypeChart.tsx
+│   │   │   ├── MovementByDirectionChart.tsx
+│   │   │   ├── MovementVolumeByDayChart.tsx
+│   │   │   ├── MovementVolumeByWarehouseChart.tsx
+│   │   │   ├── MovementByReasonTable.tsx
+│   │   │   ├── SalesSummaryPanel.tsx
+│   │   │   ├── SalesSummaryMetric.tsx
+│   │   │   ├── SalesPipelinePanel.tsx
+│   │   │   ├── SalesPipelineColumn.tsx
+│   │   │   ├── SalesOrdersByStatusChart.tsx
+│   │   │   ├── SalesFulfilmentsByStatusChart.tsx
+│   │   │   ├── SalesDispatchesByStatusChart.tsx
+│   │   │   ├── SalesReturnsByStatusChart.tsx
+│   │   │   ├── SalesReservationsByStatusChart.tsx
+│   │   │   ├── SupplierSummaryPanel.tsx
+│   │   │   ├── SupplierSummaryMetric.tsx
+│   │   │   ├── SupplierLifecycleTable.tsx
+│   │   │   ├── SupplierPerformancePanel.tsx
+│   │   │   ├── SupplierLeadTimeTable.tsx
+│   │   │   ├── SupplierPerformanceTable.tsx
+│   │   │   └── SupplierPerformanceFilters.tsx
+│   │   │
+│   │   ├── reports/
+│   │   │   ├── index.ts
+│   │   │   ├── reports.css
+│   │   │   ├── ReportPicker.tsx
+│   │   │   ├── ReportCategoryTabs.tsx
+│   │   │   ├── ReportCategoryGrid.tsx
+│   │   │   ├── ReportDefinitionCard.tsx
+│   │   │   ├── ReportRunner.tsx
+│   │   │   ├── ReportRunnerHeader.tsx
+│   │   │   ├── ReportRunnerBody.tsx
+│   │   │   ├── ReportResultRenderer.tsx
+│   │   │   ├── GenericResultTable.tsx
+│   │   │   ├── GenericResultSummary.tsx
+│   │   │   ├── ReportKeyBadge.tsx
+│   │   │   ├── ReportCatalogSearch.tsx
+│   │   │   ├── ReportCatalogEmpty.tsx
+│   │   │   └── ReportRunnerSkeleton.tsx
+│   │   │
+│   │   ├── exports/
+│   │   │   ├── index.ts
+│   │   │   ├── exports.css
+│   │   │   ├── ExportDialog.tsx
+│   │   │   ├── ExportFormatPicker.tsx
+│   │   │   ├── ExportParamsForm.tsx
+│   │   │   ├── ExportJobList.tsx
+│   │   │   ├── ExportJobRow.tsx
+│   │   │   ├── ExportJobDetailDrawer.tsx
+│   │   │   ├── ExportJobStatusBadge.tsx
+│   │   │   ├── ExportProgress.tsx
+│   │   │   ├── ExportDownloadButton.tsx
+│   │   │   ├── ExportCancelDialog.tsx
+│   │   │   ├── ExportDeleteDialog.tsx
+│   │   │   ├── ExportEmptyState.tsx
+│   │   │   └── ExportListSkeleton.tsx
+│   │   │
+│   │   ├── savedReports/
+│   │   │   ├── index.ts
+│   │   │   ├── savedReports.css
+│   │   │   ├── SavedReportList.tsx
+│   │   │   ├── SavedReportCard.tsx
+│   │   │   ├── SavedReportRow.tsx
+│   │   │   ├── SavedReportForm.tsx
+│   │   │   ├── SavedReportFormFields.tsx
+│   │   │   ├── SavedReportCreateDialog.tsx
+│   │   │   ├── SaveReportDialog.tsx
+│   │   │   ├── SavedReportShareDialog.tsx
+│   │   │   ├── SavedReportUnshareDialog.tsx
+│   │   │   ├── SavedReportDeleteDialog.tsx
+│   │   │   ├── SavedReportDefaultBadge.tsx
+│   │   │   ├── SavedReportVisibilityBadge.tsx
+│   │   │   ├── SavedReportRunButton.tsx
+│   │   │   ├── SavedReportEmptyState.tsx
+│   │   │   └── SavedReportSkeleton.tsx
+│   │   │
+│   │   └── activity/
+│   │       ├── index.ts
+│   │       ├── activity.css
+│   │       ├── ActivityFeedList.tsx
+│   │       ├── ActivityFeedRow.tsx
+│   │       ├── ActivityFeedFilters.tsx
+│   │       ├── ActivityFeedSourceBadge.tsx
+│   │       ├── ActivityFeedActionIcon.tsx
+│   │       ├── ActivityFeedDetailDrawer.tsx
+│   │       ├── ActivityFeedEmptyState.tsx
+│   │       ├── ActivityFeedMarkAllReadButton.tsx
+│   │       └── ActivityFeedSkeleton.tsx
+│
+├── pages/
+│   └── reporting/
+│       ├── DashboardPage.tsx
+│       ├── ReportsPage.tsx
+│       ├── ReportDetailPage.tsx
+│       ├── MovementsPage.tsx
+│       ├── SalesAnalyticsPage.tsx
+│       ├── SupplierAnalyticsPage.tsx
+│       ├── ProcurementAnalyticsPage.tsx
+│       ├── InventoryAnalyticsPage.tsx
+│       ├── ActivityFeedPage.tsx
+│       ├── ExportsPage.tsx
+│       ├── SavedReportsPage.tsx
+│       └── SavedReportDetailPage.tsx
+│
+├── routes/
+│   ├── reporting.routes.tsx                   # reportingRoutes RouteObject[]
+│   └── index.tsx                              # + ...reportingRoutes in privateAppRoutes
+│
+├── components/layout/Sidebar.tsx              # + Reporting & Analytics sidebar group
+└── index.css                                  # + @import "./components/reporting/reporting.css"

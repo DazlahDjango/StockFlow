@@ -1,0 +1,31 @@
+// frontend/src/components/reporting/detail/index.ts
+
+export { default as DetailReportShell, type DetailReportShellProps } from "./DetailReportShell";
+export { default as MovementHistoryPanel, type MovementHistoryPanelProps } from "./MovementHistoryPanel";
+export { default as MovementHistoryTable, type MovementHistoryTableProps } from "./MovementHistoryTable";
+export { default as MovementHistoryFilters, type MovementHistoryFiltersProps } from "./MovementHistoryFilters";
+export { default as MovementHistoryRow, type MovementHistoryRowProps } from "./MovementHistoryRow";
+export { default as MovementHistorySummaryCards, type MovementHistorySummaryCardsProps } from "./MovementHistorySummaryCards";
+export { default as MovementSummaryPanel, type MovementSummaryPanelProps } from "./MovementSummaryPanel";
+export { default as MovementByTypeChart, type MovementByTypeChartProps } from "./MovementByTypeChart";
+export { default as MovementByDirectionChart, type MovementByDirectionChartProps } from "./MovementByDirectionChart";
+export { default as MovementVolumeByDayChart, type MovementVolumeByDayChartProps } from "./MovementVolumeByDayChart";
+export { default as MovementVolumeByWarehouseChart, type MovementVolumeByWarehouseChartProps } from "./MovementVolumeByWarehouseChart";
+export { default as MovementByReasonTable, type MovementByReasonTableProps } from "./MovementByReasonTable";
+export { default as SalesSummaryPanel, type SalesSummaryPanelProps } from "./SalesSummaryPanel";
+export { default as SalesSummaryMetric, type SalesSummaryMetricProps } from "./SalesSummaryMetric";
+export { default as SalesPipelinePanel, type SalesPipelinePanelProps } from "./SalesPipelinePanel";
+export { default as SalesPipelineColumn, type SalesPipelineColumnProps } from "./SalesPipelineColumn";
+export { default as SalesOrdersByStatusChart, type SalesOrdersByStatusChartProps } from "./SalesOrdersByStatusChart";
+export { default as SalesFulfilmentsByStatusChart, type SalesFulfilmentsByStatusChartProps } from "./SalesFulfilmentsByStatusChart";
+export { default as SalesDispatchesByStatusChart, type SalesDispatchesByStatusChartProps } from "./SalesDispatchesByStatusChart";
+export { default as SalesReturnsByStatusChart, type SalesReturnsByStatusChartProps } from "./SalesReturnsByStatusChart";
+export { default as SalesReservationsByStatusChart, type SalesReservationsByStatusChartProps } from "./SalesReservationsByStatusChart";
+export { default as SupplierSummaryPanel, type SupplierSummaryPanelProps } from "./SupplierSummaryPanel";
+export { default as SupplierSummaryMetric, type SupplierSummaryMetricProps } from "./SupplierSummaryMetric";
+export { default as SupplierLifecycleTable, type SupplierLifecycleTableProps } from "./SupplierLifecycleTable";
+export { default as SupplierPerformancePanel, type SupplierPerformancePanelProps } from "./SupplierPerformancePanel";
+export { default as SupplierLeadTimeTable, type SupplierLeadTimeTableProps } from "./SupplierLeadTimeTable";
+export { default as SupplierPerformanceTable, type SupplierPerformanceTableProps } from "./SupplierPerformanceTable";
+export { default as SupplierPerformanceFilters, type SupplierPerformanceFiltersProps } from "./SupplierPerformanceFilters";
+export { default as DetailReportSkeleton, type DetailReportSkeletonProps } from "./DetailReportSkeleton";

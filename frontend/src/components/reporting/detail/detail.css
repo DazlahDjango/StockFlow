@@ -1,0 +1,236 @@
+/* frontend/src/components/reporting/detail/detail.css */
+
+.rpt-detail-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.rpt-detail-shell__filters {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.rpt-detail-shell__body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.rpt-detail-shell__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.rpt-movement-row {
+    cursor: default;
+}
+
+.rpt-movement-row--clickable {
+    cursor: pointer;
+}
+
+.rpt-movement-row__icon {
+    width: 24px;
+    color: var(--sf-text-muted);
+}
+
+.rpt-movement-row--in .rpt-movement-row__icon {
+    color: var(--sf-success);
+}
+
+.rpt-movement-row--out .rpt-movement-row__icon {
+    color: var(--sf-warning);
+}
+
+.rpt-movement-filters {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rpt-movement-filters__group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.rpt-movement-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.rpt-movement-summary-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.rpt-movement-summary-panel__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.rpt-movement-summary-panel__reasons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rpt-movement-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+}
+
+.rpt-movement-chart__title {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--sf-text-secondary);
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.rpt-sales-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.rpt-sales-summary__block {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px;
+    background: var(--sf-surface-hover);
+    border-radius: 8px;
+}
+
+.rpt-sales-summary__block-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--sf-text-secondary);
+    margin: 0 0 4px;
+}
+
+.rpt-sales-pipeline {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+}
+
+.rpt-pipeline-column {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    background: var(--sf-surface-hover);
+    border-radius: 8px;
+}
+
+.rpt-pipeline-column__title {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--sf-text-secondary);
+    margin: 0;
+}
+
+.rpt-pipeline-column__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.rpt-pipeline-column__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+}
+
+.rpt-pipeline-column__count {
+    color: var(--sf-text);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+.rpt-pipeline-column__empty,
+.rpt-pipeline-column__loading {
+    font-size: 12px;
+    color: var(--sf-text-muted);
+    margin: 0;
+}
+
+.rpt-supplier-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.rpt-supplier-summary__block {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px;
+    background: var(--sf-surface-hover);
+    border-radius: 8px;
+}
+
+.rpt-supplier-summary__block--wide {
+    grid-column: 1 / -1;
+}
+
+.rpt-supplier-summary__block-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--sf-text-secondary);
+    margin: 0 0 4px;
+}
+
+.rpt-supplier-performance-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.rpt-supplier-performance-panel__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.rpt-supplier-performance-panel__block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rpt-supplier-performance-filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.rpt-detail-skeleton {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.rpt-detail-skeleton__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}

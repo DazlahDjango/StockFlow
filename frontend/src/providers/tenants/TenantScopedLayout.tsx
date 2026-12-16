@@ -6,6 +6,7 @@ import { SalesProvider } from "@/providers/sales";
 import { SuppliersProvider } from "@/providers/suppliers";
 import { ProcurementProvider } from "@/providers/procurement";
 import { InventoryProvider } from "@/providers/inventory";
+import { ReportingProvider } from "@/providers/reporting";
 
 export const TenantScopedLayout = () => (
     <TenantProvider>
@@ -15,7 +16,9 @@ export const TenantScopedLayout = () => (
                     <SuppliersProvider>
                         <ProcurementProvider>
                             <InventoryProvider>
-                                <MainLayout />
+                                <ReportingProvider>
+                                    <MainLayout />
+                                </ReportingProvider>
                             </InventoryProvider>
                         </ProcurementProvider>
                     </SuppliersProvider>

@@ -1,0 +1,7 @@
+// frontend/src/store/reporting/slices/index.ts
+
+export { dashboardReducer, dashboardActions, clearDashboardError, setActivePanel, resetDashboard, fetchDashboardComposite, fetchKpi, fetchInventoryOverview, fetchStockByLocation, fetchStockByCategory, fetchLowStock, fetchTopMoving, fetchPurchaseOrderSummary, fetchStockSummary, fetchRecentActivity, fetchWarehouseUtilization, type DashboardState, type DashboardThunkArgs } from "./dashboard.slice";
+export { detailReducer, detailActions, clearDetailErrors, resetDetail, fetchMovements, fetchMovementsSummary, fetchSalesSummary, fetchSalesPipeline, fetchSupplierSummary, fetchSupplierPerformance, type DetailState } from "./detail.slice";
+export { executionReducer, executionActions, clearExecutionError, resetExecution, runReport, type ExecutionState } from "./execution.slice";
+export { exportReducer, exportActions, clearExportErrors, setPollingActive, setPolledJobId, resetExports, fetchExportJobs, createExportJob, fetchExportJob, fetchExportJobStatus, cancelExportJob, deleteExportJob, downloadExportJob, type ExportState } from "./export.slice";
+export { savedReportReducer, savedReportActions, clearSavedReportErrors, setVisibilityFilter, setCategoryFilter, setReportKeyFilter, resetSavedReports, fetchSavedReports, createSavedReport, fetchSavedReport, updateSavedReport, deleteSavedReport, shareSavedReport, unshareSavedReport, setDefaultSavedReport, runSavedReport, type SavedReportState } from "./savedReport.slice";

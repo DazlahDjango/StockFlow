@@ -8,3 +8,4 @@ export const salesApiClient = createApiClient();
 export const suppliersApiClient = createApiClient();
 export const procurementApiClient = createApiClient();
 export const inventoryApiClient = createApiClient();
+export const reportingApiClient = createApiClient();

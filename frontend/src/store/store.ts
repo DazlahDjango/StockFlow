@@ -23,6 +23,7 @@ import {
 import { suppliersMiddleware } from "./suppliers";
 import { procurementMiddleware } from "./procurement";
 import { inventoryMiddleware } from "./inventory";
+import { reportingMiddleware } from "./reporting";
 
 export const store = configureStore({
     reducer: rootReducer,
@@ -239,6 +240,37 @@ export const store = configureStore({
                     "sales/notes/delete/rejected",
                     "sales/notes/pin/rejected",
                     "sales/notes/unpin/rejected",
+                    "reporting.execution.error",
+                    "reporting.exports.listError",
+                    "reporting.exports.currentError",
+                    "reporting.exports.createError",
+                    "reporting.exports.cancelError",
+                    "reporting.exports.deleteError",
+                    "reporting.exports.downloadError",
+                    "reporting.savedReports.listError",
+                    "reporting.savedReports.currentError",
+                    "reporting.savedReports.createError",
+                    "reporting.savedReports.updateError",
+                    "reporting.savedReports.deleteError",
+                    "reporting.savedReports.shareError",
+                    "reporting.savedReports.runError",
+                    "reporting.dashboard.composite.error",
+                    "reporting.dashboard.kpi.error",
+                    "reporting.dashboard.inventoryOverview.error",
+                    "reporting.dashboard.stockByLocation.error",
+                    "reporting.dashboard.stockByCategory.error",
+                    "reporting.dashboard.lowStock.error",
+                    "reporting.dashboard.topMoving.error",
+                    "reporting.dashboard.purchaseOrderSummary.error",
+                    "reporting.dashboard.stockSummary.error",
+                    "reporting.dashboard.recentActivity.error",
+                    "reporting.dashboard.warehouseUtilization.error",
+                    "reporting.detail.movements.error",
+                    "reporting.detail.movementsSummary.error",
+                    "reporting.detail.salesSummary.error",
+                    "reporting.detail.salesPipeline.error",
+                    "reporting.detail.supplierSummary.error",
+                    "reporting.detail.supplierPerformance.error",
                 ],
                 ignoredPaths: [
                     "accounts.auth.error",
@@ -293,6 +325,40 @@ export const store = configureStore({
                     "sales.policies.policySnapshot.error",
                     "sales.notes.notes.error",
                     "sales.notes.noteDetail.error",
+                    "reporting/execution/run/rejected",
+                    "reporting/exports/fetchList/rejected",
+                    "reporting/exports/create/rejected",
+                    "reporting/exports/fetchDetail/rejected",
+                    "reporting/exports/fetchStatus/rejected",
+                    "reporting/exports/cancel/rejected",
+                    "reporting/exports/delete/rejected",
+                    "reporting/exports/download/rejected",
+                    "reporting/savedReports/fetchList/rejected",
+                    "reporting/savedReports/create/rejected",
+                    "reporting/savedReports/fetchDetail/rejected",
+                    "reporting/savedReports/update/rejected",
+                    "reporting/savedReports/delete/rejected",
+                    "reporting/savedReports/share/rejected",
+                    "reporting/savedReports/unshare/rejected",
+                    "reporting/savedReports/setDefault/rejected",
+                    "reporting/savedReports/run/rejected",
+                    "reporting/dashboard/fetchComposite/rejected",
+                    "reporting/dashboard/fetchKpi/rejected",
+                    "reporting/dashboard/fetchInventoryOverview/rejected",
+                    "reporting/dashboard/fetchStockByLocation/rejected",
+                    "reporting/dashboard/fetchStockByCategory/rejected",
+                    "reporting/dashboard/fetchLowStock/rejected",
+                    "reporting/dashboard/fetchTopMoving/rejected",
+                    "reporting/dashboard/fetchPurchaseOrderSummary/rejected",
+                    "reporting/dashboard/fetchStockSummary/rejected",
+                    "reporting/dashboard/fetchRecentActivity/rejected",
+                    "reporting/dashboard/fetchWarehouseUtilization/rejected",
+                    "reporting/detail/fetchMovements/rejected",
+                    "reporting/detail/fetchMovementsSummary/rejected",
+                    "reporting/detail/fetchSalesSummary/rejected",
+                    "reporting/detail/fetchSalesPipeline/rejected",
+                    "reporting/detail/fetchSupplierSummary/rejected",
+                    "reporting/detail/fetchSupplierPerformance/rejected",
                 ],
             },
         })
@@ -308,6 +374,7 @@ export const store = configureStore({
             .concat(suppliersMiddleware)
             .concat(procurementMiddleware)
             .concat(inventoryMiddleware)
+            .concat(reportingMiddleware)
 });
 
 setUnauthorizedDispatcher(store.dispatch);

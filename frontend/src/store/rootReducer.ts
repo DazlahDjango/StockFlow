@@ -7,6 +7,7 @@ import { salesReducer } from "./sales";
 import { suppliersReducers } from "./suppliers";
 import { procurementReducer } from "./procurement";
 import { inventoryReducer } from "./inventory";
+import { reportingReducer } from "./reporting";
 
 export const rootReducer = combineReducers({
     accounts: accountsReducer,
@@ -17,4 +18,5 @@ export const rootReducer = combineReducers({
     suppliers: suppliersReducers,
     procurement: procurementReducer,
     inventory: inventoryReducer,
+    reporting: reportingReducer,
 });
