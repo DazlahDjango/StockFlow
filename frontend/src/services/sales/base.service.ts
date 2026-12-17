@@ -36,8 +36,11 @@ interface SalesPaginatedEnvelope<T> {
     pagination?: SalesPaginationMeta;
 }
 
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+    typeof value === "object" && value !== null;
+
 const isSuccessEnvelope = <T>(value: unknown): value is SalesSuccessEnvelope<T> => {
-    if (!value || typeof value !== "object") return false;
+    if (!isRecord(value)) return false;
     const candidate = value as { success?: unknown };
     return candidate.success === true;
 };
@@ -48,17 +51,51 @@ const isPaginatedEnvelope = <T>(value: unknown): value is SalesPaginatedEnvelope
     return Array.isArray(candidate.data);
 };
 
+const normalizePaginated = <T>(value: unknown, pagination: unknown = {}): SalesPaginatedResult<T> | null => {
+    if (Array.isArray(value)) {
+        return {
+            items: value as T[],
+            pagination: isRecord(pagination) ? pagination as SalesPaginationMeta : {},
+        };
+    }
+
+    if (!isRecord(value) || !Array.isArray(value["results"])) return null;
+
+    const resultPagination: SalesPaginationMeta = {};
+    if (typeof value["count"] === "number") resultPagination.count = value["count"];
+    if (typeof value["next"] === "string" || value["next"] === null) resultPagination.next = value["next"];
+    if (typeof value["previous"] === "string" || value["previous"] === null) resultPagination.previous = value["previous"];
+
+    return { items: value["results"] as T[], pagination: resultPagination };
+};
+
 const unwrap = <T>(response: AxiosResponse<unknown>): T => {
     const body = response.data;
     if (isSuccessEnvelope<T>(body)) return body.data;
+    if (isRecord(body) && "data" in body) return body["data"] as T;
     if (body && typeof body === "object" && !("success" in (body as Record<string, unknown>))) return body as T;
     throw SalesApiError.fromEnvelope(response.status, body);
 };
 
 const unwrapPaginated = <T>(response: AxiosResponse<unknown>): SalesPaginatedResult<T> => {
     const body = response.data;
-    if (isPaginatedEnvelope<T>(body)) return { items: body.data, pagination: body.pagination ?? {} };
-    if (body && typeof body === "object" && !("success" in (body as Record<string, unknown>))) return { items: body as T[], pagination: {} };
+    if (isPaginatedEnvelope<T>(body)) {
+        const result = normalizePaginated<T>(body.data, body.pagination);
+        if (result) return result;
+    }
+
+    if (isSuccessEnvelope<unknown>(body)) {
+        const result = normalizePaginated<T>(body.data);
+        if (result) return result;
+    }
+
+    if (isRecord(body) && "data" in body) {
+        const result = normalizePaginated<T>(body["data"], body["pagination"]);
+        if (result) return result;
+    }
+
+    const result = normalizePaginated<T>(body);
+    if (result) return result;
     throw SalesApiError.fromEnvelope(response.status, body);
 };
 

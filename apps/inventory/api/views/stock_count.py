@@ -17,6 +17,7 @@ class StockCountViewSet(IdempotencyKeyHeaderMixin, InventoryBaseViewSet):
     serializer_class = StockCountSerializer
     filterset_class = StockCountFilter
     pagination_class = InventoryPageNumberPagination
+    ordering = ("-opened_at", "-pk")
     permission_classes = (IsAuthenticated,)
     required_inventory_permissions = frozenset({"inventory.count.view"})
 

@@ -32,3 +32,22 @@ export class CancelledError extends ApiError {
         this.name = "CancelledError";
     }
 }
+
+export interface SerializableApiError {
+    name: string;
+    message: string;
+    code: string;
+    status: number;
+    details?: Record<string, unknown>;
+}
+
+export const serializeApiError = (error: unknown): SerializableApiError => {
+    const apiError = ApiError.fromUnknown(error);
+    return {
+        name: apiError.name,
+        message: apiError.message,
+        code: apiError.code,
+        status: apiError.status,
+        ...(apiError.details ? { details: apiError.details } : {}),
+    };
+};

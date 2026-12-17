@@ -17,9 +17,9 @@ export const useWarehouses = (slug: string, autoFetch = true) => {
 
     useEffect(() => {
         if (autoFetch && slug) {
-            fetch();
+            dispatch(fetchWarehouses({ slug }));
         }
-    }, [autoFetch, slug, fetch]);
+    }, [autoFetch, dispatch, slug]);
 
     return { items, loading, error, fetch };
 };
@@ -37,8 +37,10 @@ export const useWarehouse = (slug: string, id?: number | string) => {
     }, [dispatch, slug, id]);
 
     useEffect(() => {
-        if (id) fetch();
-    }, [id, fetch]);
+        if (id) {
+            dispatch(fetchWarehouse({ slug, id }));
+        }
+    }, [dispatch, id, slug]);
 
     return {
         entity, loading, submitting, error, fetch,

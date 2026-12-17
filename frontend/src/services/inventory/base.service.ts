@@ -40,11 +40,6 @@ interface InventorySuccessEnvelope<T> {
     meta?: Record<string, unknown>;
 }
 
-interface InventoryPaginatedEnvelope<T> {
-    data: T[];
-    meta?: InventoryPaginationMeta;
-}
-
 interface InventoryErrorEnvelope {
     error?: {
         code?: string;
@@ -59,13 +54,6 @@ const isSuccessEnvelope = <T>(value: unknown): value is InventorySuccessEnvelope
         return false;
     }
     return "data" in (value as Record<string, unknown>);
-};
-
-const isPaginatedEnvelope = <T>(value: unknown): value is InventoryPaginatedEnvelope<T> => {
-    if (!isSuccessEnvelope<unknown>(value)) {
-        return false;
-    }
-    return Array.isArray((value as InventorySuccessEnvelope<unknown>).data);
 };
 
 const normalizeDetails = (raw: unknown): InventoryErrorDetail[] => {
@@ -199,15 +187,38 @@ const unwrap = <T>(response: AxiosResponse<unknown>): T => {
     return body.data;
 };
 
+const normalizePaginated = <T>(data: unknown, meta: unknown): InventoryPaginatedResult<T> | null => {
+    if (Array.isArray(data)) {
+        return {
+            items: data as T[],
+            pagination: meta && typeof meta === "object" ? meta as InventoryPaginationMeta : {},
+        };
+    }
+
+    if (!data || typeof data !== "object" || !Array.isArray((data as Record<string, unknown>)["results"])) {
+        return null;
+    }
+
+    const page = data as Record<string, unknown>;
+    const pagination: InventoryPaginationMeta = {};
+    if (typeof page["count"] === "number") {
+        pagination.count = page["count"];
+        pagination.total_count = page["count"];
+    }
+    if (typeof page["next"] === "string" || page["next"] === null) pagination.next = page["next"];
+    if (typeof page["previous"] === "string" || page["previous"] === null) pagination.previous = page["previous"];
+
+    return { items: page["results"] as T[], pagination };
+};
+
 const unwrapPaginated = <T>(response: AxiosResponse<unknown>): InventoryPaginatedResult<T> => {
     const body = response.data;
-    if (!isPaginatedEnvelope<T>(body)) {
+    if (!isSuccessEnvelope<unknown>(body)) {
         throw buildApiError(response.status, body);
     }
-    return {
-        items: body.data,
-        pagination: body.meta ?? {},
-    };
+    const result = normalizePaginated<T>(body.data, body.meta);
+    if (!result) throw buildApiError(response.status, body);
+    return result;
 };
 
 const unwrapVoid = (response: AxiosResponse<unknown>): void => {

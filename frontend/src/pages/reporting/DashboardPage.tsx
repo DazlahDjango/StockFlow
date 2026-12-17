@@ -27,13 +27,14 @@ const DashboardPage = () => {
     const navigate = useNavigate();
     const { days } = useReportingContext();
     const { items: warehouses = [] } = useWarehouses(slug);
+    const dashboardParams = useMemo(() => ({ days }), [days]);
     const {
         composite,
         compositeLoading,
         compositeError,
         refresh,
         clearError,
-    } = useDashboard({ slug, params: { days } });
+    } = useDashboard({ slug, params: dashboardParams });
 
     const loading = compositeLoading && composite === null;
     const error = compositeError && composite === null ? compositeError : null;

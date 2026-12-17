@@ -1,3 +1,7 @@
+The access password in our  .env
+STOCKFLOW_SEED_PASSWORD=Stock@2026!flow
+
+
 (flow) PS C:\Users\Dazlah Administrator\Desktop\project\StockFlow> .\flow\Scripts\python.exe -m scripts.seed
 kifaru-outdoor: tenant_id=1, owner=amina_njoroge_kifaruoutd@example.test, members=11, warehouses=2
   warehouse_id=1, slug=main-distribution
@@ -42,3 +46,20 @@ jua-hardware: tenant_id=3, owner=grace_wekesa_juahardwar@example.test, members=1
   finance_staff: mary_chebet_juahardwar@example.test
   auditor: john_kamau_juahardwar@example.test
 (flow) PS C:\Users\Dazlah Administrator\Desktop\project\StockFlow>
+
+## Tenant login
+
+Tenant login requires the tenant slug. `default` is not a seeded tenant.
+
+Use the Kifaru Outdoor tenant:
+
+- URL: `http://127.0.0.1:8000/api/t/kifaru-outdoor/accounts/auth/login/`
+- Frontend: `http://localhost:5173/t/kifaru-outdoor/accounts/login`
+- Email: `daniel_otieno_kifaruoutd@example.test`
+- Password: `Stock@2026!flow`
+
+Other seeded tenant slugs are `maji-fresh` and `jua-hardware`. Each tenant has
+its own matching system-admin account:
+
+- `daniel_otieno_majifresh@example.test`
+- `daniel_otieno_juahardwar@example.test`

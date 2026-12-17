@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useNavigate, useParams, useLocation } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "@/hooks/accounts";
 import { LoginForm } from "@/components/accounts/auth";
 import { LoginLayout } from "@/components/accounts/auth/LoginLayout";
@@ -15,23 +15,26 @@ const getErrorMessage = (err: unknown): string | null => {
 };
 
 const LoginPage: React.FC = () => {
-    const { tenantSlug = "default" } = useParams<{ tenantSlug: string }>();
+    const { tenantSlug: routeTenantSlug } = useParams<{ tenantSlug: string }>();
+    const [tenantSlug, setTenantSlug] = useState(routeTenantSlug?.trim() ?? "");
     const navigate = useNavigate();
-    const location = useLocation();
 
     const { login, verifyMfa, isMfaPending, error, submitting } = useAuth();
     const [mfaToken, setMfaToken] = useState<string | null>(null);
 
-    const from = (location.state as { from?: { pathname: string } })?.from?.pathname || `/t/${tenantSlug}/dashboard`;
     const errorMessage = getErrorMessage(error);
 
     const handleLogin = async (data: LoginPayload) => {
+        const workspaceSlug = tenantSlug.trim().toLowerCase();
+        if (!workspaceSlug) {
+            return;
+        }
         try {
-            const res = await login(tenantSlug, data);
+            const res = await login(workspaceSlug, data);
             if (res.mfa_required) {
                 setMfaToken(res.mfa_token);
             } else {
-                navigate(from, { replace: true });
+                navigate(`/t/${workspaceSlug}/dashboard`, { replace: true });
             }
         } catch {
             // Handled by Redux `error` state
@@ -40,9 +43,11 @@ const LoginPage: React.FC = () => {
 
     const handleMfaVerify = async (code: string) => {
         if (!mfaToken) return;
+        const workspaceSlug = tenantSlug.trim().toLowerCase();
+        if (!workspaceSlug) return;
         try {
-            await verifyMfa(tenantSlug, { mfa_token: mfaToken, code });
-            navigate(from, { replace: true });
+            await verifyMfa(workspaceSlug, { mfa_token: mfaToken, code });
+            navigate(`/t/${workspaceSlug}/dashboard`, { replace: true });
         } catch {
             // Handled by Redux `error` state
         }
@@ -67,6 +72,8 @@ const LoginPage: React.FC = () => {
             isLoading={submitting}
             serverError={errorMessage}
             tenantSlug={tenantSlug}
+            tenantSlugEditable={!routeTenantSlug}
+            onTenantSlugChange={setTenantSlug}
         />
     );
 };

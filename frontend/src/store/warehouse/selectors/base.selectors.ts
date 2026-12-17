@@ -1,9 +1,9 @@
 import type { RequestState, PaginatedState, EntityState } from "../types";
-import type { ApiError } from "@/services/warehouse";
+import type { SerializableApiError } from "@/services/warehouse";
 
 export const selectLoading = (state: RequestState): boolean => state.loading;
 export const selectSubmitting = (state: RequestState): boolean => state.submitting;
-export const selectError = (state: RequestState): ApiError | unknown | null => state.error;
+export const selectError = (state: RequestState): SerializableApiError | null => state.error;
 export const selectLastUpdated = (state: RequestState): number | null => state.lastUpdated;
 
 export const selectItems = <T>(state: PaginatedState<T>): T[] => state.items;

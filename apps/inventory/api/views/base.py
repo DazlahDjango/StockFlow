@@ -46,6 +46,27 @@ class InventoryBaseViewSet(InventoryAPIViewMixin, viewsets.GenericViewSet):
         queryset = super().get_queryset()
         return self.filter_by_tenant(queryset, self.request)
 
+    def list(self, request, *args, **kwargs):
+        queryset = self.filter_queryset(self.get_queryset())
+        page = self.paginate_queryset(queryset)
+        if page is None:
+            return self.success(self.get_serializer(queryset, many=True).data)
+
+        paginator = self.paginator
+        page_info = paginator.page
+        meta = {
+            "page": page_info.number,
+            "page_size": page_info.paginator.per_page,
+            "total_count": page_info.paginator.count,
+            "total_pages": page_info.paginator.num_pages,
+            "next": paginator.get_next_link(),
+            "previous": paginator.get_previous_link(),
+        }
+        return self.success(self.get_serializer(page, many=True).data, meta=meta)
+
+    def retrieve(self, request, *args, **kwargs):
+        return self.success(self.get_serializer(self.get_object()).data)
+
 
 class InventoryReadOnlyViewSet(InventoryAPIViewMixin, viewsets.ReadOnlyModelViewSet):
     def get_queryset(self):

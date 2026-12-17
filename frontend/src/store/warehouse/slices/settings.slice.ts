@@ -1,11 +1,12 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import type { WarehouseSettings, SettingsUpdatePayload } from "@/types/warehouse";
 import settingsService from "@/services/warehouse/settings.service";
-import type { ApiError } from "@/services/warehouse/errors";
+import { serializeApiError } from "@/services/warehouse/errors";
+import type { SerializableApiError } from "@/services/warehouse/errors";
 
-export const fetchSettings = createAsyncThunk<WarehouseSettings, { slug: string; warehouseId: number | string }, { rejectValue: ApiError }>("warehouse/settings/fetch", async ({ slug, warehouseId }, { rejectWithValue }) => { try { return await settingsService.get(slug, warehouseId); } catch (error: any) { return rejectWithValue(error); } });
-export const updateSettings = createAsyncThunk<WarehouseSettings, { slug: string; warehouseId: number | string; payload: SettingsUpdatePayload }, { rejectValue: ApiError }>("warehouse/settings/update", async ({ slug, warehouseId, payload }, { rejectWithValue }) => { try { return await settingsService.update(slug, warehouseId, payload); } catch (error: any) { return rejectWithValue(error); } });
-export const resetSettings = createAsyncThunk<WarehouseSettings, { slug: string; warehouseId: number | string }, { rejectValue: ApiError }>("warehouse/settings/reset", async ({ slug, warehouseId }, { rejectWithValue }) => { try { return await settingsService.reset(slug, warehouseId); } catch (error: any) { return rejectWithValue(error); } });
+export const fetchSettings = createAsyncThunk<WarehouseSettings, { slug: string; warehouseId: number | string }, { rejectValue: SerializableApiError }>("warehouse/settings/fetch", async ({ slug, warehouseId }, { rejectWithValue }) => { try { return await settingsService.get(slug, warehouseId); } catch (error: any) { return rejectWithValue(serializeApiError(error)); } });
+export const updateSettings = createAsyncThunk<WarehouseSettings, { slug: string; warehouseId: number | string; payload: SettingsUpdatePayload }, { rejectValue: SerializableApiError }>("warehouse/settings/update", async ({ slug, warehouseId, payload }, { rejectWithValue }) => { try { return await settingsService.update(slug, warehouseId, payload); } catch (error: any) { return rejectWithValue(serializeApiError(error)); } });
+export const resetSettings = createAsyncThunk<WarehouseSettings, { slug: string; warehouseId: number | string }, { rejectValue: SerializableApiError }>("warehouse/settings/reset", async ({ slug, warehouseId }, { rejectWithValue }) => { try { return await settingsService.reset(slug, warehouseId); } catch (error: any) { return rejectWithValue(serializeApiError(error)); } });
 
 const initialState = { settings: {} } as any;
 

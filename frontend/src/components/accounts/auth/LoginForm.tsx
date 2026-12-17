@@ -11,9 +11,19 @@ interface LoginFormProps {
     serverError?: string | null;
     tenantSlug?: string;
     platform?: boolean;
+    tenantSlugEditable?: boolean;
+    onTenantSlugChange?: (tenantSlug: string) => void;
 }
 
-export const LoginForm: React.FC<LoginFormProps> = ({ onSubmit, isLoading, serverError, tenantSlug, platform = false }) => {
+export const LoginForm: React.FC<LoginFormProps> = ({
+    onSubmit,
+    isLoading,
+    serverError,
+    tenantSlug,
+    platform = false,
+    tenantSlugEditable = false,
+    onTenantSlugChange,
+}) => {
     const [showPassword, setShowPassword] = useState(false);
     const { register, handleSubmit, formState: { errors } } = useForm<LoginPayload>();
 
@@ -37,6 +47,24 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onSubmit, isLoading, serve
                     />
                     {errors.email && <span className="acc-error-text">{errors.email.message}</span>}
                 </div>
+
+                {tenantSlugEditable && (
+                    <div className="acc-form-group">
+                        <label htmlFor="tenantSlug">Workspace slug</label>
+                        <input
+                            id="tenantSlug"
+                            type="text"
+                            value={tenantSlug ?? ""}
+                            onChange={(event) => onTenantSlugChange?.(event.target.value)}
+                            className="acc-input"
+                            placeholder="kifaru-outdoor"
+                            autoCapitalize="none"
+                            autoCorrect="off"
+                            spellCheck={false}
+                            required
+                        />
+                    </div>
+                )}
 
                 <div className="acc-form-group">
                     <div className="acc-label-row">

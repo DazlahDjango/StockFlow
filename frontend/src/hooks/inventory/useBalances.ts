@@ -3,8 +3,13 @@ import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { fetchBalances, fetchBalanceDetail, fetchAvailability, clearBalanceError } from "@/store/inventory";
 import { selectBalances, selectBalanceListLoading, selectBalanceListError, selectBalanceListMeta, selectBalanceDetail, selectBalanceDetailLoading, selectBalanceDetailError, selectAvailability, selectAvailabilityLoading, selectAvailabilityError, selectBalancesWithStock, selectBalancesWithAvailableStock, selectOutOfStockBalances } from "@/store/inventory";
 
-export const useBalances = (tenantSlug: string, filters?: Record<string, unknown>) => {
+interface ListHookOptions {
+    autoLoad?: boolean;
+}
+
+export const useBalances = (tenantSlug: string, filters?: Record<string, unknown>, options: ListHookOptions = {}) => {
     const dispatch = useAppDispatch();
+    const autoLoad = options.autoLoad ?? true;
     const balances = useAppSelector(selectBalances);
     const loading = useAppSelector(selectBalanceListLoading);
     const error = useAppSelector(selectBalanceListError);
@@ -14,14 +19,13 @@ export const useBalances = (tenantSlug: string, filters?: Record<string, unknown
     const outOfStock = useAppSelector(selectOutOfStockBalances);
 
     const load = useCallback(() => {
-        if (tenantSlug) {
-            dispatch(fetchBalances({ tenantSlug, filters }));
-        }
+        if (!tenantSlug) return undefined;
+        return dispatch(fetchBalances({ tenantSlug, filters }));
     }, [dispatch, tenantSlug, filters]);
 
     useEffect(() => {
-        load();
-    }, [load]);
+        if (autoLoad) load();
+    }, [autoLoad, load]);
 
     const clearError = useCallback(() => {
         dispatch(clearBalanceError());

@@ -5,6 +5,16 @@ from apps.inventory.constants import TransferStatus
 from apps.inventory.tests.factories import StockBalanceFactory, StockTransferFactory, StockTransferLineFactory
 
 @pytest.mark.django_db
+def test_list_transfers(auth_client, tenant_url, tenant, warehouse, warehouse_b):
+    transfer = StockTransferFactory(tenant=tenant, source_warehouse=warehouse, destination_warehouse=warehouse_b)
+
+    response = auth_client.get(f"{tenant_url}transfers/")
+
+    assert response.status_code == status.HTTP_200_OK
+    assert response.data["data"][0]["id"] == transfer.pk
+    assert response.data["meta"]["total_count"] == 1
+
+@pytest.mark.django_db
 def test_create_transfer(auth_client, tenant_url, tenant, warehouse, warehouse_b, product):
     data = {
         "source_warehouse": str(warehouse.pk),

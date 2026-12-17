@@ -12,6 +12,7 @@ interface InventoryProviderProps {
 
 export const InventoryProvider = ({ children }: InventoryProviderProps) => {
     const tenantSlug = useTenantSlug() ?? "";
+    const [bootstrappedTenant, setBootstrappedTenant] = useState<string | null>(null);
 
     const [viewMode, setViewModeState] = useState<InventoryViewMode>(() => {
         if (typeof window === "undefined") {
@@ -28,20 +29,29 @@ export const InventoryProvider = ({ children }: InventoryProviderProps) => {
         return window.localStorage.getItem(INVENTORY_STORAGE_KEYS.activeWarehouseId);
     });
 
-    const { reasons, load: loadReasons } = useReasons(tenantSlug);
-    const { balances, load: loadBalances } = useBalances(tenantSlug);
+    const { load: loadReasons } = useReasons(tenantSlug, undefined, { autoLoad: false });
+    const { load: loadBalances } = useBalances(tenantSlug, undefined, { autoLoad: false });
 
     const activeReasons = useAppSelector(selectActiveReasons);
     const lowStockBalances = useAppSelector(selectBalancesWithAvailableStock);
 
-    const isBootstrapped = reasons.length > 0 && balances.length >= 0;
+    const isBootstrapped = Boolean(tenantSlug) && bootstrappedTenant === tenantSlug;
 
     useEffect(() => {
         if (!tenantSlug) {
+            setBootstrappedTenant(null);
             return;
         }
-        loadReasons();
-        loadBalances();
+
+        let isCurrentTenant = true;
+        setBootstrappedTenant(null);
+        void Promise.all([loadReasons(), loadBalances()]).then(() => {
+            if (isCurrentTenant) setBootstrappedTenant(tenantSlug);
+        });
+
+        return () => {
+            isCurrentTenant = false;
+        };
     }, [tenantSlug, loadReasons, loadBalances]);
 
     const setViewMode = useCallback((mode: InventoryViewMode) => {

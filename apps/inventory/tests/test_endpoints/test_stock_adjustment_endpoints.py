@@ -9,6 +9,16 @@ def reason(tenant):
     return StockMovementReasonFactory(tenant=tenant, movement_type="adjustment_in", code="TEST-ADJ-IN")
 
 @pytest.mark.django_db
+def test_list_adjustments(auth_client, tenant_url, tenant, warehouse, reason):
+    adjustment = StockAdjustmentFactory(tenant=tenant, warehouse=warehouse, reason=reason)
+
+    response = auth_client.get(f"{tenant_url}adjustments/")
+
+    assert response.status_code == status.HTTP_200_OK
+    assert response.data["data"][0]["id"] == adjustment.pk
+    assert response.data["meta"]["total_count"] == 1
+
+@pytest.mark.django_db
 def test_create_adjustment(auth_client, tenant_url, tenant, warehouse, product, reason):
     data = {
         "warehouse": str(warehouse.pk),

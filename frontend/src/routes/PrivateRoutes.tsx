@@ -26,7 +26,9 @@ export const PrivateRouteGuard = () => {
         return <Navigate to={PLATFORM_ROUTES.root} replace />;
     }
     if (!isAuthenticated || authScope !== "tenant" || !authenticatedTenantSlug) {
-        return <Navigate to={accountsPaths.login(tenantSlug ?? "default")} replace />;
+        return tenantSlug
+            ? <Navigate to={accountsPaths.login(tenantSlug)} replace />
+            : <Navigate to="/accounts/login" replace />;
     }
     if (tenantSlug && tenantSlug !== authenticatedTenantSlug) {
         return <Navigate to={`/t/${authenticatedTenantSlug}/dashboard`} replace />;

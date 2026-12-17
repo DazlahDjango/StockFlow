@@ -4,6 +4,16 @@ from rest_framework import status
 from apps.inventory.constants import CountStatus, MovementType
 from apps.inventory.tests.factories import StockBalanceFactory, StockCountFactory, StockCountLineFactory, StockMovementReasonFactory
 
+@pytest.mark.django_db
+def test_list_counts(auth_client, tenant_url, tenant, warehouse):
+    count = StockCountFactory(tenant=tenant, warehouse=warehouse)
+
+    response = auth_client.get(f"{tenant_url}counts/")
+
+    assert response.status_code == status.HTTP_200_OK
+    assert response.data["data"][0]["id"] == count.pk
+    assert response.data["meta"]["total_count"] == 1
+
 @pytest.fixture
 def reason(tenant):
     return StockMovementReasonFactory(tenant=tenant, movement_type=MovementType.ADJUSTMENT_OUT, code="COUNT-VAR-OUT")

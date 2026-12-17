@@ -4,8 +4,13 @@ import { fetchReasons, fetchReasonDetail, createReason, updateReason, activateRe
 import { selectReasons, selectReasonListLoading, selectReasonListError, selectReasonListMeta, selectReasonDetail, selectReasonDetailLoading, selectReasonDetailError, selectReasonMutationLoading, selectReasonMutationError, selectActiveReasons, selectCustomReasons, selectSystemReasons } from "@/store/inventory";
 import type { CreateStockMovementReasonPayload, UpdateStockMovementReasonPayload, MovementType } from "@/types/inventory";
 
-export const useReasons = (tenantSlug: string, filters?: Record<string, unknown>) => {
+interface ListHookOptions {
+    autoLoad?: boolean;
+}
+
+export const useReasons = (tenantSlug: string, filters?: Record<string, unknown>, options: ListHookOptions = {}) => {
     const dispatch = useAppDispatch();
+    const autoLoad = options.autoLoad ?? true;
     const reasons = useAppSelector(selectReasons);
     const loading = useAppSelector(selectReasonListLoading);
     const error = useAppSelector(selectReasonListError);
@@ -17,14 +22,13 @@ export const useReasons = (tenantSlug: string, filters?: Record<string, unknown>
     const mutationError = useAppSelector(selectReasonMutationError);
 
     const load = useCallback(() => {
-        if (tenantSlug) {
-            dispatch(fetchReasons({ tenantSlug, filters }));
-        }
+        if (!tenantSlug) return undefined;
+        return dispatch(fetchReasons({ tenantSlug, filters }));
     }, [dispatch, tenantSlug, filters]);
 
     useEffect(() => {
-        load();
-    }, [load]);
+        if (autoLoad) load();
+    }, [autoLoad, load]);
 
     const getById = useCallback((id: string) => {
         return reasons.find((r) => r.id === id) ?? null;

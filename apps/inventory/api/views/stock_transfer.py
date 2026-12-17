@@ -17,6 +17,7 @@ class StockTransferViewSet(IdempotencyKeyHeaderMixin, InventoryBaseViewSet):
     serializer_class = StockTransferSerializer
     filterset_class = StockTransferFilter
     pagination_class = InventoryPageNumberPagination
+    ordering = ("-created_at", "-pk")
     permission_classes = (IsAuthenticated,)
     required_inventory_permissions = frozenset({"inventory.transfer.view"})
 

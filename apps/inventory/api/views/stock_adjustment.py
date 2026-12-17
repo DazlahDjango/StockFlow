@@ -17,6 +17,7 @@ class StockAdjustmentViewSet(IdempotencyKeyHeaderMixin, InventoryBaseViewSet):
     serializer_class = StockAdjustmentSerializer
     filterset_class = StockAdjustmentFilter
     pagination_class = InventoryPageNumberPagination
+    ordering = ("-created_at", "-pk")
     permission_classes = (IsAuthenticated,)
     required_inventory_permissions = frozenset({"inventory.adjustment.view"})
 

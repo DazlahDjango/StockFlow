@@ -2,3 +2,5 @@
 @import "./components/procurement/procurement.css";
 @import "./components/suppliers/suppliers.css";
 @import "./components/sales/sales.css";
+@import "./components/inventory/inventory.css";
+@import "./components/reporting/reporting.css";
