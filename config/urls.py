@@ -6,11 +6,13 @@ from apps.accounts.api.urls import public_auth_urlpatterns, tenant_scoped_urlpat
 from apps.catalog.api.urls import catalog_urlpatterns as tenant_catalog_urlpatterns
 from apps.procurement.api.urls import procurement_urlpatterns as tenant_procurement_urlpatterns
 from apps.suppliers.api.urls import supplier_urlpatterns as tenant_supplier_urlpatterns
+from apps.configs.api.urls import urlpatterns as configs_urlpatterns
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("api/auth/", include(public_auth_urlpatterns)),
     path("api/", include("apps.common.api.urls", namespace="common")),
+    path("api/auth/", include(public_auth_urlpatterns)),
+    path("api/configs/", include((configs_urlpatterns, "configs"), namespace="configs")),
     path("api/t/<slug:tenant_slug>/accounts/", include(tenant_scoped_urlpatterns)),
     path("api/t/<slug:tenant_slug>/catalog/", include((tenant_catalog_urlpatterns, "catalog"), namespace="catalog")),
     path("api/t/<slug:tenant_slug>/warehouse/", include(("apps.warehouse.api.urls", "warehouse"), namespace="warehouse")),

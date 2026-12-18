@@ -20,3 +20,6 @@ class ReportingConfig(AppConfig):
         register_all_report_definitions()
         register_reporting_exceptions()
         register_signals()
+        from apps.configs.registry.register import connect_module_registration
+
+        connect_module_registration(self, category="business")

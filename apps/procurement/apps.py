@@ -16,3 +16,6 @@ class ProcurementConfig(AppConfig):
         register_procurement_policies()
         register_procurement_resources()
         register_procurement_exceptions()
+        from apps.configs.registry.register import connect_module_registration
+
+        connect_module_registration(self, category="business")

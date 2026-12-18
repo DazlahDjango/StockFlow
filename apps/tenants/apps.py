@@ -10,3 +10,6 @@ class TenantsConfig(AppConfig):
 
     def ready(self):
         from apps.tenants import signals  # noqa: F401
+        from apps.configs.registry.register import connect_module_registration
+
+        connect_module_registration(self, category="core", owner="platform", is_core=True)

@@ -16,3 +16,6 @@ class WarehouseConfig(AppConfig):
         register_warehouse_policies()
         register_warehouse_resources()
         register_warehouse_exceptions()
+        from apps.configs.registry.register import connect_module_registration
+
+        connect_module_registration(self, category="business")

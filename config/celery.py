@@ -19,6 +19,8 @@ from apps.suppliers.celery import BEAT_SCHEDULE as SUPPLIERS_BEAT_SCHEDULE
 from apps.suppliers.celery import TASK_ROUTES as SUPPLIERS_TASK_ROUTES
 from apps.reporting.celery import BEAT_SCHEDULE as REPORTING_BEAT_SCHEDULE
 from apps.reporting.celery import TASK_ROUTES as REPORTING_TASK_ROUTES
+from apps.configs.celery import BEAT_SCHEDULE as CONFIGS_BEAT_SCHEDULE
+from apps.configs.celery import TASK_ROUTES as CONFIGS_TASK_ROUTES
 
 existing_beat = getattr(app.conf, "beat_schedule", None) or {}
 app.conf.beat_schedule = {
@@ -29,6 +31,7 @@ app.conf.beat_schedule = {
     **PROCUREMENT_BEAT_SCHEDULE,
     **SUPPLIERS_BEAT_SCHEDULE,
     **REPORTING_BEAT_SCHEDULE,
+    **CONFIGS_BEAT_SCHEDULE,
 }
 
 existing_routes = getattr(app.conf, "task_routes", None) or {}
@@ -39,4 +42,5 @@ app.conf.task_routes = {
     **PROCUREMENT_TASK_ROUTES,
     **SUPPLIERS_TASK_ROUTES,
     **REPORTING_TASK_ROUTES,
+    **CONFIGS_TASK_ROUTES,
 }

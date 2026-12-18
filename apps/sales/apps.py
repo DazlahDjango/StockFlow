@@ -24,3 +24,6 @@ class SalesConfig(AppConfig):
             register_sales_exceptions()
         except Exception:
             pass
+        from apps.configs.registry.register import connect_module_registration
+
+        connect_module_registration(self, category="business")

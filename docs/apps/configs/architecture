@@ -1,0 +1,394 @@
+apps/configs/
+├── __init__.py
+├── apps.py                          # ConfigsConfig — registers configs itself + calls register_module()
+├── admin.py
+├── constants.py                     # FIRST — enums, status codes, severity, backup types, scopes
+├── validators.py                    # SECOND — key formats, cron/interval, retention, path/URI, checksum
+├── utils.py                         # THIRD — redaction, checksum, time parsing, safe JSON, masking
+├── exceptions.py                    # FOURTH — ConfigsError hierarchy (before DB layer is imported by services)
+├── signals.py
+├── urls.py                          # mounts api/ (no v1/ segment in path layout)
+│
+├── models/                          # DB LAYER (after querysets/ managers/ exist)
+│   ├── __init__.py
+│   ├── registry.py                  # RegisteredModule, ModuleDependency
+│   ├── health.py                    # HealthCheckResult, HealthProbeDefinition
+│   ├── backup.py                    # BackupJob, BackupManifest, BackupChainLink
+│   ├── storage.py                   # StorageBackend, StorageBackendHealth
+│   ├── retention.py                 # RetentionPolicy, RetentionRun
+│   ├── recovery.py                  # RecoveryPlan, RestoreJob, RestoreVerification
+│   ├── encryption.py                # EncryptionKey, KeyVersion, KeyRotation, KeyProviderConfig
+│   ├── risk.py                      # Risk, RiskAssessment, RiskSignal, MitigationAction
+│   ├── settings.py                  # SettingDefinition, PlatformSetting, FeatureFlag
+│   ├── audit.py                     # PlatformAuditEvent (append-only, hash-chained)
+│   ├── maintenance.py               # MaintenanceWindow, MaintenanceOperation, PlatformLock
+│   ├── database.py                  # DatabaseOperation, DatabaseInspectionSnapshot
+│   └── jobs.py                      # PlatformJob (unified async job tracking)
+│
+├── querysets/                       # DB LAYER — FIRST (before managers/, models/ import them)
+│   ├── __init__.py
+│   ├── base.py                      # PlatformQuerySet (no tenant scoping — platform-global)
+│   ├── registry.py
+│   ├── health.py
+│   ├── backup.py
+│   ├── storage.py
+│   ├── retention.py
+│   ├── recovery.py
+│   ├── encryption.py
+│   ├── risk.py
+│   ├── settings.py
+│   ├── audit.py
+│   ├── maintenance.py
+│   ├── database.py
+│   └── jobs.py
+│
+├── managers/                        # DB LAYER — SECOND (wrap querysets/)
+│   ├── __init__.py
+│   ├── base.py                      # PlatformManager
+│   ├── registry.py
+│   ├── health.py
+│   ├── backup.py
+│   ├── storage.py
+│   ├── retention.py
+│   ├── recovery.py
+│   ├── encryption.py
+│   ├── risk.py
+│   ├── settings.py
+│   ├── audit.py                     # append-only manager (blocks update/delete)
+│   ├── maintenance.py
+│   ├── database.py
+│   └── jobs.py
+│
+├── services/                        # PRIMARY BUSINESS LOGIC — the "server" executing all configs ops
+│   ├── __init__.py
+│   ├── registry_service.py          # sync, validate graph, enable/disable, maintenance mode
+│   ├── health_service.py            # run probes (live/ready/deep), aggregate, history, transitions
+│   ├── database_service.py          # inspect + safe maintenance ONLY; backup-before-destructive guard
+│   ├── backup_service.py            # orchestrate full/incr/diff/synthetic/CDP; chain integrity; fan-out
+│   ├── recovery_service.py          # full restore, PITR, selective tenant restore, staging→promote
+│   ├── encryption_service.py        # envelope encrypt/decrypt, rotation, cycling, compromise runbook
+│   ├── risk_service.py              # signal ingestion, scoring, assessment runs, mitigation tracking
+│   ├── settings_service.py          # typed get/set, validation, caching, secret masking, flags
+│   ├── audit_service.py             # emit platform audit events (uses common audit infra)
+│   ├── maintenance_service.py       # maintenance windows, locks, dependency-aware ordering
+│   ├── job_service.py               # unified job state machine, retries, dead-letter
+│   ├── drift_service.py             # config/migration/registry drift detection
+│   ├── capacity_service.py          # DB size, storage usage, tenant quota aggregation (read-only)
+│   ├── upgrade_service.py           # controlled upgrade workflow (maintenance→backup→migrate→verify)
+│   ├── storage/                     # StorageAdapter implementations (imported by backup/recovery)
+│   │   ├── __init__.py
+│   │   ├── base.py                  # StorageAdapter interface: put/get/delete/list/exists/stat/verify_checksum
+│   │   ├── local.py
+│   │   ├── s3.py
+│   │   ├── gcs.py
+│   │   ├── azure.py
+│   │   ├── nfs.py
+│   │   ├── tape.py                  # external/offline target with manifest tracking
+│   │   └── factory.py               # resolve adapter by backend type
+│   ├── key_provider/                # KMS adapters (imported by encryption_service)
+│   │   ├── __init__.py
+│   │   ├── base.py                  # KeyProvider interface: generate/wrap/unwrap/rotate/health
+│   │   ├── local_crypto.py          # default cryptography-backed (Fernet/AES-GCM)
+│   │   ├── aws_kms.py
+│   │   ├── gcp_kms.py
+│   │   ├── azure_kv.py
+│   │   ├── vault.py
+│   │   └── factory.py
+│   ├── database/                    # DB management sub-services
+│   │   ├── __init__.py
+│   │   ├── inspect.py               # size, tables, indexes, locks, slow queries, connections
+│   │   ├── maintenance.py           # VACUUM/ANALYZE/REINDEX (safe variants only)
+│   │   ├── migrations.py            # pending, conflicts, dry-run, run
+│   │   ├── integrity.py             # orphan FKs, sequence sync
+│   │   └── backup_guard.py          # enforces verified backup before destructive op
+│   ├── backup/                      # backup sub-services
+│   │   ├── __init__.py
+│   │   ├── orchestrator.py          # job creation, fan-out, state machine
+│   │   ├── dump.py                  # pg_dump / physical base backup
+│   │   ├── wal.py                   # WAL archiving / PITR chain (CDP)
+│   │   ├── chain.py                 # incremental/differential/synthetic chain integrity
+│   │   └── verify.py                # restore-to-scratch verification
+│   ├── recovery/                    # recovery sub-services
+│   │   ├── __init__.py
+│   │   ├── full.py
+│   │   ├── pitr.py
+│   │   ├── tenant_restore.py        # extract tenant rows → validate isolation → import
+│   │   └── promote.py               # staging→production promote with gates
+│   └── audit/                       # platform audit emitters
+│       ├── __init__.py
+│       └── emitters.py              # decorator/mixin enforcing audit on high-impact actions
+│
+├── access/                          # authorization + platform actor resolution
+│   ├── __init__.py
+│   ├── permissions.py               # DRF permission: IsPlatformSuperAdmin only
+│   ├── assertions.py                # service-layer assert_platform_superadmin()
+│   ├── actor.py                     # system actor for Celery/commands
+│   ├── policies.py                  # what platform superadmin may/may not touch
+│   └── registry.py                  # action→permission map (for audit + UI)
+│
+├── middleware/
+│   ├── __init__.py
+│   └── maintenance_mode.py          # returns 503 clean envelope when module/system in maintenance
+│
+├── registry/                        # app registry integration (called from other apps.py)
+│   ├── __init__.py
+│   ├── register.py                  # register_module() — idempotent upsert + validation
+│   └── probes.py                    # probe resolution helpers
+│
+├── api/                             # NO v1/ segment — flat api/
+│   ├── __init__.py
+│   ├── serializers/
+│   │   ├── __init__.py
+│   │   ├── registry.py
+│   │   ├── health.py
+│   │   ├── backup.py
+│   │   ├── storage.py
+│   │   ├── retention.py
+│   │   ├── recovery.py
+│   │   ├── encryption.py
+│   │   ├── risk.py
+│   │   ├── settings.py
+│   │   ├── audit.py
+│   │   ├── maintenance.py
+│   │   ├── database.py
+│   │   └── jobs.py
+│   ├── permissions/
+│   │   ├── __init__.py
+│   │   └── platform.py              # IsPlatformSuperAdmin, IsPlatformSuperAdminOrSystem
+│   ├── views/
+│   │   ├── __init__.py
+│   │   ├── registry.py
+│   │   ├── health.py                # /health/live, /ready, /deep (public-safe) + admin detail
+│   │   ├── backup.py
+│   │   ├── storage.py
+│   │   ├── retention.py
+│   │   ├── recovery.py
+│   │   ├── encryption.py
+│   │   ├── risk.py
+│   │   ├── settings.py
+│   │   ├── audit.py
+│   │   ├── maintenance.py
+│   │   ├── database.py
+│   │   └── jobs.py
+│   ├── filters/
+│   │   ├── __init__.py
+│   │   ├── backup.py
+│   │   ├── audit.py
+│   │   ├── jobs.py
+│   │   └── risk.py
+│   ├── pagination.py
+│   ├── throttles.py
+│   └── urls.py                      # mounts all views under /api/configs/ (no v1 segment)
+│
+├── tasks/                           # Celery tasks — thin wrappers over services
+│   ├── __init__.py
+│   ├── health.py                    # periodic probes
+│   ├── backup.py                    # scheduled backups, chain verification, prune
+│   ├── recovery.py                  # DR drills, verification restores
+│   ├── encryption.py                # key rotation, expiry checks
+│   ├── risk.py                      # risk scans
+│   ├── maintenance.py               # window open/close
+│   └── cleanup.py                   # retention for health/audit/job history
+│
+├── management/commands/
+│   ├── __init__.py
+│   ├── sync_module_registry.py
+│   ├── run_health_checks.py
+│   ├── verify_backups.py
+│   ├── prune_backups.py
+│   ├── rotate_keys.py
+│   ├── risk_scan.py
+│   ├── dr_drill.py
+│   └── platform_audit_verify.py     # verify hash chain integrity
+│
+└── tests/
+    ├── __init__.py
+    ├── conftest.py
+    ├── factories/
+    │   ├── __init__.py
+    │   ├── registry.py
+    │   ├── health.py
+    │   ├── backup.py
+    │   ├── storage.py
+    │   ├── recovery.py
+    │   ├── encryption.py
+    │   ├── risk.py
+    │   ├── settings.py
+    │   ├── audit.py
+    │   └── maintenance.py
+    ├── models/
+    │   ├── __init__.py
+    │   ├── test_registry.py
+    │   ├── test_backup.py
+    │   ├── test_encryption.py
+    │   ├── test_audit.py
+    │   └── test_settings.py
+    ├── querysets/
+    │   ├── __init__.py
+    │   ├── test_audit.py              # append-only enforcement
+    │   └── test_base.py
+    ├── managers/
+    │   ├── __init__.py
+    │   └── test_audit.py
+    ├── services/
+    │   ├── __init__.py
+    │   ├── test_registry_service.py
+    │   ├── test_health_service.py
+    │   ├── test_database_service.py
+    │   ├── test_backup_service.py
+    │   ├── test_recovery_service.py
+    │   ├── test_encryption_service.py
+    │   ├── test_risk_service.py
+    │   ├── test_settings_service.py
+    │   ├── test_audit_service.py
+    │   ├── test_maintenance_service.py
+    │   ├── test_job_service.py
+    │   ├── storage/
+    │   │   ├── test_base.py
+    │   │   ├── test_local.py
+    │   │   └── test_factory.py
+    │   ├── key_provider/
+    │   │   ├── test_base.py
+    │   │   ├── test_local_crypto.py
+    │   │   └── test_factory.py
+    │   ├── backup/
+    │   │   ├── test_orchestrator.py
+    │   │   ├── test_chain.py
+    │   │   └── test_verify.py
+    │   └── recovery/
+    │       ├── test_full.py
+    │       ├── test_pitr.py
+    │       └── test_tenant_restore.py
+    ├── access/
+    │   ├── __init__.py
+    │   ├── test_permissions.py
+    │   └── test_assertions.py
+    ├── registry/
+    │   ├── __init__.py
+    │   └── test_register.py
+    ├── api/
+    │   ├── __init__.py
+    │   ├── test_registry_endpoints.py
+    │   ├── test_health_endpoints.py
+    │   ├── test_backup_endpoints.py
+    │   ├── test_recovery_endpoints.py
+    │   ├── test_encryption_endpoints.py
+    │   ├── test_risk_endpoints.py
+    │   ├── test_settings_endpoints.py
+    │   ├── test_audit_endpoints.py
+    │   └── test_database_endpoints.py
+    ├── tasks/
+    │   ├── __init__.py
+    │   ├── test_backup_tasks.py
+    │   └── test_health_tasks.py
+    └── integration/
+        ├── __init__.py
+        ├── test_full_backup_restore.py
+        ├── test_key_rotation_flow.py
+        ├── test_maintenance_flow.py
+        └── test_platform_audit_chain.py
+
+Phase 0 — Leaf foundations (no imports from configs)
+constants.py — enums: ModuleStatus, BackupType (full/incremental/differential/synthetic/cdp), BackupStatus, StorageBackendType (local/s3/gcs/azure/nfs/tape), KeyPurpose, KeyStatus (active/rotating/retired/compromised), KeyProviderType, RiskCategory, RiskSeverity, SettingType, SettingScope, MaintenanceScope, AuditOutcome, JobStatus. Pure Python, zero Django model imports.
+
+validators.py — depends only on constants + stdlib. Validators for key names, cron/interval strings, retention rules (keep N daily/weekly/monthly), storage URI schemes, checksums, backup chain references, settings value schemas.
+
+utils.py — depends on constants + validators + stdlib/cryptography primitives only. Redaction, masking, checksum helpers, safe JSON, time window parsing, secret scrubbing.
+
+Phase 1 — Exceptions & signals
+exceptions.py — ConfigsError hierarchy (RegistryError, HealthProbeError, BackupChainError, StorageBackendError, KeyProviderError, RecoveryError, SettingsValidationError, MaintenanceLockError, PlatformAuditError, DatabaseGuardError). Imports only constants. Must exist before any queryset/manager/model/service uses raise.
+
+Phase 2 — Database layer (strict internal order)
+querysets/ — base.py (PlatformQuerySet, no tenant scoping, explicit .active(), .for_module(), etc.), then one queryset file per domain. Imports constants + common base querysets only. No manager/model imports.
+
+managers/ — base.py (PlatformManager), then per-domain managers wrapping the querysets. audit.py manager enforces append-only (override update/delete to raise). No model imports.
+
+models/ — per-domain model files. Each imports its queryset + manager + constants + validators. TenantScopedModel is not used here — these are platform-global. Audit model is append-only + hash-chained (prev_hash). Cross-model FKs kept minimal and acyclic (e.g., BackupJob.storage_backend → StorageBackend; RecoveryPlan.backup → BackupJob). models/__init__.py re-exports all for Django app loading.
+
+Phase 3 — Configs primary dependency layers (what services import)
+access/ — permissions.py (IsPlatformSuperAdmin using accounts' is_platform_superadmin), assertions.py (service-layer assert_platform_superadmin), actor.py (system actor for Celery/commands), policies.py, registry.py (action→permission map for audit + UI). Imports accounts access helpers + exceptions.
+
+registry/ — register.py (register_module() — idempotent upsert, validates app label, dependency acyclic, probe resolves), probes.py (probe resolution). Imports models + exceptions.
+
+services/storage/base.py + services/key_provider/base.py — the adapter interfaces must exist before backup_service / encryption_service import them. Pure interfaces + exceptions + constants.
+
+services/storage/ adapters + factory.py; services/key_provider/ adapters (local_crypto.py first as default, then external KMS) + factory.py. Imports base + utils (checksum) + constants + exceptions.
+
+services/*_service.py — the core business logic, in dependency order:
+
+audit_service.py (uses common audit infra + PlatformAuditEvent; emits on high-impact actions)
+
+job_service.py (unified job state machine)
+
+maintenance_service.py (locks, windows, dependency-aware ordering via registry)
+
+registry_service.py (uses registry + access)
+
+health_service.py (probes, aggregation, history, transitions)
+
+settings_service.py (typed get/set, validation, caching, secret masking, flags)
+
+database_service.py + services/database/* (inspect, safe maintenance, migrations, integrity, backup_guard)
+
+backup_service.py + services/backup/* (orchestrator, dump, wal, chain, verify) — imports storage adapters
+
+encryption_service.py (envelope encrypt/decrypt, rotation, cycling, compromise) — imports key providers
+
+recovery_service.py + services/recovery/* (full, pitr, tenant_restore, promote) — imports backup + encryption
+
+risk_service.py (ingests signals from health/backup/encryption/database/maintenance)
+
+drift_service.py, capacity_service.py, upgrade_service.py
+
+services/audit/emitters.py — decorator/mixin enforcing audit on high-impact service calls
+
+signals.py — post-save hooks (e.g., backup job state transitions emit audit), imports models + audit_service.
+
+Phase 4 — HTTP layer
+api/permissions/platform.py — DRF permission classes wrapping access/assertions.
+
+api/serializers/ — per-domain serializers (validate via validators.py, mask secrets, never expose wrapped key material).
+
+api/views/ — thin views calling services only (no business logic in views — your doc §9.4). Health views public-safe for /live & /ready; /deep and all admin endpoints gated.
+
+api/filters/, pagination.py, throttles.py — per-domain filters, platform pagination, throttles.
+
+api/urls.py — mounts under /api/configs/ (no v1/ segment per your instruction). Health exempt paths (/health/live, /health/ready) added to the tenant-context middleware exemption list.
+
+middleware/maintenance_mode.py — returns 503 clean envelope when module/system in maintenance.
+
+urls.py (app root) — includes api/urls.py.
+
+Phase 5 — Async & CLI
+tasks/ — thin Celery wrappers calling services with a system actor; each task carries explicit context, no request assumptions.
+
+management/commands/ — thin command wrappers calling services with system actor.
+
+apps.py — ConfigsConfig; ready() registers configs itself via register_module() and wires signals. Other apps' apps.py call register_module(...) from registry/register.py.
+
+admin.py — Django admin registration for platform models (superadmin-only).
+
+Phase 6 — Project wiring (you said don't include, but noting the order)
+INSTALLED_APPS += configs, middleware += MaintenanceModeMiddleware, URL include for configs.urls, Celery beat schedule entries, tenant-context middleware exemption for /health/live & /health/ready, platform API namespace, env vars for local master key / KMS config.
+
+Phase 7 — Tests (built alongside, not after)
+conftest.py + factories/ first, then per-layer tests mirroring the tree. Integration tests cover: full backup→restore, key rotation flow, maintenance flow, platform audit hash-chain integrity, tenant restore isolation validation.
+
+Hard dependency rules to enforce in review/CI
+Import direction is one-way up the phase list. services/ may import models, managers, querysets, adapters, access, exceptions, utils — never api/, tasks/, management/, middleware/.
+
+api/ and tasks/ and management/ may only call services/ — never touch models/querysets directly.
+
+models/ never imports services/ — signals bridge if needed.
+
+Append-only audit: PlatformAuditEvent queryset/manager block update/delete; hash-chain verified by a management command + test.
+
+No TenantScopedModel in configs — platform-global. Tenant references (e.g., RestoreJob.target_tenant_id, break-glass session) are plain IDs/FKs, not tenant scoping.
+
+Every high-impact service action goes through audit/emitters.py and access/assertions.py — enforced by decorator, tested.
+
+Every destructive DB/recovery op passes through services/database/backup_guard.py first.
+
+Secrets (storage creds, wrapped key material, KMS config) never serialized in plaintext, never logged — masked in serializers via utils.mask.
+
+Fail closed: missing local master key, broken backup chain, unreachable storage, missing KMS → loud ConfigsError, never silent skip.

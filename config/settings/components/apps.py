@@ -34,6 +34,7 @@ PROJECT_APPS = [
     "apps.reporting",
     "apps.common",
     "apps.tenants",
+    "apps.configs"
 ]
 
 INSTALLED_APPS = (

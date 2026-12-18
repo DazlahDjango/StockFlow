@@ -9,3 +9,6 @@ class AccountsConfig(AppConfig):
 
     def ready(self):
         from apps.accounts import signals  # noqa: F401
+        from apps.configs.registry.register import connect_module_registration
+
+        connect_module_registration(self, category="core", owner="platform", is_core=True)

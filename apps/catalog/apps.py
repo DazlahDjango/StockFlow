@@ -17,3 +17,6 @@ class CatalogConfig(AppConfig):
         register_catalog_policies()
         register_catalog_resources()
         register_exception_map(CATALOG_STATUS_MAP)
+        from apps.configs.registry.register import connect_module_registration
+
+        connect_module_registration(self, category="business")

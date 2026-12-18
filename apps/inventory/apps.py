@@ -15,3 +15,6 @@ class InventoryConfig(AppConfig):
         register_inventory_policies()
         register_inventory_resources()
         from apps.inventory import signals  # noqa: F401
+        from apps.configs.registry.register import connect_module_registration
+
+        connect_module_registration(self, category="business")

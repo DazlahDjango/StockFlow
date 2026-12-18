@@ -35,4 +35,5 @@ MIDDLEWARE = [
     "apps.sales.middleware.SalesContextMiddleware",
     "apps.reporting.middleware.report_scope.ReportScopeMiddleware",
     "apps.reporting.middleware.report_timing.ReportTimingMiddleware",
+    "apps.configs.middleware.maintenance_mode.MaintenanceModeMiddleware",
 ]

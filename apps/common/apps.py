@@ -28,6 +28,9 @@ class CommonConfig(AppConfig):
         self._import_signals()
         self._import_api_schema_extensions()
         self._verify_no_business_imports()
+        from apps.configs.registry.register import connect_module_registration
+
+        connect_module_registration(self, category="core", owner="platform", is_core=True)
 
     def _import_signals(self):
         from apps.common import signals  # noqa: F401
